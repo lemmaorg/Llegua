@@ -8,6 +8,10 @@ Build your own repertoire from the library: one for White, one for Black. The ap
 
 **To use it:** play it online at **https://lemmaorg.github.io/Llegua/**, or open `index.html` in a browser. It loads Stockfish 10 and fonts from public CDNs, so it needs an internet connection. Progress and your repertoire are saved in your browser.
 
+![Learning the Italian Game: each move comes with its reason, and a wrong move is explained](media/learn.gif)
+
+![Building a repertoire: openings merge, the gaps are listed, and a clashing opening is refused](media/repertoire.gif)
+
 ## The library
 
 | Group | Openings |
