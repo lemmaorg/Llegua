@@ -1,0 +1,125 @@
+b3 | The Nimzo-Larsen. Your bishop goes to b2 and aims down the long diagonal at e5 and g7, a setup most club players rarely face.
+  e5 40 | Black takes the center, right into the path of your b2 bishop.
+    Bb2 | Hits e5 at once, so Black has to spend a move defending it.
+      Nc6 70 | The usual way to protect e5.
+        e3 | Opens the f1 bishop and keeps the f4 push in reserve.
+          d5 50 | Black builds a big center.
+            Bb5 | Pins the knight that guards e5, so your pressure on e5 grows.
+              Bd6 100 | Black guards e5 a second time.
+                f4 | Hits e5 again. Nf3 comes next and adds one more attacker.
+                  Qh4+ 50 | Black checks to loosen your kingside.
+                    g3 | Blocks the check. The g3 pawn also covers your king after you castle.
+                      Qe7 100 | The queen steps back and keeps guarding e5.
+                        Nf3 | Adds another attacker on e5. Castling comes next, and fxe5 can open the f-file for your rook.
+                          f6 50 | Black props up e5 with a pawn.
+                            Nc3 | Develops and adds pressure on d5. Castling and fxe5 come next.
+                          Bg4 50 | Black pins your knight.
+                            h3 | Asks the bishop at once: take on f3 and you get the bishop pair, or retreat and you keep the pin off.
+                  f6 50 | Black props up e5 with a pawn.
+                    Ne2 | Develops where a ...e4 push can't kick the knight. Castling comes next, and fxe5 can open the f-file for your rook.
+                      Ne7 100 | Black develops behind the pawns.
+                        O-O | Castle. Then fxe5 or Nbc3 adds pressure on the center.
+          Nf6 50 | Black develops and eyes d5 and e4.
+            Bb5 | Pins the knight that guards e5.
+              Bd6 70 | Black guards e5 with the bishop.
+                Ne2 | Develops while keeping the f-pawn free. After castling, f4 or d4 hits the center.
+                  O-O 100 | Black castles.
+                    O-O | Castle. f4 or d4 can follow once your king is safe.
+              d6 30 | Black guards e5 with a pawn.
+                Ne2 | Develops while keeping the f-pawn free, so f4 or d4 can come after castling.
+                  Be7 100 | Black gets ready to castle.
+                    O-O | Castle. Then d4 or f4 opens lines for your pieces.
+      d6 30 | Black guards e5 with a pawn instead.
+        e3 | Opens the f1 bishop and keeps c4 and Nf3 ready.
+          Nf6 100 | Development.
+            c4 | Takes space and controls d5. Nc3 and Nf3 follow.
+              Be7 100 | Black gets ready to castle.
+                Nc3 | Develops toward d5.
+                  O-O 100 | Black castles.
+                    Nf3 | Develops and hits e5. Be2 and castling come next.
+  d5 28 | Black takes the center with the queen's pawn.
+    Bb2 | Your bishop takes the long diagonal before anything blocks it.
+      Nf6 50 | Natural development.
+        Nf3 | Develops and controls e5, a square your bishop already eyes.
+          e6 60 | Solid: opens the f8 bishop.
+            e3 | Opens the f1 bishop. Be2 and castling come next.
+              c5 60 | Black grabs more space.
+                Be2 | Gets ready to castle. Then c4 hits Black's center from the side.
+                  Nc6 100 | Black develops.
+                    O-O | Castle. Then d4 or c4 challenges Black's center.
+              Be7 40 | Black gets ready to castle.
+                c4 | Hits d5 from the side, like a Queen's Gambit with the colors reversed.
+                  O-O 100 | Black castles.
+                    Nc3 | Develops and adds pressure on d5.
+          Bf5 20 | Black brings out the light bishop.
+            e3 | Solid, and it frees your f1 bishop.
+              e6 100 | Supports d5.
+                c4 | Hits d5 from the side. With Black's bishop gone from c8, b7 can become a target.
+                  c6 100 | Black shores up d5.
+                    Be2 | Develops and gets ready to castle.
+          c5 20 | Black takes space on the queenside.
+            e3 | Keeps your setup flexible. Be2 or Bb5+ comes next.
+              Nc6 100 | Black develops.
+                Bb5 | Pins the knight and adds pressure on d4 and e5.
+      c5 25 | Black grabs space.
+        e3 | Opens the f1 bishop so it can come to b5.
+          Nc6 100 | Development.
+            Bb5 | Pins the knight and adds pressure on d4 and e5.
+              Nf6 100 | Black develops.
+                Nf3 | Develops. Castling comes next, then Bxc6 or Ne5 when it helps.
+      Bf5 25 | Black brings the bishop out before ...e6.
+        e3 | Opens your f1 bishop.
+          e6 100 | Supports d5.
+            Nf3 | Develops. c4 comes next to hit d5.
+              Nf6 100 | Black develops.
+                c4 | Hits d5 from the side.
+  Nf6 14 | Flexible development.
+    Bb2 | Takes the long diagonal.
+      g6 50 | Black fianchettoes to fight your bishop.
+        c4 | Takes space. g3 and Bg2 follow for a double fianchetto.
+          Bg7 100 | Black's bishop faces yours.
+            g3 | Double fianchetto: both your bishops sweep the long diagonals.
+              O-O 100 | Black castles.
+                Bg2 | Your second bishop takes the other long diagonal. Nf3 and castling come next.
+      e6 50 | Black keeps it solid.
+        e3 | Opens your f1 bishop.
+          d5 60 | Black takes the center.
+            Nf3 | Develops and controls e5, a square your bishop already eyes.
+              c5 100 | Black takes space.
+                Be2 | Gets ready to castle. c4 or d4 comes next.
+          b6 40 | Black copies your fianchetto.
+            Nf3 | Develops. c4 and Be2 follow.
+              Bb7 100 | The bishops face each other.
+                Be2 | Gets ready to castle. c4 and d3 or d4 come next.
+  c5 8 | Black stakes out the queenside.
+    Bb2 | Takes the long diagonal.
+      Nc6 100 | Development.
+        e3 | Opens your bishop and prepares Bb5.
+          e5 50 | Black grabs the center.
+            Bb5 | The same pin as in the 1...e5 lines: the knight that guards e5 can't move.
+              d6 100 | Black guards e5 with a pawn.
+                Ne2 | Develops while keeping f4 ready. Castling comes next.
+          Nf6 50 | Development.
+            Nf3 | Develops. Bb5 or Be2 comes next.
+              e6 100 | Black opens the f8 bishop.
+                Bb5 | Pins the knight and eyes e5.
+  g6 4 | Black fianchettoes right away.
+    Bb2 | Your bishop takes the long diagonal first, which makes ...Bg7 awkward for Black.
+      Nf6 100 | Blocks your bishop's view.
+        c4 | Takes space on the queenside.
+          Bg7 100 | Black's bishop faces yours.
+            g3 | Double fianchetto. Bg2, Nc3 and castling come next.
+              O-O 100 | Black castles.
+                Bg2 | Your second bishop takes the other long diagonal.
+  f5 3 | A Dutch-style reply.
+    Bb2 | Takes the long diagonal toward Black's kingside.
+      Nf6 100 | Black develops.
+        e3 | Opens your f1 bishop. Nf3 and c4 follow.
+          e6 100 | Black opens the f8 bishop.
+            Nf3 | Develops and controls e5.
+  e6 3 | A quiet start.
+    Bb2 | Takes the long diagonal.
+      d5 100 | Black takes the center.
+        e3 | Opens your f1 bishop.
+          Nf6 100 | Black develops.
+            Nf3 | The same setup as against 1...d5. Be2 and castling come next.

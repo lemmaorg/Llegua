@@ -1,0 +1,140 @@
+e4 50 | White takes the center with the king's pawn.
+  g6 | The Modern: you let White build a center, then attack it with pieces and pawns.
+    d4 75 | White builds a two-pawn center.
+      Bg7 | The bishop goes to the long diagonal and pressures d4.
+        Nc3 60 | White adds another central defender.
+          d6 | Controls e5 and prepares ...a6 and ...b5, or ...e5.
+            Be3 35 | White plans Qd2, f3 and castling long.
+              a6 | The Modern plan: prepares ...b5 to gain queenside space and push the c3 knight away from e4.
+                Qd2 70 | White heads for long castling.
+                  b5 | Takes space and threatens ...b4 to kick the knight.
+                    f3 60 | Supports e4 and prepares a kingside pawn storm.
+                      Nd7 | Keeps the f-pawn free and prepares ...Bb7 and ...c5 to hit the center.
+                        h4 50 | White starts the pawn storm.
+                          h5 | Stops h4-h5 in its tracks, so White's storm stalls.
+                            O-O-O 100 | White castles long.
+                              Bb7 | Hits e4 and lines up ...c5 or ...b4 against White's king.
+                        g4 30 | White grabs kingside space.
+                          Bb7 | Hits e4 and gets ready for ...c5.
+                        Nh3 20 | The knight heads for f2 to guard e4 and g4.
+                          Bb7 | Hits e4 and gets ready for ...c5.
+                    Bd3 40 | White develops and guards e4.
+                      Nd7 | Develops and keeps ...c5 or ...e5 ready.
+                        Nf3 100 | White develops.
+                          Bb7 | Pressure on e4. Next, ...c5 or ...e5 hits the center.
+                Nf3 30 | White develops quietly.
+                  b5 | Takes space and threatens ...b4.
+                    Bd3 100 | White guards e4.
+                      Bb7 | Hits e4. ...Nd7 and ...c5 come next.
+            Nf3 35 | Classical development.
+              a6 | Again ...a6 and ...b5: queenside expansion is your main plan.
+                Be2 60 | White prepares to castle.
+                  b5 | Gains space. The bishop comes to b7 next to hit e4.
+                    O-O 100 | White castles.
+                      Bb7 | Puts pressure on e4. Later ...Nd7 with ...c5 or ...e6 breaks the center.
+                        Re1 50 | White adds a defender to e4.
+                          Nd7 | Develops and keeps ...c5 or ...e5 ready.
+                        a4 50 | White hits your b5 pawn at once.
+                          b4 | Pushes the knight away from c3 and keeps the queenside closed.
+                a4 25 | White stops ...b5 for good.
+                  Nf6 | With ...b5 ruled out, develop normally: ...Nf6 and castling.
+                    Be2 100 | White prepares to castle.
+                      O-O | Castle. ...Nc6 or ...c6 with ...e5 comes next.
+                Bc4 15 | The bishop aims at f7.
+                  e6 | Blunts the bishop, so ...b5 can follow with tempo.
+            f4 30 | The aggressive Austrian setup.
+              Nf6 | Develops and hits e4. Fighting a big pawn center takes pieces.
+                Nf3 100 | Supports a later e5 push.
+                  O-O | Castle before the center opens.
+                    Bd3 60 | White develops and protects e4.
+                      Na6 | Heads for b4 or c5 and prepares ...c5. A sound answer to this setup.
+                        O-O 100 | White castles.
+                          c5 | Hits d4, with your knight ready to jump to b4 or c7.
+                    e5 40 | White pushes at once and hits your knight.
+                      Nfd7 | The knight steps back and gets ready to hit e5 with ...c5.
+        Nf3 25 | Quiet development.
+          d6 | Controls e5. Your plan is ...Nf6, ...O-O and a break with ...c5 or ...e5.
+            Be2 60 | White prepares to castle.
+              Nf6 | Develops and hits e4.
+                Nc3 100 | Protects e4.
+                  O-O | Castle before choosing a plan.
+                    O-O 100 | White castles.
+                      Bg4 | Trades off the knight that guards d4, which eases your position.
+            c3 40 | White solidly supports d4.
+              Nf6 | Develops and hits e4.
+                Bd3 100 | Protects e4.
+                  O-O | Castle. A ...c5 or ...e5 break comes next.
+                    O-O 100 | White castles.
+                      Nc6 | Develops and prepares ...e5 to hit the center.
+        c4 15 | White builds a wide center.
+          d6 | Controls e5 and prepares ...e5.
+            Nc3 100 | White develops.
+              e5 | Hits the center before White finishes building it.
+                Nf3 50 | White develops and keeps the tension.
+                  exd4 | Opens the long diagonal for your bishop.
+                    Nxd4 100 | White takes back.
+                      Nc6 | Develops and hits the d4 knight.
+                dxe5 30 | White trades in the center.
+                  dxe5 | Take back. If the queens come off, your king is fine on d8.
+                    Qxd8+ 100 | White trades queens.
+                      Kxd8 | With the queens gone, your king is safe in the center.
+                d5 20 | White closes the center.
+                  a5 | Stops White's b4 push and gives your knight c5 later.
+    Nc3 15 | White develops before pushing d4.
+      Bg7 | The bishop takes the long diagonal.
+        d4 60 | White builds the center.
+          d6 | Back in your main lines.
+        f4 40 | An early f4.
+          d6 | The same setup as against the Austrian: ...Nf6 and castling come next.
+    Nf3 10 | White develops first.
+      Bg7 | The bishop takes the long diagonal.
+        d4 100 | White builds the center.
+          d6 | Back in your main lines.
+d4 40 | White takes the center with the queen's pawn.
+  g6 | Same Modern start: fianchetto first, then hit the center.
+    c4 45 | White grabs more space.
+      Bg7 | Long diagonal, aiming at d4.
+        Nc3 100 | Development.
+          d6 | Controls e5.
+            e4 70 | White builds a huge center.
+              e5 | Strikes the center at once.
+                Nf3 50 | White develops and keeps the tension.
+                  exd4 | Opens the long diagonal for your bishop.
+                    Nxd4 100 | White takes back.
+                      Nc6 | Develops and hits the d4 knight.
+                dxe5 30 | White trades in the center.
+                  dxe5 | Take back. If the queens come off, your king is fine on d8.
+                    Qxd8+ 100 | White trades queens.
+                      Kxd8 | With the queens gone, your king is safe in the center.
+                d5 20 | White closes the center.
+                  a5 | Stops White's b4 push and gives your knight c5 later.
+            Nf3 30 | White develops before e4.
+              Bg4 | Pins the knight that guards d4.
+    e4 35 | Transposes to the 1.e4 lines.
+      Bg7 | The same position as 1.e4 g6 2.d4 Bg7, so your usual plans apply.
+    Nf3 20 | Flexible development.
+      Bg7 | Long diagonal. White's next move decides which setup you reach.
+        c4 40 | White takes space.
+          d6 | Controls e5 and prepares ...e5.
+        Bf4 30 | The London setup.
+          d6 | Controls e5.
+            e3 100 | White builds the London.
+              Nd7 | Prepares ...e5 to hit the f4 bishop and the center.
+        g3 30 | White fianchettoes.
+          d6 | Controls e5. ...Nf6, castling and ...e5 come next.
+Nf3 7 | A flexible first move.
+  g6 | The fianchetto works here too.
+    d4 50 | Into the 1.d4 lines.
+      Bg7 | Long diagonal.
+    c4 30 | The English setup.
+      Bg7 | Long diagonal.
+    e4 20 | Into the 1.e4 lines.
+      Bg7 | Long diagonal.
+        d4 100 | White builds the center.
+          d6 | Back in your main lines.
+c4 3 | The English Opening.
+  g6 | Fianchetto again.
+    Nc3 100 | Development.
+      Bg7 | Long diagonal.
+        g3 100 | White fianchettoes too.
+          d6 | Controls e5. ...e5 and ...Nc6 make a solid setup against the English.

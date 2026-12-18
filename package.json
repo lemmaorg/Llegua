@@ -1,0 +1,15 @@
+{
+  "name": "chess-openings-trainer",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Browser chess openings trainer: learn named openings and drill your own repertoire against Stockfish.",
+  "scripts": {
+    "build": "node build.js src/template.html vendor/chess.js src/openings.js index.html src/reps.js",
+    "verify": "node tools/verify_reps.js ./src/reps.js"
+  },
+  "devDependencies": {
+    "chess.js": "1.0.0",
+    "jsdom": "^24.0.0",
+    "stockfish.js": "10.0.2"
+  }
+}

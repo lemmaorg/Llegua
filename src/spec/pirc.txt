@@ -1,0 +1,44 @@
+e4 100 | White opens with the king's pawn.
+  d6 | The Pirc move order. You play ...d6 and ...Nf6 first, so the knight hits e4 before White can build the biggest centers.
+    d4 85 | White takes the full center.
+      Nf6 | Attacks e4 right away, so White must spend a move defending it.
+        Nc3 80 | The main move: it defends e4 and develops.
+          g6 | Now the fianchetto. Your bishop on g7 will aim at White's center.
+            Be3 30 | White plans Qd2, f3 and long castling (the 150 Attack).
+              c6 | Prepares ...b5 to attack on the queenside, where White's king is headed.
+                Qd2 100 | White lines up queen and bishop, ready for Bh6 to trade off your g7 bishop.
+                  b5 | Gains space and threatens ...b4 to push the knight away from e4.
+                    f3 70 | Supports e4 and prepares a kingside pawn storm.
+                      Nbd7 | Develops and keeps ...e5 or ...c5 ready. Your queenside attack goes on with ...a5 and ...b4.
+                    Bd3 30 | Develops and covers e4.
+                      Nbd7 | Develops and keeps ...e5 ready to hit the center.
+            f4 25 | The Austrian Attack: White builds a wall of pawns.
+              Bg7 | The bishop goes to the long diagonal right away.
+                Nf3 100 | Supports a later e5 push.
+                  O-O | Castle before the center opens.
+                    Bd3 60 | White protects e4 and aims at your king.
+                      Na6 | Heads for b4 or c5 and supports ...c5. A main line against this setup.
+                    Be2 40 | A quieter setup.
+                      c5 | Hits d4 straight away. If dxc5, ...Qa5 wins the pawn back.
+            Nf3 30 | The Classical: calm development.
+              Bg7 | Takes the long diagonal.
+                Be2 100 | White prepares to castle.
+                  O-O | Castle.
+                    O-O 100 | White castles.
+                      Bg4 | Trades off the knight that guards d4 and e5, which eases your position.
+            Bg5 15 | White eyes your f6 knight and prepares Qd2.
+              Bg7 | Takes the long diagonal.
+                Qd2 100 | White prepares Bh6 or long castling.
+                  h6 | Asks the bishop to decide now, before it can trade itself for yours on h6.
+        Bd3 10 | White defends e4 with the bishop.
+          e5 | Strikes back in the center right away.
+        Nd2 10 | A quiet way to defend e4.
+          g6 | Fianchetto as usual. The d2 knight blocks White's own bishop for now.
+    Nc3 10 | White develops first.
+      Nf6 | Hits e4.
+        d4 100 | Back into the main lines.
+          g6 | The same Pirc position as 2.d4 Nf6 3.Nc3 g6.
+    f4 5 | An early f4.
+      Nf6 | Hits e4.
+        Nc3 100 | White defends e4.
+          g6 | Fianchetto. Your bishop will aim at the long diagonal White has weakened.

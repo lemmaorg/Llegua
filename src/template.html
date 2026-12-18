@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chess openings trainer</title>
+<meta name="claude:search" content="A chess openings and repertoire trainer on a tap-to-move board. Drill your prepared answer to each common reply in a repertoire such as the London System or the Modern Defense, with missed lines coming back sooner like flashcards. A second tab teaches ten classic openings move by move, marking each move correct or not and explaining why it is played.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Symbols+2&text=%E2%99%9A%E2%99%9B%E2%99%9C%E2%99%9D%E2%99%9E%E2%99%9F&display=block" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1612);--ink:light-dark(#14201a,#e6eee8);--muted:light-dark(#4f5f56,#a6b5ab);
+--panel:light-dark(#eef3ef,#18231c);--line:light-dark(#d5ded8,#2a3a30);
+--band:#1e4a33;--bandink:#f2f7f3;--lt:#eeeed2;--dk:#769656;
+--ok:light-dark(#1f7a3f,#5fd38a);--bad:light-dark(#c23a24,#ff8a72);--acc:#e0533d;--hint:#f2c230}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+button,select{font:inherit;color:inherit}
+header{background:var(--band);color:var(--bandink)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+header .wrap{padding-block:20px 18px}
+h1{font:400 clamp(32px,5vw,46px)/1.05 "DM Serif Display",Georgia,serif;margin:0 0 6px}
+header p{margin:0 0 16px;color:#cfe0d5;max-width:60ch}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+select{min-height:44px;font-size:16px;border-radius:10px;border:1px solid #ffffff55;background:#ffffff14;color:var(--bandink);padding:0 12px;flex:1 1 220px;max-width:360px}
+select option{color:#14201a;background:#fff}
+.seg{display:inline-flex;border:1px solid #ffffff55;border-radius:10px;overflow:hidden}
+.seg button{min-height:44px;padding:0 16px;border:0;background:transparent;color:var(--bandink);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--bandink);color:var(--band);font-weight:600}
+button:focus-visible,select:focus-visible,.sq:focus-visible{outline:3px solid var(--hint);outline-offset:2px}
+.play{display:grid;grid-template-columns:minmax(0,560px) minmax(0,1fr);gap:28px;padding-block:22px;align-items:start}
+@media(max-width:860px){.play{grid-template-columns:minmax(0,1fr);gap:16px;padding-block:14px}}
+.boardbox{width:100%;max-width:560px;margin:0 auto;display:grid;grid-template-columns:20px minmax(0,1fr);gap:6px}
+.boardbox.noeval{grid-template-columns:minmax(0,1fr)}
+.boardbox.noeval .evalbar{display:none}
+#board{container-type:inline-size}
+.bwrap{position:relative;min-width:0}
+.donecard{position:absolute;left:5%;right:5%;bottom:5%;z-index:2;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px 14px;box-shadow:0 8px 28px #0006;text-align:center}
+.donecard[hidden]{display:none}
+.donecard h3{margin:0 0 4px;font-size:20px;line-height:1.2;font-weight:700;color:var(--ok)}
+.donecard h3.lose{color:var(--bad)}.donecard h3.draw{color:var(--muted)}
+.donecard p{margin:0 0 10px;font-size:14px;line-height:1.4;color:var(--muted)}
+.donecard .row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.donecard .row button{min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:inherit;cursor:pointer;font-weight:600}
+.donecard .row button.pri{background:var(--band);color:var(--bandink);border-color:var(--band)}
+.donecard .x{position:absolute;top:2px;right:4px;min-width:44px;min-height:44px;border:0;background:transparent;color:var(--muted);font-size:22px;cursor:pointer}
+.evalbar{position:relative;border-radius:6px;overflow:hidden;background:#3a3a3a;box-shadow:0 6px 24px #0003}
+.evalbar i{position:absolute;left:0;right:0;bottom:0;height:50%;background:#f4f4f0;transition:height .4s}
+.evalbar.flip i{bottom:auto;top:0}
+.evalbar span{position:absolute;left:0;right:0;text-align:center;font-size:9px;font-weight:700;line-height:1;letter-spacing:-.3px}
+.evalbar span.bot{bottom:4px}.evalbar span.top{top:4px}.evalbar span.onw{color:#222}.evalbar span.onb{color:#eee}
+.evalbar.wait i{background:#9a9a94}
+#board{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));border-radius:8px;overflow:hidden;box-shadow:0 6px 24px #0003;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.sq{position:relative;aspect-ratio:1;border:0;padding:0;margin:0;display:grid;place-items:center;cursor:pointer;background:var(--lt);-webkit-tap-highlight-color:transparent}
+.sq.d{background:var(--dk)}
+.sq.last::before,.sq.sel::before,.sq.hint::before,.sq.flash::before,.sq.chk::before{content:"";position:absolute;inset:0}
+.sq.last::before{background:#f6f66966}
+.sq.sel::before{background:#f6f669b3}
+.sq.hint::before{box-shadow:inset 0 0 0 4px var(--hint);background:#f2c23033}
+.sq.flash::before{background:#e0533d99}
+.sq.chk::before{background:radial-gradient(circle,#ff3b2fcc 0,#ff3b2f55 45%,transparent 70%)}
+.dot{position:absolute;width:30%;height:30%;border-radius:50%;background:#14201a40;pointer-events:none}
+.ring{position:absolute;inset:4%;border-radius:50%;box-shadow:inset 0 0 0 5px #14201a40;pointer-events:none}
+.pc{position:relative;font-family:"Noto Sans Symbols 2","Segoe UI Symbol","DejaVu Sans",sans-serif;font-size:9.6cqw;line-height:1;font-variant-emoji:text;pointer-events:none}
+.pc.w{color:#fff;text-shadow:0 0 1px #111,0 0 1px #111,1px 1px 0 #111,-1px -1px 0 #111,1px -1px 0 #111,-1px 1px 0 #111,0 2px 3px #0005}
+.pc.b{color:#141414;text-shadow:0 1px 0 #ffffff55}
+.cf,.cr{position:absolute;font-size:max(10px,2cqw);font-weight:600;pointer-events:none;color:var(--dk)}
+.sq.d .cf,.sq.d .cr{color:var(--lt)}
+.cf{right:4%;bottom:1%}.cr{left:4%;top:2%}
+.panel h2{font:400 30px/1.1 "DM Serif Display",Georgia,serif;margin:0 0 4px}
+.fam{color:var(--muted);font-size:14px;margin:0 0 8px}
+.intro{margin:0 0 14px;max-width:62ch}
+.bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin:0 0 6px}
+.bar i{display:block;height:100%;background:var(--ok);transition:width .3s}
+.step{font-size:14px;color:var(--muted);margin:0 0 10px}.step b{color:var(--ink);font-weight:600}
+.fb{display:grid;gap:8px;margin:0 0 14px}
+.msg{background:var(--panel);border-radius:10px;padding:10px 12px;border-left:5px solid var(--line)}
+.msg b{font-weight:600}
+.msg.ok{border-left-color:var(--ok)}.msg.bad{border-left-color:var(--bad)}.msg.opp{border-left-color:var(--muted)}.msg.info{border-left-color:var(--hint)}.msg.done{border-left-color:var(--ok);background:light-dark(#dff1e5,#173524)}
+.msg .k{font-weight:600}
+.msg .rl{font:inherit;font-weight:600;color:var(--hint);background:none;border:0;padding:0 0 0 2px;text-decoration:underline;cursor:pointer}
+.msg.ok .k{color:var(--ok)}.msg.bad .k{color:var(--bad)}.msg.opp .k{color:var(--muted)}.msg.info .k{color:light-dark(#8a6400,#f2c230)}.msg.done .k{color:var(--ok)}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.btns button{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-weight:500}
+.btns button.pri{background:var(--band);color:var(--bandink);border-color:var(--band)}
+.btns button:disabled{opacity:.45;cursor:default}
+.moves{font-size:15px;color:var(--muted);margin:0 0 10px}
+.about summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+.about .intro{margin:0 0 8px}
+.moves b{color:var(--ink);font-weight:600}
+.list{border-top:1px solid var(--line);padding-block:20px 40px}
+.list h2{font:400 28px/1.1 "DM Serif Display",Georgia,serif;margin:0 0 4px}
+.list>p{margin:0 0 14px;color:var(--muted)}
+.ops{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:10px}
+.op{display:block;text-align:left;width:100%;border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:12px 14px;cursor:pointer;min-height:44px}
+.op[aria-current=true]{border-color:var(--band);box-shadow:inset 0 0 0 2px var(--band)}
+.op strong{display:block;font-weight:600}
+.op small{display:block;color:var(--muted);font-size:13px}
+.op .pg{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.op .pg span{font-size:13px;padding:2px 8px;border-radius:999px;background:var(--bg);border:1px solid var(--line)}
+.op .pg span.m{background:var(--ok);color:var(--bg);border-color:var(--ok)}
+.tabs{display:flex;gap:6px;margin:0 0 12px;flex-wrap:wrap}
+.tabs button{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid #ffffff55;background:transparent;color:var(--bandink);cursor:pointer;font-weight:500}
+.tabs button[aria-pressed=true]{background:var(--bandink);color:var(--band);font-weight:600}
+.sum{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.sum span{font-size:14px;padding:4px 12px;border-radius:999px;border:1px solid var(--line);background:var(--panel)}
+.sum span b{font-weight:600}
+.ln{font-size:14px;line-height:1.45;display:block;margin-top:2px}
+.st{display:inline-block;font-size:12px;font-weight:600;padding:1px 8px;border-radius:999px;margin-top:8px;border:1px solid var(--line)}
+.st.solid{background:var(--ok);color:var(--bg);border-color:var(--ok)}
+.st.learning{background:light-dark(#fbefc7,#3d3413);border-color:light-dark(#e8cf75,#6b5a1d)}
+.st.due{border-color:var(--bad);color:var(--bad)}
+@media(max-width:860px){
+header h1,#tagline{display:none}
+header .wrap{padding-block:8px}
+.wrap{padding:0 8px}
+.ctl{gap:6px;flex-wrap:wrap}
+select{min-height:40px;flex:1 1 150px;max-width:none;padding:0 8px}
+.seg button{min-height:40px;padding:0 12px}
+.play{padding-block:8px;gap:8px}
+.boardbox{max-width:min(100%,calc(100svh - 330px));min-width:min(100%,260px)}
+#name,#fam{display:none}
+.bar{height:4px;margin:0 0 4px}
+.step{font-size:13px;margin:0 0 6px}
+.btns{flex-wrap:nowrap;gap:6px;margin:0 0 8px}
+.btns button{flex:1 1 0;min-height:40px;padding:0 6px;font-size:14px}
+.fb{gap:6px;margin:0 0 8px;min-height:150px;align-content:start}
+.msg{padding:6px 10px;font-size:14px;line-height:1.4;border-left-width:4px}
+.msg:nth-last-child(n+3){display:none}
+.moves{font-size:14px}
+}
+@media(prefers-reduced-motion:reduce){.bar i,.evalbar i{transition:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1>Chess openings trainer</h1>
+<p id="tagline">Play the book moves. You'll hear right away when a move is off, and why the book move is played.</p>
+<div class="ctl">
+<label for="op" style="position:absolute;left:-9999px">Opening</label>
+<select id="op"></select>
+<div class="seg" id="sideseg" role="group" aria-label="Your side"><button id="sw" aria-pressed="true">White</button><button id="sb" aria-pressed="false">Black</button></div>
+<div class="seg" role="group" aria-label="Mode"><button id="ml" aria-pressed="true">Learn</button><button id="mp" aria-pressed="false">Practice</button></div>
+</div>
+</div></header>
+<main class="wrap">
+<section class="play">
+<div class="boardbox" id="boardbox"><div class="evalbar wait" id="evalbar" role="img" aria-label="Engine evaluation: loading"><i id="evalfill"></i><span id="evaln"></span></div><div class="bwrap"><div id="board" role="grid" aria-label="Chess board"></div><div class="donecard" id="donecard" role="status" hidden><button class="x" id="dcx" aria-label="Hide this card">×</button><h3 id="dch"></h3><p id="dcp"></p><div class="row"><button id="dcplay" class="pri">Play on vs Stockfish</button><button id="dcnext">Next line</button></div></div></div></div>
+<div class="panel">
+<h2 id="name">Loading the board…</h2>
+<p class="fam" id="fam"></p>
+<div class="bar"><i id="barfill" style="width:0"></i></div>
+<p class="step" id="step"></p>
+<div class="btns">
+<button id="show">Show move</button>
+<button id="restart">Restart</button>
+<button id="next">Next line</button>
+</div>
+<div class="fb" id="fb" aria-live="polite"></div>
+<p class="moves" id="moves"></p>
+<details class="about" id="about"><summary>About this opening</summary><p class="intro" id="intro"></p></details>
+</div>
+</section>
+<section class="list">
+<h2 id="lh">Your openings</h2>
+<p id="lp"></p>
+<div class="sum" id="sum"></div>
+<div class="ops" id="ops"></div>
+</section>
+</main>
+<!--CHESSJS-->
+<!--OPENINGS-->
+<!--REPS-->
+<script>
+{
+const {Chess} = ChessLib;
+const $ = id => document.getElementById(id);
+const GLYPH = {k:"♚",q:"♛",r:"♜",b:"♝",n:"♞",p:"♟"};
+const NAMES = {k:"king",q:"queen",r:"rook",b:"bishop",n:"knight",p:"pawn"};
+const FILES = "abcdefgh";
+const HOUR = 3600e3, DAY = 24 * HOUR;
+const GAPS = [0, 4 * HOUR, DAY, 3 * DAY, 7 * DAY, 16 * DAY, 35 * DAY];
+const norm = s => s.replace(/[+#]/g, "");
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const sideName = s => s === "w" ? "White" : "Black";
+
+let store = {};
+try { store = JSON.parse(localStorage.getItem("chess-openings-v1")) || {}; } catch(e) { store = {}; }
+store.prog = store.prog || {};
+store.rep = store.rep || {};
+store.games = store.games || {w:0, d:0, l:0};
+const save = () => { try { localStorage.setItem("chess-openings-v1", JSON.stringify(store)); } catch(e) {} };
+
+const S = {tab: store.tab === "open" ? "open" : "rep", i:0, ri:0, side:"w", mode: store.mode === "practice" ? "practice" : "learn",
+  game:null, line:[], fixed:null, ply:0, mistakes:0, wrongHere:0, revealed:false, sel:null, legal:[], hint:null, flash:null, busy:false, done:false, fb:[], timer:null, play:null, gid:0, cardHidden:false, view:null, replay:null};
+{ const a = OPENINGS.findIndex(o => o.id === store.op); if (a >= 0) S.i = a;
+  const b = REPS.findIndex(r => r.id === store.rp); if (b >= 0) S.ri = b; }
+S.side = S.tab === "rep" ? REPS[S.ri].side : (store.side === "b" || store.side === "w" ? store.side : OPENINGS[S.i].side);
+
+const op = () => OPENINGS[S.i];
+const rep = () => REPS[S.ri];
+const userTurn = () => !S.play && !S.done && S.ply < S.line.length && (S.ply % 2 === 0 ? "w" : "b") === S.side;
+const oppName = () => S.side === "w" ? "Black" : "White";
+const push = (kind, title, text) => { const m = {kind, title, text}; S.fb.push(m); if (S.fb.length > 3) S.fb.shift(); return m; };
+
+/* ---------- repertoire tree ---------- */
+const stat = k => store.rep[k];
+const isDue = k => { const s = stat(k); return !s || s.d <= Date.now(); };
+function userNodes(u, path, out) { // collects keys of user moves in a subtree
+  const p = [...path, u.m]; out.push(p.join(" "));
+  for (const o of u.r) userNodes(o.n, [...p, o.m], out);
+  return out;
+}
+function need(u, path) { const ks = userNodes(u, path, []); return ks.filter(isDue).length / ks.length; }
+function rootChoices(r) { return r.side === "w" ? null : r.root.r; }
+function pick(opts, path) {
+  const sc = opts.map(o => o.w * (0.2 + need(o.n, [...path, o.m])));
+  let x = Math.random() * sc.reduce((a, b) => a + b, 0);
+  for (let k = 0; k < opts.length; k++) { x -= sc[k]; if (x <= 0) return opts[k]; }
+  return opts[opts.length - 1];
+}
+function buildLine(fixed) { // fixed: array of SAN to follow, or null for a weighted pick
+  const r = rep(), line = [], path = [];
+  let u = r.side === "w" ? r.root : null, opts = r.side === "w" ? null : r.root.r;
+  const label = w => w >= 40 ? "Main reply" : w >= 15 ? "Common reply" : "Less common reply";
+  while (true) {
+    if (u) {
+      path.push(u.m);
+      line.push({san: u.m, why: u.why, key: path.join(" ")});
+      if (!u.r.length) break;
+      opts = u.r; u = null;
+    } else {
+      const want = fixed && fixed[path.length];
+      const o = (want && opts.find(x => x.m === want)) || pick(opts, path);
+      const others = opts.filter(x => x !== o).map(x => x.m);
+      line.push({san: o.m, why: o.why, tag: label(o.w), others});
+      path.push(o.m);
+      u = o.n;
+    }
+  }
+  return line;
+}
+function allLines() {
+  const r = rep(), out = [];
+  const walkU = (u, path) => { const p = [...path, u.m]; if (!u.r.length) out.push(p); for (const o of u.r) walkU(o.n, [...p, o.m]); };
+  if (r.side === "w") walkU(r.root, []); else for (const o of r.root.r) walkU(o.n, [o.m]);
+  return out;
+}
+function lineKeys(p) { // keys of the user's moves along a full path
+  const ks = [];
+  for (let k = 0; k < p.length; k++) if ((k % 2 === 0 ? "w" : "b") === rep().side) ks.push(p.slice(0, k + 1).join(" "));
+  return ks;
+}
+function lineStatus(p) {
+  const ks = lineKeys(p), sts = ks.map(stat);
+  if (sts.every(s => !s)) return "new";
+  if (sts.every(s => s && s.s >= 2)) return ks.some(isDue) ? "due" : "solid";
+  return "learning";
+}
+function fmt(p) { let t = ""; p.forEach((m, k) => { t += (k % 2 === 0 ? (k / 2 + 1) + "." : "") + m + " "; }); return t.trim(); }
+function record(key, good) {
+  const s = store.rep[key] || {s:0, d:0, n:0, x:0};
+  s.n++;
+  if (good) { s.s = Math.min(s.s + 1, GAPS.length - 1); s.d = Date.now() + GAPS[s.s]; }
+  else { s.s = 0; s.x++; s.d = Date.now(); }
+  store.rep[key] = s; save();
+}
+
+/* ---------- running a line ---------- */
+function start(newLine = true) {
+  clearTimeout(S.timer);
+  S.play = null; S.gid++; S.cardHidden = false; stopReplay(); evDrop("move"); evDrop("chk"); evDrop("hint");
+  if (S.tab === "rep") {
+    S.side = rep().side;
+    if (newLine || !S.line.length) S.line = buildLine(S.fixed);
+    S.fixed = null;
+    store.rp = rep().id;
+  } else {
+    S.line = op().moves.map(([san, why]) => ({san, why}));
+    store.op = op().id; store.side = S.side;
+  }
+  store.tab = S.tab; store.mode = S.mode; save();
+  S.game = new Chess(); S.ply = 0; S.mistakes = 0; S.wrongHere = 0; S.revealed = false; S.sel = null; S.legal = []; S.hint = null; S.flash = null; S.busy = false; S.done = false; S.fb = [];
+  push("info", "You play " + sideName(S.side), S.side === "w" ? "Make the first move." : "White moves first, then you answer.");
+  prompt(); render(); renderList(); advance();
+}
+
+function moveSquares(san) { const m = S.game.move(san); S.game.undo(); return {from:m.from, to:m.to}; }
+
+function prompt() {
+  S.hint = null;
+  if (S.mode === "learn" && userTurn()) S.hint = moveSquares(S.line[S.ply].san);
+}
+
+function advance() {
+  if (S.ply >= S.line.length) return finish();
+  if (userTurn()) return;
+  S.busy = true;
+  S.timer = setTimeout(() => {
+    const st = S.line[S.ply];
+    S.game.move(st.san); S.ply++; S.busy = false;
+    let text = st.why;
+    if (st.tag) text += " (" + st.tag + (st.others.length ? "; you've also prepared " + st.others.join(", ") : "") + ".)";
+    push("opp", oppName() + " plays " + st.san, text);
+    if (S.ply >= S.line.length) { render(); return finish(); }
+    prompt(); render();
+  }, S.ply === 0 ? 450 : 700);
+  render();
+}
+
+function finish() {
+  S.done = true; S.hint = null;
+  if (S.tab === "rep") {
+    const ls = allLines(), c = {solid:0, due:0, learning:0, new:0};
+    ls.forEach(p => c[lineStatus(p)]++);
+    const head = S.mode === "practice" ? (S.mistakes === 0 ? "Clean line" : "End of this line") : "End of this line";
+    const miss = S.mode === "practice" && S.mistakes ? S.mistakes + (S.mistakes === 1 ? " mistake. " : " mistakes. ") + "Those moves will come back sooner. " : "";
+    push("done", head, miss + c.solid + " of " + ls.length + " lines solid. Tap Next line for another branch.");
+  } else {
+    const k = op().id + "-" + S.side, p = store.prog[k] || {learn:0, runs:0, clean:0};
+    if (S.mode === "learn") { p.learn++; push("done", "Line complete", "Now switch to Practice and play it with no hints."); }
+    else {
+      p.runs++;
+      if (S.mistakes === 0) { p.clean++; push("done", "Clean run", p.clean >= 3 ? "No mistakes. You've mastered this line from this side." : "No mistakes. " + p.clean + " of 3 clean runs to master it."); }
+      else push("done", "Line complete", S.mistakes + (S.mistakes === 1 ? " mistake" : " mistakes") + " this time. Run it again for a clean one.");
+    }
+    store.prog[k] = p; save();
+  }
+  render(); renderList();
+}
+
+function tap(sq) {
+  if (S.replay) return endReplay();
+  if (S.play ? !playTurn() : (S.busy || !userTurn())) return;
+  if (S.sel && S.legal.some(m => m.to === sq)) return S.play ? playUser(S.sel, sq) : tryMove(S.sel, sq);
+  const pc = S.game.get(sq);
+  if (pc && pc.color === S.side && S.sel !== sq) { S.sel = sq; S.legal = S.game.moves({square:sq, verbose:true}); }
+  else { S.sel = null; S.legal = []; }
+  render();
+}
+
+function tryMove(from, to) {
+  const cands = S.legal.filter(m => m.to === to);
+  const m = cands.find(x => !x.promotion || x.promotion === "q") || cands[0];
+  const st = S.line[S.ply];
+  S.sel = null; S.legal = [];
+  if (norm(m.san) === norm(st.san)) {
+    if (S.tab === "rep" && st.key && S.mode === "practice") record(st.key, S.wrongHere === 0 && !S.revealed);
+    if (S.tab === "rep" && st.key && S.mode === "learn" && !stat(st.key)) { store.rep[st.key] = {s:0, d:0, n:0, x:0}; save(); }
+    S.game.move({from, to, promotion:m.promotion});
+    S.ply++; S.wrongHere = 0; S.revealed = false; S.hint = null;
+    push("ok", "Correct: " + m.san, st.why);
+    render(); advance();
+  } else {
+    S.mistakes++; S.wrongHere++; S.flash = to;
+    const which = S.tab === "rep" ? "your repertoire move" : "the book move";
+    if (S.wrongHere >= 2) reveal("Not quite again");
+    else { const msg = push("bad", m.san + " isn't " + which, "It's legal, but you prepared something else here. Try again, or tap Show move."); evCompare(msg, m.san, st.san); }
+    render();
+    setTimeout(() => { S.flash = null; render(); }, 650);
+  }
+}
+
+function reveal(title) {
+  const st = S.line[S.ply];
+  S.revealed = true;
+  S.hint = moveSquares(st.san);
+  push("info", (title ? title + ". " : "") + (S.tab === "rep" ? "Your move here is " : "The book move is ") + st.san, st.why + " Play it to continue.");
+}
+
+/* ---------- drawing ---------- */
+function render() {
+  const rp = S.tab === "rep";
+  $("tagline").textContent = rp ? "Drill the openings you always play. Every common reply gets your prepared answer, and the lines you miss come back sooner." : "Play the book moves. You'll hear right away when a move is off, and why the book move is played.";
+  if ($("sideseg").hidden !== rp) { $("sideseg").hidden = rp; setTimeout(fit, 0); }
+  $("name").textContent = rp ? rep().name : op().name;
+  $("fam").textContent = (rp ? "Your repertoire as " + sideName(rep().side) : op().family + " · you play " + sideName(S.side)) + " · " + (S.mode === "learn" ? "Learn mode" : "Practice mode");
+  $("intro").textContent = rp ? rep().intro : op().intro;
+  $("barfill").style.width = (S.play ? 100 : 100 * S.ply / S.line.length) + "%";
+  const yourTurn = userTurn() && !S.busy;
+  const ask = yourTurn ? (S.mode === "learn" ? "<b>Your move: play " + esc(S.line[S.ply].san) + "</b> · " : "<b>Your move</b> · ") : S.done ? "<b>Line finished</b> · " : "";
+  $("step").innerHTML = S.replay ? "<b>Why " + esc(S.replay.ref.bad) + " is wrong</b> · " + (S.replay.i ? esc(fmtOne(S.replay.ref, S.replay.i - 1)) + " · " + S.replay.i + " of " + S.replay.ref.moves.length + " · " : "") + "tap the board to skip"
+    : S.play ? (S.play.over ? "<b>Game over</b> · " : playTurn() ? "<b>Your move</b> · " : S.slow ? "<b>Stockfish is slow to answer, restarting it…</b> · " : "<b>Stockfish is thinking…</b> · ") + "vs Stockfish, level " + S.play.lvl
+    : ask + "move " + S.ply + " of " + S.line.length + (S.mode === "practice" ? " · mistakes: " + S.mistakes : "");
+  $("fb").innerHTML = S.fb.map((m, i) => '<div class="msg ' + m.kind + '"><b class="k">' + esc(m.title) + (/[.!?]$/.test(m.title) ? "" : ".") + "</b> " + esc(m.text) + (m.ref && !S.play ? ' <button class="rl" data-rp="' + i + '">' + (m.ref.seen ? "Watch it again" : "Watch the line") + "</button>" : "") + "</div>").join("");
+  const canPlay = EV.state !== "failed";
+  if (S.replay) {
+    $("show").textContent = "Skip"; $("show").disabled = false;
+    $("restart").textContent = "Restart"; $("restart").disabled = false;
+  } else if (S.play) {
+    $("show").textContent = S.play.over ? "Play again" : "Hint";
+    $("show").disabled = S.play.over ? !canPlay : !playTurn();
+    $("restart").textContent = S.play.over ? "Restart" : "Resign";
+    $("restart").disabled = false;
+  } else if (S.done) {
+    $("show").textContent = "Play on"; $("show").disabled = !canPlay;
+    $("restart").textContent = "Restart"; $("restart").disabled = false;
+  } else {
+    $("show").textContent = "Show move"; $("show").disabled = !userTurn() || S.busy;
+    $("restart").textContent = "Restart"; $("restart").disabled = false;
+  }
+  $("next").textContent = rp ? "Next line" : "Next opening";
+  $("next").className = S.done || (S.play && S.play.over) ? "pri" : "";
+  drawCard(rp, canPlay);
+  $("sw").setAttribute("aria-pressed", S.side === "w"); $("sb").setAttribute("aria-pressed", S.side === "b");
+  $("ml").setAttribute("aria-pressed", S.mode === "learn"); $("mp").setAttribute("aria-pressed", S.mode === "practice");
+  $("op").value = rp ? "r:" + S.ri : "o:" + S.i;
+  $("about").querySelector("summary").textContent = rp ? "About this repertoire" : "About this opening";
+
+  const G = S.view || S.game, hist = G.history();
+  $("moves").innerHTML = hist.length ? esc(fmt(hist)) : "No moves yet.";
+
+  const vh = G.history({verbose:true}), last = vh[vh.length - 1], board = G.board();
+  let kingSq = null;
+  if (G.inCheck()) board.forEach(row => row.forEach(p => { if (p && p.type === "k" && p.color === G.turn()) kingSq = p.square; }));
+  const targets = new Set(S.legal.map(m => m.to));
+  let out = "";
+  for (let vr = 0; vr < 8; vr++) for (let vf = 0; vf < 8; vf++) {
+    const r = S.side === "w" ? vr : 7 - vr, f = S.side === "w" ? vf : 7 - vf;
+    const sq = FILES[f] + (8 - r), p = board[r][f], cls = ["sq"];
+    if ((r + f) % 2 === 1) cls.push("d");
+    if (last && (last.from === sq || last.to === sq)) cls.push("last");
+    if (S.sel === sq) cls.push("sel");
+    if (S.hint && (S.hint.from === sq || S.hint.to === sq)) cls.push("hint");
+    if (S.flash === sq) cls.push("flash");
+    if (kingSq === sq) cls.push("chk");
+    let inner = targets.has(sq) ? (p ? '<span class="ring"></span>' : '<span class="dot"></span>') : "";
+    if (p) inner += '<span class="pc ' + p.color + '">' + GLYPH[p.type] + "︎</span>";
+    if (vf === 0) inner += '<span class="cr">' + (8 - r) + "</span>";
+    if (vr === 7) inner += '<span class="cf">' + FILES[f] + "</span>";
+    out += '<button class="' + cls.join(" ") + '" data-sq="' + sq + '" aria-label="' + sq + (p ? ", " + (p.color === "w" ? "white " : "black ") + NAMES[p.type] : "") + '">' + inner + "</button>";
+  }
+  $("board").innerHTML = out;
+  if (!S.view) evShow();
+}
+
+function renderList() {
+  if (S.tab === "rep") {
+    const ls = allLines(), c = {solid:0, due:0, learning:0, new:0};
+    const st = ls.map(lineStatus); st.forEach(s => c[s]++);
+    $("lh").textContent = "Your lines: " + rep().name;
+    $("lp").textContent = "Next line picks a branch for you, leaning toward common replies and moves you missed or haven't seen. Tap a line below to drill that exact one. A line is solid once you've answered every move in it right twice in a row in Practice. Progress stays in this browser.";
+    $("sum").innerHTML = '<span><b>' + c.solid + '</b> solid</span><span><b>' + c.due + '</b> due for review</span><span><b>' + c.learning + '</b> learning</span><span><b>' + c.new + '</b> new</span>';
+    const names = {solid:"Solid", due:"Due for review", learning:"Learning", new:"New"};
+    $("ops").innerHTML = ls.map((p, i) => '<button class="op" data-l="' + i + '"><span class="ln">' + esc(fmt(p)) + '</span><span class="st ' + st[i] + '">' + names[st[i]] + "</span></button>").join("");
+  } else {
+    $("lh").textContent = "Your openings";
+    $("lp").textContent = "Learn mode highlights your next move. Practice mode hides it: three clean practice runs mark an opening as mastered. Progress stays in this browser.";
+    $("sum").innerHTML = "";
+    $("ops").innerHTML = OPENINGS.map((o, i) => {
+      const tag = s => { const p = store.prog[o.id + "-" + s], nm = sideName(s);
+        if (!p) return "<span>" + nm + ": not started</span>";
+        if (p.clean >= 3) return '<span class="m">' + nm + ": mastered</span>";
+        return "<span>" + nm + ": " + p.clean + " of 3 clean</span>"; };
+      return '<button class="op" data-i="' + i + '" aria-current="' + (i === S.i) + '"><strong>' + esc(o.name) + "</strong><small>" + esc(o.family) + " · usually played as " + sideName(o.side) + " · " + Math.ceil(o.moves.length / 2) + ' moves</small><span class="pg">' + tag(o.side) + tag(o.side === "w" ? "b" : "w") + "</span></button>";
+    }).join("");
+  }
+}
+
+/* ---------- controls ---------- */
+$("op").innerHTML = '<optgroup label="My repertoire">' + REPS.map((r, i) => '<option value="r:' + i + '">' + esc(r.name) + " (" + sideName(r.side) + ")</option>").join("") + '</optgroup><optgroup label="Openings">' + OPENINGS.map((o, i) => '<option value="o:' + i + '">' + esc(o.name) + " (" + sideName(o.side) + ")</option>").join("") + "</optgroup>";
+const top = () => window.scrollTo({top:0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"});
+$("board").addEventListener("click", e => { const b = e.target.closest(".sq"); if (b) tap(b.dataset.sq); });
+$("op").addEventListener("change", e => {
+  const [t, n] = e.target.value.split(":");
+  if (t === "r") { S.tab = "rep"; S.ri = +n; } else { S.tab = "open"; S.i = +n; S.side = op().side; }
+  start();
+});
+try { if (matchMedia("(min-width: 861px)").matches) $("about").open = true; } catch(e) {}
+$("sw").addEventListener("click", () => { if (S.side !== "w") { S.side = "w"; start(); } });
+$("sb").addEventListener("click", () => { if (S.side !== "b") { S.side = "b"; start(); } });
+$("ml").addEventListener("click", () => { if (S.mode !== "learn") { S.mode = "learn"; start(false); } });
+$("mp").addEventListener("click", () => { if (S.mode !== "practice") { S.mode = "practice"; start(false); } });
+$("show").addEventListener("click", () => {
+  if (S.replay) return endReplay();
+  if (S.play) { if (S.play.over) startPlay(); else playHint(); return; }
+  if (S.done) { startPlay(); return; }
+  if (!userTurn() || S.busy) return;
+  if (S.mode === "practice" && !S.revealed) S.mistakes++;
+  reveal(""); render();
+});
+$("restart").addEventListener("click", () => { if (S.play && !S.play.over) endGame("loss", "resignation"); else start(false); });
+$("dcplay").addEventListener("click", () => startPlay());
+$("fb").addEventListener("click", e => { const b = e.target.closest("[data-rp]"); if (!b || S.busy || S.play) return; const m = S.fb[+b.dataset.rp]; if (m && m.ref) startReplay(m.ref); });
+$("dcnext").addEventListener("click", () => $("next").click());
+$("dcx").addEventListener("click", () => { S.cardHidden = true; render(); });
+$("next").addEventListener("click", () => { if (S.tab === "open") { S.i = (S.i + 1) % OPENINGS.length; S.side = op().side; } start(true); });
+$("ops").addEventListener("click", e => {
+  const b = e.target.closest(".op"); if (!b) return;
+  if (S.tab === "rep") S.fixed = allLines()[+b.dataset.l];
+  else { S.i = +b.dataset.i; S.side = op().side; }
+  start(true); top();
+});
+/* ---------- engine (Stockfish 10, runs in a background worker) ---------- */
+const SF_URL = "https://cdn.jsdelivr.net/npm/stockfish.js@10.0.2/stockfish.js";
+const EV = {w:null, state:"off", job:null, queue:[], cache:{}, want:null, shown:null, skill:20, boots:0, restarts:0, gen:0};
+const evKey = fen => fen.split(" ").slice(0, 4).join(" ");
+/* every waiting job gets its fail callback, so nothing waits forever */
+function evFail() {
+  const waiting = (EV.job ? [EV.job] : []).concat(EV.queue);
+  EV.state = "failed"; EV.queue = []; EV.job = null; EV.gen++;
+  try { EV.w && EV.w.terminate(); } catch(e) {}
+  $("boardbox").classList.add("noeval"); fit();
+  waiting.forEach(j => { clearTimeout(j.wd); if (!j.stopping && j.fail) j.fail(j); });
+}
+function evBoot() {
+  const gen = ++EV.gen;
+  try {
+    const url = URL.createObjectURL(new Blob(['importScripts("' + SF_URL + '");'], {type:"text/javascript"}));
+    EV.w = new Worker(url);
+  } catch(e) { return evFail(); }
+  EV.state = "loading"; EV.skill = 20; EV.boots++;
+  EV.w.onmessage = e => { if (gen === EV.gen) evLine(String(e.data)); };
+  EV.w.onerror = () => { if (gen === EV.gen) evRestart("error"); };
+  EV.w.postMessage("uci");
+  clearTimeout(EV.to);
+  EV.to = setTimeout(() => { if (gen === EV.gen && EV.state === "loading") evRestart("load"); }, 30000);
+}
+function evStart() { if (EV.state === "off") evBoot(); }
+/* the worker stopped answering or crashed: start a fresh one and keep going */
+function evRestart(why) {
+  if (EV.state === "failed") return;
+  const j = EV.job; EV.job = null;
+  if (j) { clearTimeout(j.wd); if (!j.stopping) { j.tries = (j.tries || 0) + 1; if (j.tries > 1 && j.fail) { j.fail(j); } else EV.queue.unshift(j); } }
+  EV.restarts++;
+  try { EV.w && EV.w.terminate(); } catch(e) {}
+  if (EV.boots >= 4) return evFail();
+  evBoot();
+}
+function evLine(l) {
+  if (l === "uciok") { EV.state = "ready"; clearTimeout(EV.to); EV.w.postMessage("setoption name Hash value 16"); evNext(); return; }
+  const j = EV.job; if (!j) return;
+  const m = l.match(/^info .*?\bdepth (\d+) .*?\bscore (cp|mate) (-?\d+)( upperbound| lowerbound)?/);
+  const mp = l.match(/ multipv (\d+)/);
+  if (m && !m[4] && !j.stopping && (!mp || mp[1] === "1")) {
+    const n = +m[3], sgn = j.turn === "w" ? 1 : -1;
+    j.d = +m[1];
+    j.mate = m[2] === "mate" ? (n > 0 ? n : -Math.abs(n) || -0.0001) * sgn : null;
+    j.s = (m[2] === "cp" ? n : (n > 0 ? 100000 - n : -100000 - n)) * sgn;
+    const pv = l.match(/ pv (.+)$/); if (pv) j.pv = pv[1].trim().split(/\s+/);
+    if (j.on) j.on(j);
+  }
+  if (l.indexOf("bestmove") === 0) {
+    clearTimeout(j.wd);
+    EV.job = null; j.best = l.split(" ")[1];
+    if (!j.stopping && (j.d != null || j.kind === "move")) {
+      if (!j.nocache && j.d != null) EV.cache[evKey(j.fen)] = {s:j.s, mate:j.mate, d:j.d, best:j.best, pv:j.pv};
+      if (j.end) j.end(j);
+    } else if (!j.stopping && j.fail) j.fail(j);
+    evNext();
+  }
+}
+function evNext() {
+  if (EV.state !== "ready" || EV.job) return;
+  while (EV.queue.length) {
+    const j = EV.queue.shift(), c = EV.cache[evKey(j.fen)];
+    if (c && !j.nocache && c.d >= j.depth - 2) { Object.assign(j, c); if (j.on) j.on(j); if (j.end) j.end(j); continue; }
+    EV.job = j; j.turn = j.fen.split(" ")[1]; j.d = null; j.pv = null; j.started = Date.now();
+    const sk = j.skill == null ? 20 : j.skill;
+    if (sk !== EV.skill) { EV.w.postMessage("setoption name Skill Level value " + sk); EV.skill = sk; }
+    EV.w.postMessage("position fen " + j.fen);
+    EV.w.postMessage("go depth " + j.depth + " movetime " + j.ms);
+    /* watchdog: a search should end soon after its time limit */
+    j.wd = setTimeout(() => { if (EV.job === j) evRestart("stall"); }, j.ms + 6000);
+    return;
+  }
+}
+function evAsk(j, front) {
+  if (EV.state === "failed") { if (j.fail) setTimeout(() => j.fail(j), 0); return; }
+  front ? EV.queue.unshift(j) : EV.queue.push(j); evNext();
+}
+function evDrop(kind) {
+  EV.queue = EV.queue.filter(j => j.kind !== kind);
+  const j = EV.job;
+  if (j && j.kind === kind && !j.stopping) {
+    j.stopping = true; EV.w.postMessage("stop");
+    /* if the stopped search never reports back, don't let it block the next one */
+    clearTimeout(j.wd); j.wd = setTimeout(() => { if (EV.job === j) evRestart("stop"); }, 2500);
+  }
+}
+/* if the phone paused the page, check the engine as soon as it's back */
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState !== "visible") return;
+  const j = EV.job;
+  if (j && j.started && Date.now() - j.started > j.ms + 3000) evRestart("wake");
+});
+/* bar: White's share of the bar, from the score in centipawns (White's view) */
+function evDraw(e) {
+  const bar = $("evalbar"), flip = S.side === "b";
+  bar.classList.toggle("flip", flip);
+  if (!e) { bar.classList.add("wait"); $("evalfill").style.height = "50%"; $("evaln").textContent = ""; bar.setAttribute("aria-label", "Engine evaluation: working"); return; }
+  bar.classList.remove("wait");
+  const pct = e.mate != null ? (e.s > 0 ? 100 : 0) : 100 / (1 + Math.exp(-0.0045 * e.s));
+  $("evalfill").style.height = pct.toFixed(1) + "%";
+  const whiteUp = e.s >= 0, lab = $("evaln");
+  lab.textContent = e.mate != null ? "M" + Math.abs(Math.round(e.mate)) : (Math.abs(e.s) / 100).toFixed(1);
+  lab.className = (whiteUp !== flip ? "bot" : "top") + (whiteUp ? " onw" : " onb");
+  bar.setAttribute("aria-label", "Engine evaluation: " + evWords(e.s, e.mate, "w"));
+}
+function evWords(s, mate, pov, you) {
+  const v = pov === "w" ? s : -s, who = you ? "you" : "White";
+  if (mate != null) return (v > 0 ? "mate in " + Math.abs(Math.round(mate)) + " for " : "getting mated in " + Math.abs(Math.round(mate)) + " for ") + who;
+  return (v >= 0 ? "+" : "−") + (Math.abs(v) / 100).toFixed(1) + (you ? "" : " for White");
+}
+function evShow() {
+  if (EV.state === "failed") return;
+  const fen = S.game.fen(), c = EV.cache[evKey(fen)];
+  if (c && c.d >= 14) { EV.shown = fen; evDraw(c); return; }
+  if (EV.want === fen) return;
+  EV.want = fen;
+  evDrop("cur");
+  if (EV.shown !== fen && !c) $("evalbar").classList.add("wait");
+  if (c) evDraw(c);
+  evAsk({kind:"cur", fen, depth:16, ms:2500, on: j => { if (j.fen === S.game.fen() && j.d >= 6) { EV.shown = j.fen; evDraw(j); } }});
+}
+/* after a wrong move, compare it with the book move, and show the line that punishes it */
+function evCompare(msg, badSan, bookSan) {
+  if (EV.state === "failed") return;
+  const g = new Chess(S.game.fen()), pov = S.side, res = {}, fen0 = S.game.fen(), gid = S.gid;
+  g.move(badSan); const fb = g.fen(); g.undo(); g.move(bookSan); const fk = g.fen();
+  const done = () => {
+    if (!res.bad || !res.book || !S.fb.includes(msg)) return;
+    const u = e => (pov === "w" ? e.s : -e.s);
+    const a = res.bad, b = res.book, diff = u(b) - u(a);
+    const ref = refLine(fen0, badSan, a.pv);
+    const lt = ref ? lineText(ref, 1) : "";
+    const at = evWords(a.s, a.mate, pov, true), bt = evWords(b.s, b.mate, pov, true);
+    let t;
+    if (diff >= 60) {
+      t = " Engine check: " + (diff >= 150 ? "it's a real mistake." : "a small step back.") + (lt ? " Best play goes " + lt + ", and" : "") + " you'd be at " + at + " instead of " + bt + " after " + bookSan + ".";
+    } else if (diff > -60) {
+      t = " Engine check: about the same (" + at + " vs " + bt + "), so it's playable, just not your plan.";
+    } else t = " Engine check: the engine likes it a bit more (" + at + " vs " + bt + "), but " + bookSan + " fits your plan.";
+    if (ref) { ref.eval = {s:a.s, mate:a.mate}; ref.losing = diff >= 60; msg.ref = ref; }
+    msg.text += t; render();
+    /* a real mistake: play the punishment on the board right away, while it's fresh */
+    if (ref && ref.losing && gid === S.gid && !S.play && !S.busy && S.game.fen() === fen0) startReplay(ref);
+  };
+  evDrop("cur"); EV.want = null;
+  evAsk({kind:"cmp", fen:fk, depth:14, ms:1200, end: j => { res.book = {s:j.s, mate:j.mate}; done(); }}, true);
+  evAsk({kind:"cmp", fen:fb, depth:14, ms:1500, end: j => { res.bad = {s:j.s, mate:j.mate, pv:j.pv || (j.best ? [j.best] : null)}; done(); }}, true);
+  setTimeout(() => { if (EV.state === "ready") evShow(); }, 0);
+}
+/* the wrong move plus up to 8 moves of the engine's best play after it, as SAN */
+function refLine(fen, badSan, pv) {
+  if (!pv || !pv.length) return null;
+  const g = new Chess(fen), moves = [];
+  try { moves.push(g.move(badSan).san); } catch(e) { return null; }
+  for (const u of pv.slice(0, 8)) {
+    let mv = null;
+    try { mv = g.move({from:u.slice(0, 2), to:u.slice(2, 4), promotion:u[4] || undefined}); } catch(e) {}
+    if (!mv) break;
+    moves.push(mv.san);
+    if (g.isGameOver()) break;
+  }
+  if (moves.length < 2) return null;
+  const p = fen.split(" ");
+  return {fen, bad:badSan, moves, num:+p[5], turn:p[1]};
+}
+/* move i of the line with its number, like 6...Qb6 or 7.Bc1 */
+function fmtOne(ref, i) {
+  const k = (ref.turn === "b" ? 1 : 0) + i, n = ref.num + Math.floor(k / 2);
+  return n + (k % 2 ? "..." : ".") + ref.moves[i];
+}
+function lineText(ref, from) {
+  let out = [];
+  for (let i = from; i < ref.moves.length; i++) {
+    const k = (ref.turn === "b" ? 1 : 0) + i, n = ref.num + Math.floor(k / 2);
+    out.push(k % 2 === 0 ? n + "." + ref.moves[i] : (i === from ? n + "..." : "") + ref.moves[i]);
+  }
+  return out.join(" ");
+}
+/* play the losing line on the board, then put the position back */
+function startReplay(ref) {
+  stopReplay();
+  clearTimeout(S.timer);
+  S.view = new Chess(); S.game.history().forEach(x => S.view.move(x)); if (S.view.fen() !== ref.fen) S.view = new Chess(ref.fen); S.replay = {ref, i:0, gid:S.gid}; S.busy = true; S.sel = null; S.legal = []; S.flash = null;
+  ref.seen = true;
+  if (ref.eval) { EV.shown = null; evDraw(ref.eval); }
+  render();
+  const tick = () => {
+    const r = S.replay; if (!r || r.ref !== ref) return;
+    if (r.gid !== S.gid) return stopReplay();
+    if (r.i >= ref.moves.length) return endReplay();
+    try { S.view.move(ref.moves[r.i]); } catch(e) { return endReplay(); }
+    r.i++; render();
+    r.t = setTimeout(tick, r.i >= ref.moves.length ? 1800 : 1000);
+  };
+  S.replay.t = setTimeout(tick, 500);
+}
+function stopReplay() {
+  if (!S.replay) return;
+  clearTimeout(S.replay.t);
+  S.replay = null; S.view = null; S.busy = false; EV.want = null; EV.shown = null;
+}
+function endReplay() {
+  if (!S.replay) return;
+  const ref = S.replay.ref;
+  stopReplay();
+  if (!S.play && !S.done) {
+    const st = S.line[S.ply];
+    if (st) S.fb = S.fb.filter(m => m.title !== "Back to your position");
+    if (st) push("info", "Back to your position", "That's how " + ref.bad + " goes wrong. Now find your move" + (S.mode === "learn" ? ": " + st.san + "." : "."));
+  }
+  render();
+}
+
+/* ---------- playing on against Stockfish ---------- */
+const LVL = () => Math.max(1, Math.min(20, store.lvl || 5));
+const engParams = l => ({skill: l >= 20 ? 20 : l - 1, depth: l <= 4 ? l + 1 : l < 20 ? 6 + l : 22, ms: Math.min(2000, 150 + l * 90)});
+const playTurn = () => !!S.play && !S.play.over && !S.busy && S.game.turn() === S.side;
+function startPlay() {
+  if (EV.state === "failed") return;
+  clearTimeout(S.timer); S.gid++; stopReplay();
+  evDrop("move"); evDrop("chk"); evDrop("hint");
+  S.game = new Chess(); S.line.forEach(st => S.game.move(st.san));
+  S.ply = S.line.length; S.done = false; S.hint = null; S.sel = null; S.legal = []; S.flash = null; S.busy = false; S.cardHidden = false;
+  S.play = {lvl: LVL(), over:null};
+  S.fb = [];
+  push("info", "Playing on against Stockfish", "Level " + S.play.lvl + " of 20. It goes up when you win and down when you lose." + (EV.state === "ready" ? "" : " The engine is still loading, so its first move may take a moment."));
+  if (!playOver() && S.game.turn() !== S.side) engineMove();
+  render();
+}
+function engineMove() {
+  const gid = S.gid, fen = S.game.fen(), p = engParams(S.play.lvl);
+  S.busy = true; S.slow = false;
+  evDrop("cur"); EV.want = null;
+  const live = () => gid === S.gid && S.play && !S.play.over && S.game.fen() === fen;
+  const apply = (u, backup) => {
+    if (!live()) return;
+    clearTimeout(S.slowT);
+    let mv = null;
+    if (u && u !== "(none)") { try { mv = S.game.move({from:u.slice(0, 2), to:u.slice(2, 4), promotion:u[4] || undefined}); } catch(e) {} }
+    if (!mv && !backup) return apply(backupMove(fen), true);
+    S.busy = false; S.slow = false; if (backup) S.play.backups = (S.play.backups || 0) + 1;
+    if (!mv) { push("info", "Stockfish couldn't find a move", "Tap Restart or Next line to carry on."); render(); return; }
+    push("opp", "Stockfish plays " + mv.san, (S.game.inCheck() ? "You're in check. " : "") + (backup ? "The engine didn't answer, so this move came from a simple backup. If it keeps happening, reload the page." : ""));
+    if (!playOver()) render();
+  };
+  /* if it's taking much longer than it should, say so instead of sitting silent */
+  clearTimeout(S.slowT);
+  S.slowT = setTimeout(() => { if (live() && S.busy) { S.slow = true; render(); } }, p.ms + 4000);
+  /* last resort: whatever happens to the engine, a move arrives */
+  setTimeout(() => { if (live() && S.busy) apply(backupMove(fen), true); }, p.ms + (S.play.backups ? 6000 : 15000));
+  evAsk({kind:"move", nocache:true, fen, skill:p.skill, depth:p.depth, ms:p.ms, end: j => apply(j.best, false), fail: () => apply(backupMove(fen), true)});
+}
+/* a simple backup player for when the engine can't answer: grabs material, avoids leaving pieces hanging */
+function backupMove(fen) {
+  const val = {p:1, n:3, b:3, r:5, q:9, k:0}, g = new Chess(fen), ms = g.moves({verbose:true});
+  if (!ms.length) return null;
+  let best = null, bs = -1e9;
+  for (const m of ms) {
+    g.move(m);
+    let sc = (m.captured ? val[m.captured] * 10 : 0) + (m.promotion ? 80 : 0) + Math.random();
+    if (g.isCheckmate()) sc += 1e6;
+    else {
+      let worst = 0;
+      for (const r of g.moves({verbose:true})) {
+        if (r.captured) worst = Math.max(worst, val[r.captured] * 10);
+        g.move(r); if (g.isCheckmate()) worst = Math.max(worst, 1e5); g.undo();
+      }
+      sc -= worst;
+      if (g.inCheck()) sc += 2;
+    }
+    g.undo();
+    if (sc > bs) { bs = sc; best = m; }
+  }
+  return best.from + best.to + (best.promotion || "");
+}
+function playUser(from, to) {
+  const cands = S.legal.filter(m => m.to === to), m = cands.find(x => !x.promotion || x.promotion === "q") || cands[0];
+  S.sel = null; S.legal = []; S.hint = null;
+  const before = S.game.fen(), cb = EV.cache[evKey(before)], gid = S.gid, pov = S.side;
+  S.game.move({from, to, promotion:m.promotion});
+  if (playOver()) return;
+  if (EV.state === "ready") {
+    const r = {};
+    const judge = () => {
+      if (!r.a || !r.b || gid !== S.gid) return;
+      const u = v => pov === "w" ? v : -v, loss = u(r.a.s) - u(r.b.s);
+      if (loss < 120) return;
+      let better = "";
+      try { const bm = new Chess(before).move({from:r.a.best.slice(0, 2), to:r.a.best.slice(2, 4), promotion:r.a.best[4] || undefined}); if (bm && bm.san !== m.san) better = " " + bm.san + " was stronger."; } catch(e) {}
+      push("bad", (loss >= 300 ? "Blunder: " : "Mistake: ") + m.san, "That gave up about " + (Math.min(loss, 999) / 100).toFixed(1) + " pawns." + better);
+      render();
+    };
+    evDrop("cur"); EV.want = null;
+    if (cb && cb.d >= 8 && cb.best) r.a = cb;
+    else evAsk({kind:"chk", fen:before, depth:11, ms:800, end: j => { r.a = {s:j.s, best:j.best}; judge(); }});
+    evAsk({kind:"chk", fen:S.game.fen(), depth:11, ms:800, end: j => { r.b = {s:j.s}; judge(); }});
+  }
+  engineMove();
+  render();
+}
+function playOver() {
+  const g = S.game; if (!g.isGameOver()) return false;
+  const res = g.isCheckmate() ? (g.turn() === S.side ? "loss" : "win") : "draw";
+  const why = g.isCheckmate() ? "checkmate" : g.isStalemate() ? "stalemate" : g.isThreefoldRepetition() ? "repetition" : g.isInsufficientMaterial() ? "insufficient material" : "the 50-move rule";
+  endGame(res, why); return true;
+}
+function endGame(res, why) {
+  const old = S.play.lvl, nl = Math.max(1, Math.min(20, old + (res === "win" ? 2 : res === "loss" ? -1 : 0)));
+  store.lvl = nl; store.games[res[0]] = (store.games[res[0]] || 0) + 1; save();
+  Object.assign(S.play, {over:res, why, next:nl}); S.busy = false; S.hint = null; S.cardHidden = false; S.gid++;
+  evDrop("move"); evDrop("chk"); evDrop("hint");
+  push(res === "loss" ? "bad" : "done", gameHead(), levelNote(old, nl));
+  render();
+}
+function gameHead() {
+  const p = S.play;
+  if (p.over === "loss") return p.why === "resignation" ? "You resigned" : "Stockfish won by checkmate";
+  if (p.over === "win") return "You won by checkmate";
+  return "Draw by " + p.why;
+}
+function levelNote(old, nl) {
+  return nl > old ? "Next game: level " + nl + ", up from " + old + "." : nl < old ? "Next game: level " + nl + ", down from " + old + "." : "Next game stays at level " + nl + ".";
+}
+function playHint() {
+  if (!playTurn()) return;
+  const fen = S.game.fen(), c = EV.cache[evKey(fen)];
+  const show = best => {
+    if (!S.play || S.game.fen() !== fen || !best) return;
+    let mv = null; try { mv = new Chess(fen).move({from:best.slice(0, 2), to:best.slice(2, 4), promotion:best[4] || undefined}); } catch(e) {}
+    if (!mv) return;
+    S.hint = {from:mv.from, to:mv.to}; push("info", "Hint: " + mv.san, "That's the engine's top choice here."); render();
+  };
+  if (c && c.best && c.d >= 10) return show(c.best);
+  push("info", "Looking for a hint", "One moment."); render();
+  evDrop("cur"); EV.want = null;
+  evAsk({kind:"hint", fen, depth:14, ms:1500, end: j => show(j.best)}, true);
+}
+function drawCard(rp, canPlay) {
+  const card = $("donecard"), show = !S.cardHidden && ((S.done && !S.play) || (S.play && S.play.over));
+  card.hidden = !show; if (!show) return;
+  const h = $("dch"), p = $("dcp");
+  $("dcnext").textContent = rp ? "Next line" : "Next opening";
+  $("dcplay").hidden = !canPlay;
+  if (S.play) {
+    h.textContent = gameHead(); h.className = S.play.over === "loss" ? "lose" : S.play.over === "draw" ? "draw" : "";
+    const g = store.games;
+    p.textContent = levelNote(S.play.lvl, S.play.next) + " Your record: " + g.w + " won, " + g.d + " drawn, " + g.l + " lost.";
+    $("dcplay").textContent = "Play again";
+  } else {
+    h.textContent = "✓ Line complete"; h.className = "";
+    const how = S.mode === "practice" ? (S.mistakes === 0 ? "Clean, with no mistakes." : S.mistakes + (S.mistakes === 1 ? " mistake" : " mistakes") + ", so those moves come back sooner.") : "You played every move of this line.";
+    p.textContent = how + (canPlay ? " Play on from here against Stockfish at level " + LVL() + "?" : " Playing on needs the engine, which didn't load.");
+    $("dcplay").textContent = "Play on vs Stockfish";
+  }
+}
+
+/* on phones, size the board so the feedback and buttons stay on screen */
+function fit() {
+  const box = document.querySelector(".boardbox");
+  if (innerWidth > 860) { box.style.maxWidth = ""; return; }
+  const reserve = document.querySelector("header").offsetHeight + 16 + 30 + 48 + 158 + 12;
+  box.style.maxWidth = Math.max(260, innerHeight - reserve) + "px";
+}
+addEventListener("resize", fit);
+start();
+fit();
+setTimeout(evStart, 300);
+}
+</script>
+</body>
+</html>

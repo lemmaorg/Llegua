@@ -1,0 +1,70 @@
+d4 100 | White opens with the queen's pawn.
+  Nf6 | The King's Indian move order. Starting with ...Nf6 keeps White from playing e4 for free.
+    c4 70 | White takes queenside space.
+      g6 | Fianchetto, as in your Modern.
+        Nc3 70 | Development.
+          Bg7 | Takes the long diagonal.
+            e4 85 | The big center.
+              d6 | Controls e5 and prepares ...e5.
+                Nf3 50 | Classical development.
+                  O-O | Castle first.
+                    Be2 100 | White prepares to castle.
+                      e5 | The King's Indian break: hit d4 before White finishes developing.
+                        O-O 70 | White castles.
+                          Nc6 | More pressure on d4.
+                            d5 100 | White closes the center.
+                              Ne7 | The knight heads for the kingside, where your attack with ...Nd7 and ...f5 will come.
+                        d5 30 | White closes the center right away.
+                          a5 | Slows White's queenside push with b4 and gives your knight c5.
+                f3 25 | The Sämisch: White guards e4 and plans Be3 and Qd2.
+                  O-O | Castle.
+                    Be3 100 | White develops and eyes Qd2.
+                      e5 | Strike the center.
+                        d5 50 | White closes the center.
+                          Nh5 | Heads for f4 and prepares ...f5.
+                        Nge2 50 | White keeps the tension.
+                          c6 | Gets ready to open lines in the center with ...exd4 and ...d5.
+                Be2 15 | The Averbakh setup: Be2, then Bg5.
+                  O-O | Castle.
+                    Bg5 100 | The bishop restrains ...e5 and eyes your knight.
+                      c5 | Hits d4. This is the main answer to the Averbakh.
+                f4 10 | The Four Pawns Attack: a huge center.
+                  O-O | Castle first.
+                    Nf3 100 | Supports e5.
+                      c5 | Hit the center at once, before it rolls forward.
+            Nf3 15 | White delays e4.
+              O-O | Castle.
+                e4 60 | Now the big center.
+                  d6 | Same position as the Classical line. ...e5 comes next.
+                g3 40 | White fianchettoes too.
+                  d6 | Your usual setup. ...Nbd7 and ...e5 come next.
+        g3 15 | White fianchettoes.
+          Bg7 | Takes the long diagonal.
+            Bg2 100 | White's bishop faces yours.
+              O-O | Castle.
+                Nf3 100 | Development.
+                  d6 | Your usual setup. ...Nbd7 and ...e5 come next.
+        Nf3 15 | Development.
+          Bg7 | Takes the long diagonal.
+            Nc3 50 | Development.
+              O-O | Castle. If e4 comes, ...d6 and ...e5 follow.
+            g3 50 | White fianchettoes.
+              O-O | Castle. ...d6 and ...e5 come next.
+    Nf3 20 | A flexible start.
+      g6 | Fianchetto.
+        c4 50 | White takes space.
+          Bg7 | Takes the long diagonal. Nc3 and e4 lead back to your main lines.
+        Bf4 30 | The London setup.
+          Bg7 | Takes the long diagonal.
+            e3 100 | White builds the London.
+              O-O | Castle. ...d6 and ...Nh5 can chase the f4 bishop later.
+        g3 20 | White fianchettoes.
+          Bg7 | Takes the long diagonal.
+    Bg5 5 | The Trompowsky: White eyes your knight.
+      Ne4 | Hits the bishop and avoids doubled pawns.
+        Bf4 100 | The bishop retreats.
+          c5 | Hits d4 at once.
+    Bf4 5 | The London.
+      g6 | Fianchetto.
+        e3 100 | White builds the London.
+          Bg7 | Takes the long diagonal. Castling and ...d6 come next.
