@@ -1,6 +1,7 @@
 {
   "name": "chess-openings-trainer",
   "version": "1.0.0",
+  "license": "MIT",
   "private": true,
   "description": "Browser chess openings trainer: learn named openings and drill your own repertoire against Stockfish.",
   "scripts": {

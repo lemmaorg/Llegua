@@ -62,4 +62,4 @@ node tools/engcheck.js src/library.js italian,scotch 0 1   # flags moves Stockfi
 
 ## Licence
 
-No licence chosen yet. chess.js keeps its BSD-2-Clause licence (header in `vendor/chess.js`). Stockfish is GPL and is loaded from a CDN, not included here.
+MIT. See [LICENSE](LICENSE). chess.js keeps its BSD-2-Clause licence (header in `vendor/chess.js`). Stockfish is GPL and is loaded from a CDN, not included here.
