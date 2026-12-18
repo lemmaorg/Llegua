@@ -1,4 +1,6 @@
-# Chess Openings Trainer
+# Llegua
+
+Chess openings trainer for the browser.
 
 A chess openings trainer that runs in the browser, in one HTML file. Pick an opening from the library and learn it move by move, with the reason for each move. Every opening branches on the opponent's common replies, so you drill your answer to each of them. Lines you miss come back sooner, like flashcards. Wrong moves get shown why they fail, with Stockfish replying.
 
