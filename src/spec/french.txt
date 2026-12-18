@@ -1,0 +1,72 @@
+#name: French Defense
+#side: b
+#group: Black vs 1.e4
+#intro: You meet 1.e4 with ...e6 and ...d5, accepting a cramped game for a very solid one. White usually builds a pawn chain with e5, and you hit its base with ...c5 and ...f6. Covers the Classical, Steinitz, Advance, Exchange and Tarrasch lines.
+e4 100 | White opens with the king's pawn.
+  e6 | The French: you prepare ...d5 with a pawn behind it.
+    d4 95 | White takes the full center.
+      d5 | Strikes at e4 right away.
+        Nc3 40 | White defends e4 with the knight.
+          Nf6 | The Classical: you hit e4 again.
+            Bg5 50 | White pins the knight that hits e4.
+              Be7 | Breaks the pin.
+                e5 100 | White kicks the knight.
+                  Nfd7 | The knight drops back and gets ready for ...c5.
+                    Bxe7 100 | White trades bishops.
+                      Qxe7 | Recapture with the queen.
+                        f4 100 | White props up e5.
+                          O-O | Castle first. ...c5 comes next to hit d4.
+                            Nf3 100 | White develops.
+                              c5 | Hits the base of White's pawn chain.
+            e5 50 | The Steinitz: White kicks the knight at once.
+              Nfd7 | The knight drops back and gets ready for ...c5.
+                f4 100 | White props up e5.
+                  c5 | Hits the base of White's pawn chain.
+                    Nf3 100 | White develops and covers d4.
+                      Nc6 | Adds pressure on d4.
+                        Be3 100 | White defends d4 again.
+                          cxd4 | Open the c-file.
+                            Nxd4 100 | White recaptures.
+                              Bc5 | Pins the knight to the e3 bishop and adds pressure on d4.
+        e5 25 | The Advance: White grabs space at once.
+          c5 | Hits the base of White's chain right away.
+            c3 100 | White supports d4.
+              Nc6 | Adds pressure on d4.
+                Nf3 100 | White defends d4 again.
+                  Qb6 | A third attacker on d4, and the queen eyes b2.
+                    a3 40 | White prepares b4 to gain queenside space.
+                      c4 | Closes the queenside, so b4 can't open lines.
+                    Bd3 30 | White develops toward your king.
+                      cxd4 | Take, so White's d4 pawn is short of defenders.
+                        cxd4 100 | White recaptures.
+                          Bd7 | Develop, and keep d4 under fire. Taking it now runs into Bb5+ tricks.
+                    Be2 30 | White develops quietly.
+                      cxd4 | Open the c-file.
+                        cxd4 100 | White recaptures.
+                          Nh6 | The knight heads for f5 to hit d4 once more.
+        exd5 20 | The Exchange: White simplifies.
+          exd5 | Recapture. Your c8 bishop is free now.
+            Bd3 60 | White develops.
+              Nc6 | Develops and hits d4.
+                c3 100 | White supports d4.
+                  Bd6 | Develop, then castle.
+            Nf3 40 | White develops.
+              Bd6 | Develop, then castle.
+                Bd3 100 | White develops.
+                  Ne7 | The knight goes to e7, keeping the f-pawn free.
+        Nd2 15 | The Tarrasch: White keeps c3 free for a pawn.
+          c5 | Hits d4 right away.
+            exd5 70 | White opens the center.
+              Qxd5 | Recapture with the queen. You avoid an isolated pawn.
+                Ngf3 100 | White develops.
+                  cxd4 | Trade off White's center.
+                    Bc4 100 | White hits your queen.
+                      Qd6 | The queen steps back. ...Nf6 and ...Be7 come next.
+            Ngf3 30 | White develops.
+              cxd4 | Trade off White's center.
+                exd5 100 | White takes on d5.
+                  Qxd5 | Recapture with the queen. ...Nc6 and ...Nf6 come next.
+    d3 5 | The King's Indian Attack: White plays a slow setup.
+      d5 | Takes the center.
+        Nd2 100 | White supports e4.
+          Nf6 | Develops. ...c5, ...Nc6 and ...Be7 follow.

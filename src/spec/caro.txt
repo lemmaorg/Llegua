@@ -1,0 +1,58 @@
+#name: Caro-Kann Defense
+#side: b
+#group: Black vs 1.e4
+#intro: You meet 1.e4 with ...c6 and ...d5. Unlike the French, your light-squared bishop gets out before ...e6. A very solid choice. Covers the Classical, the Advance, the Exchange and Panov, and the Two Knights.
+e4 100 | White opens with the king's pawn.
+  c6 | The Caro-Kann: you prepare ...d5 with a pawn behind it.
+    d4 90 | White takes the full center.
+      d5 | Hits e4.
+        Nc3 35 | White defends e4 with the knight.
+          dxe4 | Take. Your bishop gets out next.
+            Nxe4 100 | White recaptures.
+              Bf5 | The Classical: the bishop develops and hits the knight.
+                Ng3 100 | The knight hits your bishop.
+                  Bg6 | The bishop stays on the diagonal.
+                    h4 70 | White threatens h5 to trap the bishop.
+                      h6 | Gives the bishop a retreat on h7.
+                        Nf3 100 | White develops.
+                          Nd7 | Develops and controls e5.
+                            h5 100 | White gains more space.
+                              Bh7 | The bishop is safe on h7.
+                    Nf3 30 | White develops.
+                      Nd7 | Develops and controls e5.
+        Nd2 15 | Another way to defend e4.
+          dxe4 | Take. Your bishop gets out next.
+            Nxe4 100 | White recaptures.
+              Bf5 | The bishop develops and hits the knight.
+                Ng3 100 | The knight hits your bishop.
+                  Bg6 | Back into the Classical lines.
+        e5 30 | The Advance: White grabs space.
+          Bf5 | The bishop gets out before ...e6 closes it in.
+            Nf3 55 | White develops quietly.
+              e6 | Opens the f8 bishop.
+                Be2 100 | White develops.
+                  c5 | Hits the base of White's center.
+            Nc3 25 | White prepares g4 to chase your bishop.
+              e6 | Opens the f8 bishop.
+                g4 100 | White chases the bishop.
+                  Bg6 | The bishop stays on the diagonal.
+                    Nge2 100 | White develops and supports f4.
+                      c5 | Hits the base of White's center.
+            h4 20 | White threatens g4 and h5 to trap the bishop.
+              h5 | Stops White's h-pawn from going further.
+        exd5 20 | The Exchange: White simplifies.
+          cxd5 | Recapture with a pawn and keep a central pawn.
+            Bd3 70 | White develops.
+              Nc6 | Develops and hits d4.
+                c3 100 | White supports d4.
+                  Nf6 | Develops.
+                    Bf4 100 | White develops.
+                      Bg4 | Your bishop gets out before ...e6.
+            c4 30 | The Panov Attack: White hits d5.
+              Nf6 | Defends d5.
+                Nc3 100 | White adds pressure on d5.
+                  e6 | Defends d5 solidly and opens the f8 bishop.
+    Nc3 10 | The Two Knights: White develops first.
+      d5 | Hits e4.
+        Nf3 100 | White develops.
+          Bg4 | Pins the f3 knight.

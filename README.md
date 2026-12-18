@@ -1,36 +1,62 @@
 # Chess Openings Trainer
 
-A chess openings trainer that runs in the browser, in one HTML file. Learn named openings move by move with the reason for each move, then drill your own repertoire (Nimzo-Larsen 1.b3 as White; Modern, Pirc and King's Indian setups as Black). Wrong moves get shown why they fail, with Stockfish replying.
+A chess openings trainer that runs in the browser, in one HTML file. Pick an opening from the library and learn it move by move, with the reason for each move. Every opening branches on the opponent's common replies, so you drill your answer to each of them. Lines you miss come back sooner, like flashcards. Wrong moves get shown why they fail, with Stockfish replying.
 
-**To use it:** open `index.html` in a browser. It loads Stockfish 10 and fonts from public CDNs, so it needs an internet connection.
+Build your own repertoire from the library: one for White, one for Black. The app merges the openings you choose into one tree to drill, tells you when two of them clash (say, the Italian and the Scotch both answer 2...Nc6), and lists the common replies you have no answer to yet.
+
+**To use it:** open `index.html` in a browser. It loads Stockfish 10 and fonts from public CDNs, so it needs an internet connection. Progress and your repertoire are saved in your browser.
+
+## The library
+
+| Group | Openings |
+|---|---|
+| White, 1.e4 | Italian Game, Ruy Lopez, Scotch Game |
+| White, 1.d4 | London System, Queen's Gambit |
+| White, other | Nimzo-Larsen Attack (1.b3) |
+| Black vs 1.e4 | Caro-Kann, French, Pirc, Scandinavian, Sicilian Najdorf |
+| Black vs 1.d4 | King's Indian Defense |
+| Black vs everything | Modern Defense |
+
+More are on the way.
 
 ## What's in this folder
 
 | Path | What it is |
 |---|---|
 | `index.html` | The built app. This is the file you open or host (GitHub Pages works) |
+| `src/spec/*.txt` | One file per opening: a header, then the move tree with a reason for every move |
+| `src/library.js` | All the openings, generated from `src/spec/` |
 | `src/template.html` | The app's HTML, CSS and JS, before the data is put in |
-| `src/openings.js` | The named openings library |
-| `src/reps.js` | Your repertoire trees (generated from `src/spec/`) |
-| `src/spec/*.txt` | Repertoire written as indented move lists: `move | reason`, opponent moves carry a weight |
 | `vendor/chess.js` | chess.js 1.0.0 (BSD-2-Clause, Jeff Hlywa), inlined into the build |
-| `build.js` | Puts template + chess.js + data together into `index.html` |
-| `tools/` | Checks used while building: legality checks, engine checks, simulated play |
+| `build.js` | Puts template + chess.js + library together into `index.html` |
+| `tools/` | Library generator, legality check, Stockfish check, smoke test |
 
-## Build
+## Adding an opening
 
-Needs Node.js 18 or newer. The build itself has no dependencies:
+Write `src/spec/<id>.txt`:
 
-```bash
-npm run build     # rebuilds index.html from src/
+```
+#name: Scotch Game
+#side: w
+#group: White, 1.e4
+#intro: One or two sentences on the opening's idea.
+e4 | Your move, then a short reason.
+  e5 100 | An opponent reply: the move, a weight for how often it's played, then a reason.
+    Nf3 | Your answer to it.
 ```
 
-After editing a repertoire in `src/spec/`, regenerate `src/reps.js` first:
+Two spaces of indent per move. Your moves have no weight; every opponent reply has a weight and exactly one answer of yours under it. Lines end on one of your moves. The groups are listed in `tools/gen_lib.js`.
+
+## Build and check
+
+Needs Node.js 18 or newer:
 
 ```bash
-node tools/gen_reps2.js src/reps.js src/spec src/reps.js
-npm install       # only needed for the checks in tools/
-npm run verify    # every move in the repertoire is legal
+npm install          # only needed for the checks
+npm run build        # regenerates src/library.js and index.html
+npm run verify       # every move is legal and written correctly
+node tools/smoke.js  # loads the built page and drills lines, builds a repertoire, checks clashes
+node tools/engcheck.js src/library.js italian,scotch 0 1   # flags moves Stockfish dislikes
 ```
 
 ## Licence

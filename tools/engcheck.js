@@ -1,4 +1,4 @@
-// node engcheck2.js reps.js ids shard nshards
+// Compares every learner move with Stockfish. Usage: node tools/engcheck.js src/library.js id1,id2 shard nshards
 const vm=require('vm'),fs=require('fs'),path=require('path');
 const {Chess}=require('chess.js');
 const R=require(path.resolve(process.argv[2])); const only=process.argv[3].split(','); const shard=+process.argv[4], ns=+process.argv[5];

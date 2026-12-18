@@ -1,0 +1,34 @@
+#name: Scandinavian Defense
+#side: b
+#group: Black vs 1.e4
+#intro: You hit e4 at once with ...d5. After the trade your queen comes out early, but on a5 it is safe and active. A low-theory choice with a clear setup: ...Qa5, ...Nf6, ...c6, ...Bf5 and ...e6.
+e4 100 | White opens with the king's pawn.
+  d5 | The Scandinavian: you challenge e4 right away.
+    exd5 90 | White takes.
+      Qxd5 | Recapture with the queen.
+        Nc3 85 | White develops with gain of time against your queen.
+          Qa5 | The queen goes to a5, where it is safe and pins the knight.
+            d4 80 | White takes the center.
+              Nf6 | Develops.
+                Nf3 100 | White develops.
+                  c6 | Gives your queen a retreat and keeps White's pieces off b5 and d5.
+                    Bc4 60 | White develops actively.
+                      Bf5 | Develops outside the pawn chain before ...e6.
+                        Bd2 100 | White unpins the knight.
+                          e6 | Opens the f8 bishop. Your setup is complete.
+                    Bd2 40 | White unpins the knight first.
+                      Bf5 | Develops outside the pawn chain before ...e6.
+            Nf3 20 | White develops first.
+              Nf6 | Develops.
+                d4 100 | Back to the main line.
+                  c6 | Gives your queen a retreat and keeps White's pieces off b5 and d5.
+        Nf3 10 | White develops without hitting your queen.
+          Bg4 | Pins the knight.
+            Be2 100 | White unpins.
+              Nc6 | Develops. ...O-O-O can follow.
+        d4 5 | White takes the center.
+          e5 | Strikes at d4 right away. If White takes on e5, ...Qxd1+ trades queens and White's king loses the right to castle.
+    e5 5 | White pushes past.
+      Bf5 | Develops outside the pawn chain. ...e6 and ...c5 follow.
+    Nc3 5 | White defends e4.
+      d4 | Gains space and kicks the knight.

@@ -1,3 +1,7 @@
+#name: Pirc Defense
+#side: b
+#group: Black vs 1.e4
+#intro: Instead of 1...g6 you start with ...d6 and ...Nf6, so the knight hits e4 early. A good choice against players who like the Be3, Qd2 attack, because your ...c6 and ...b5 plan is ready for their long castling. Pairs well with the King's Indian against 1.d4.
 e4 100 | White opens with the king's pawn.
   d6 | The Pirc move order. You play ...d6 and ...Nf6 first, so the knight hits e4 before White can build the biggest centers.
     d4 85 | White takes the full center.

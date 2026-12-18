@@ -1,0 +1,47 @@
+#name: Scotch Game
+#side: w
+#group: White, 1.e4
+#intro: You open the center at once with d4. The game gets open and direct, with less theory to remember than the Ruy Lopez. Short answers to 2...d6 and 2...Nf6 are included.
+e4 | Takes the center and opens lines for the queen and the light-squared bishop.
+  e5 100 | Black claims an equal share of the center.
+    Nf3 | Develops toward the center and attacks e5 at once.
+      Nc6 85 | Defends e5 while developing a piece.
+        d4 | The Scotch: you challenge e5 right away and open the center.
+          exd4 100 | Black takes. Holding e5 would only give you more space.
+            Nxd4 | Recapture. Your knight sits in the center and you have a pawn on e4 against none.
+              Bc5 40 | Black develops and hits your d4 knight.
+                Nxc6 | Trade first, so the bishop's pressure on d4 hits nothing.
+                  Qf6 100 | Black threatens mate with ...Qxf2.
+                    Qd2 | Covers f2 and keeps your queen ready for Nc3 and Bd3 or long castling.
+                      dxc6 100 | Black recaptures toward the center and opens the c8 bishop.
+                        Nc3 | Develops. Bd3, castling and Na4 to hit the c5 bishop are your next ideas.
+              Nf6 45 | Black develops and hits e4.
+                Nxc6 | Trade first: after ...bxc6 your e5 push comes with gain of time.
+                  bxc6 100 | Black recaptures toward the center.
+                    e5 | Kicks the f6 knight out of its good square.
+                      Qe7 100 | Pins your e5 pawn to your king, so it can't be left unguarded.
+                        Qe2 | Defends e5 and breaks the pin.
+                          Nd5 100 | The knight finds a central square.
+                            c4 | Kicks the knight again and takes space.
+                              Nb6 50 | The knight drops back.
+                                Nd2 | Develops. Your knight can go to f3 or b3 later, and b3 and Bb2 can follow.
+                              Ba6 50 | Pins your c4 pawn against your queen.
+                                b3 | Supports c4, so the pin wins nothing.
+              Qh4 15 | Black goes after e4 with the queen.
+                Nb5 | Threatens Nxc7+, forking king and rook, so Black has no time to grab e4.
+      d6 8 | The Philidor Defense: solid, but a little passive.
+        d4 | Take the center while Black's setup is cramped.
+          exd4 40 | Black gives up the center.
+            Nxd4 | Recapture. You have more space and easy development.
+              Nf6 100 | Develops and hits e4.
+                Nc3 | Defends e4 and develops. Bf4 or Be3 and long or short castling follow.
+          Nf6 60 | Black hits e4 and keeps the pawn on e5.
+            Nc3 | Defends e4 and develops.
+              Nbd7 100 | Black's knight supports e5. This setup is called the Lion.
+                Bc4 | Aims at f7. Black has to watch for Bxf7+ and Ng5 tricks.
+      Nf6 7 | The Petroff Defense: Black counterattacks e4 instead of defending e5.
+        Nxe5 | Take the pawn. Black has to win it back carefully.
+          d6 100 | The right order: kick the knight first, then take on e4.
+            Nf3 | The knight goes back to f3.
+              Nxe4 100 | Black wins the pawn back.
+                d4 | Takes the center. Bd3 and castling come next.

@@ -1,3 +1,7 @@
+#name: Nimzo-Larsen Attack (1.b3)
+#side: w
+#group: White, other first moves
+#intro: You open 1.b3 and put the bishop on b2, where it pressures e5 and the long diagonal. Against ...e5 you pin the c6 knight with Bb5 and hit e5 with f4. Against ...d5 you develop calmly (Nf3, e3, Be2) and hit the center from the side with c4. A complete White repertoire in one, and one most club players rarely face.
 b3 | The Nimzo-Larsen. Your bishop goes to b2 and aims down the long diagonal at e5 and g7, a setup most club players rarely face.
   e5 40 | Black takes the center, right into the path of your b2 bishop.
     Bb2 | Hits e5 at once, so Black has to spend a move defending it.

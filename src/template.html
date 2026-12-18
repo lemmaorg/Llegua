@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Chess openings trainer</title>
-<meta name="claude:search" content="A chess openings and repertoire trainer on a tap-to-move board. Drill your prepared answer to each common reply in a repertoire such as the London System or the Modern Defense, with missed lines coming back sooner like flashcards. A second tab teaches ten classic openings move by move, marking each move correct or not and explaining why it is played.">
+<meta name="claude:search" content="A chess openings trainer on a tap-to-move board. A library of openings for White and Black, each branching on the opponent's common replies with a reason for every move. Drill any opening, or build your own White and Black repertoire: the app merges your picks, flags openings that clash and lists replies you have no answer to. Missed lines come back sooner, like flashcards.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -114,6 +114,18 @@ button:focus-visible,select:focus-visible,.sq:focus-visible{outline:3px solid va
 .st.solid{background:var(--ok);color:var(--bg);border-color:var(--ok)}
 .st.learning{background:light-dark(#fbefc7,#3d3413);border-color:light-dark(#e8cf75,#6b5a1d)}
 .st.due{border-color:var(--bad);color:var(--bad)}
+.mine{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:0 0 20px}
+.mine:empty{display:none}
+.mine p{margin:0 0 8px}.mine p:last-child{margin:0}
+.mine .note{color:var(--muted);font-size:14px}
+.mine .warn{color:var(--bad);font-size:14px}
+.mine .chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
+.mine .chips span{display:inline-flex;align-items:center;gap:4px;font-size:14px;padding:2px 4px 2px 12px;border-radius:999px;background:var(--bg);border:1px solid var(--line)}
+.mine .chips button{border:0;background:none;cursor:pointer;min-width:32px;min-height:32px;color:var(--muted);font-size:18px}
+.act{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--band);background:var(--band);color:var(--bandink);cursor:pointer;font-weight:600}
+.act.sec{background:var(--bg);color:inherit;border-color:var(--line)}
+.lg{margin:18px 0 8px;font-size:15px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.op .pg span.in{background:var(--band);color:var(--bandink);border-color:var(--band)}
 @media(max-width:860px){
 header h1,#tagline{display:none}
 header .wrap{padding-block:8px}
@@ -139,11 +151,10 @@ select{min-height:40px;flex:1 1 150px;max-width:none;padding:0 8px}
 <body>
 <header><div class="wrap">
 <h1>Chess openings trainer</h1>
-<p id="tagline">Play the book moves. You'll hear right away when a move is off, and why the book move is played.</p>
+<p id="tagline">Pick an opening from the library and drill it move by move, or build your own repertoire. Every common reply gets a prepared answer, and the lines you miss come back sooner.</p>
 <div class="ctl">
 <label for="op" style="position:absolute;left:-9999px">Opening</label>
 <select id="op"></select>
-<div class="seg" id="sideseg" role="group" aria-label="Your side"><button id="sw" aria-pressed="true">White</button><button id="sb" aria-pressed="false">Black</button></div>
 <div class="seg" role="group" aria-label="Mode"><button id="ml" aria-pressed="true">Learn</button><button id="mp" aria-pressed="false">Practice</button></div>
 </div>
 </div></header>
@@ -166,15 +177,20 @@ select{min-height:40px;flex:1 1 150px;max-width:none;padding:0 8px}
 </div>
 </section>
 <section class="list">
-<h2 id="lh">Your openings</h2>
+<div class="mine" id="mine"></div>
+<h2 id="lh">Lines</h2>
 <p id="lp"></p>
 <div class="sum" id="sum"></div>
 <div class="ops" id="ops"></div>
 </section>
+<section class="list" id="libsec">
+<h2>Opening library</h2>
+<p>Tap an opening to drill it. Add the ones you want to play to your repertoire: one White repertoire, one Black repertoire, saved in this browser.</p>
+<div id="lib"></div>
+</section>
 </main>
 <!--CHESSJS-->
-<!--OPENINGS-->
-<!--REPS-->
+<!--LIBRARY-->
 <script>
 {
 const {Chess} = ChessLib;
@@ -195,14 +211,86 @@ store.rep = store.rep || {};
 store.games = store.games || {w:0, d:0, l:0};
 const save = () => { try { localStorage.setItem("chess-openings-v1", JSON.stringify(store)); } catch(e) {} };
 
-const S = {tab: store.tab === "open" ? "open" : "rep", i:0, ri:0, side:"w", mode: store.mode === "practice" ? "practice" : "learn",
-  game:null, line:[], fixed:null, ply:0, mistakes:0, wrongHere:0, revealed:false, sel:null, legal:[], hint:null, flash:null, busy:false, done:false, fb:[], timer:null, play:null, gid:0, cardHidden:false, view:null, replay:null};
-{ const a = OPENINGS.findIndex(o => o.id === store.op); if (a >= 0) S.i = a;
-  const b = REPS.findIndex(r => r.id === store.rp); if (b >= 0) S.ri = b; }
-S.side = S.tab === "rep" ? REPS[S.ri].side : (store.side === "b" || store.side === "w" ? store.side : OPENINGS[S.i].side);
+/* ---------- library and the player's own repertoire ---------- */
+const byId = id => LIBRARY.find(o => o.id === id);
+// Browsers that used the first version, which had one fixed repertoire, keep it as their starting point.
+if (!store.mine) store.mine = Object.keys(store.rep).length ? {w:["larsen"], b:["modern"]} : {w:[], b:[]};
+store.mine.w = store.mine.w.filter(id => byId(id) && byId(id).side === "w");
+store.mine.b = store.mine.b.filter(id => byId(id) && byId(id).side === "b");
+const clone = x => JSON.parse(JSON.stringify(x));
+function mergeU(a, b, path, clashes) { // merges learner node b into a (a is a copy); same learner move at both
+  for (const ob of b.r) {
+    const oa = a.r.find(x => x.m === ob.m);
+    if (!oa) { a.r.push(clone(ob)); continue; }
+    oa.w = Math.max(oa.w, ob.w);
+    const p = [...path, ob.m];
+    if (oa.n.m !== ob.n.m) clashes.push({path: p, a: oa.n.m, b: ob.n.m});
+    else mergeU(oa.n, ob.n, [...p, ob.n.m], clashes);
+  }
+}
+function combine(side, ids) {
+  const clashes = [];
+  let root = null;
+  for (const id of ids) {
+    const o = byId(id);
+    if (!root) { root = clone(o.root); continue; }
+    if (side === "w" && root.m !== o.root.m) { clashes.push({path: [], a: root.m, b: o.root.m}); continue; }
+    mergeU(root, o.root, side === "w" ? [root.m] : [], clashes);
+  }
+  return {root, clashes};
+}
+function clashText(c) {
+  const at = c.path.length ? "after " + fmt(c.path) : "on move 1";
+  return at + " one plays " + moveLabel(c.path, c.a) + ", the other " + moveLabel(c.path, c.b);
+}
+function moveLabel(path, m) { const k = path.length; return (k % 2 === 0 ? (k / 2 + 1) + "." : (k + 1) / 2 + "...") + m; }
+let mineCache = {};
+function mine(side) {
+  if (!mineCache[side]) {
+    const ids = store.mine[side];
+    if (!ids.length) return null;
+    const c = combine(side, ids);
+    mineCache[side] = {id: "mine-" + side, mine: true, side, name: "My " + (side === "w" ? "White" : "Black") + " repertoire",
+      intro: "Your own repertoire, built from: " + ids.map(id => byId(id).name).join(", ") + ". Change it in the box below the board.",
+      root: c.root};
+  }
+  return mineCache[side];
+}
+function addMine(id) {
+  const o = byId(id), list = store.mine[o.side];
+  if (list.includes(id)) return null;
+  for (const other of list) {
+    const c = combine(o.side, [other, id]).clashes;
+    if (c.length) return byId(other).name + " and " + o.name + " clash: " + clashText(c[0]) + ". Remove " + byId(other).name + " first if you want to switch.";
+  }
+  list.push(id); mineCache = {}; save(); return null;
+}
+function removeMine(id) {
+  const o = byId(id); store.mine[o.side] = store.mine[o.side].filter(x => x !== id); mineCache = {}; save();
+}
+// Common first moves a repertoire should have an answer to, most frequent first.
+const COMMON = {
+  b: {"": [["e4", "1.e4"], ["d4", "1.d4"], ["c4", "1.c4 (English)"], ["Nf3", "1.Nf3 (Réti)"]]},
+  w: {e4: [["e5", "1...e5"], ["c5", "1...c5 (Sicilian)"], ["e6", "1...e6 (French)"], ["c6", "1...c6 (Caro-Kann)"], ["d5", "1...d5 (Scandinavian)"], ["d6", "1...d6 (Pirc)"], ["g6", "1...g6 (Modern)"], ["Nf6", "1...Nf6 (Alekhine)"]],
+      d4: [["d5", "1...d5"], ["Nf6", "1...Nf6"], ["e6", "1...e6"], ["f5", "1...f5 (Dutch)"], ["g6", "1...g6"]]}
+};
+function gaps(r) {
+  const list = r.side === "b" ? COMMON.b[""] : COMMON.w[r.root.m] || [];
+  const have = new Set(r.root.r.map(x => x.m));
+  return list.filter(([m]) => !have.has(m)).map(x => x[1]);
+}
+function covers(o) {
+  const rs = o.root.r.map(x => x.m);
+  if (o.side === "b") return "Against " + rs.map(m => "1." + m).join(", ");
+  return rs.length === 1 ? "1." + o.root.m + " " + rs[0] : "1." + o.root.m + " against " + rs.map(m => "1..." + m).join(", ");
+}
 
-const op = () => OPENINGS[S.i];
-const rep = () => REPS[S.ri];
+const S = {cur: "", side:"w", mode: store.mode === "practice" ? "practice" : "learn",
+  game:null, line:[], fixed:null, ply:0, mistakes:0, wrongHere:0, revealed:false, sel:null, legal:[], hint:null, flash:null, busy:false, done:false, fb:[], timer:null, play:null, gid:0, cardHidden:false, view:null, replay:null, msg:""};
+const validCur = c => { const [k, v] = String(c).split(":"); return k === "mine" ? !!mine(v) : k === "lib" && !!byId(v); };
+S.cur = [store.cur, store.rp && "lib:" + store.rp, "lib:" + LIBRARY[0].id].find(validCur);
+
+const rep = () => { const [k, v] = S.cur.split(":"); return k === "mine" ? mine(v) : byId(v); };
 const userTurn = () => !S.play && !S.done && S.ply < S.line.length && (S.ply % 2 === 0 ? "w" : "b") === S.side;
 const oppName = () => S.side === "w" ? "Black" : "White";
 const push = (kind, title, text) => { const m = {kind, title, text}; S.fb.push(m); if (S.fb.length > 3) S.fb.shift(); return m; };
@@ -274,16 +362,10 @@ function record(key, good) {
 function start(newLine = true) {
   clearTimeout(S.timer);
   S.play = null; S.gid++; S.cardHidden = false; stopReplay(); evDrop("move"); evDrop("chk"); evDrop("hint");
-  if (S.tab === "rep") {
-    S.side = rep().side;
-    if (newLine || !S.line.length) S.line = buildLine(S.fixed);
-    S.fixed = null;
-    store.rp = rep().id;
-  } else {
-    S.line = op().moves.map(([san, why]) => ({san, why}));
-    store.op = op().id; store.side = S.side;
-  }
-  store.tab = S.tab; store.mode = S.mode; save();
+  S.side = rep().side;
+  if (newLine || !S.line.length) S.line = buildLine(S.fixed);
+  S.fixed = null;
+  store.cur = S.cur; store.mode = S.mode; save();
   S.game = new Chess(); S.ply = 0; S.mistakes = 0; S.wrongHere = 0; S.revealed = false; S.sel = null; S.legal = []; S.hint = null; S.flash = null; S.busy = false; S.done = false; S.fb = [];
   push("info", "You play " + sideName(S.side), S.side === "w" ? "Make the first move." : "White moves first, then you answer.");
   prompt(); render(); renderList(); advance();
@@ -304,7 +386,7 @@ function advance() {
     const st = S.line[S.ply];
     S.game.move(st.san); S.ply++; S.busy = false;
     let text = st.why;
-    if (st.tag) text += " (" + st.tag + (st.others.length ? "; you've also prepared " + st.others.join(", ") : "") + ".)";
+    if (st.tag) text += " (" + st.tag + (st.others.length ? "; also covered here: " + st.others.join(", ") : "") + ".)";
     push("opp", oppName() + " plays " + st.san, text);
     if (S.ply >= S.line.length) { render(); return finish(); }
     prompt(); render();
@@ -314,22 +396,12 @@ function advance() {
 
 function finish() {
   S.done = true; S.hint = null;
-  if (S.tab === "rep") {
-    const ls = allLines(), c = {solid:0, due:0, learning:0, new:0};
-    ls.forEach(p => c[lineStatus(p)]++);
-    const head = S.mode === "practice" ? (S.mistakes === 0 ? "Clean line" : "End of this line") : "End of this line";
-    const miss = S.mode === "practice" && S.mistakes ? S.mistakes + (S.mistakes === 1 ? " mistake. " : " mistakes. ") + "Those moves will come back sooner. " : "";
-    push("done", head, miss + c.solid + " of " + ls.length + " lines solid. Tap Next line for another branch.");
-  } else {
-    const k = op().id + "-" + S.side, p = store.prog[k] || {learn:0, runs:0, clean:0};
-    if (S.mode === "learn") { p.learn++; push("done", "Line complete", "Now switch to Practice and play it with no hints."); }
-    else {
-      p.runs++;
-      if (S.mistakes === 0) { p.clean++; push("done", "Clean run", p.clean >= 3 ? "No mistakes. You've mastered this line from this side." : "No mistakes. " + p.clean + " of 3 clean runs to master it."); }
-      else push("done", "Line complete", S.mistakes + (S.mistakes === 1 ? " mistake" : " mistakes") + " this time. Run it again for a clean one.");
-    }
-    store.prog[k] = p; save();
-  }
+  const ls = allLines(), c = {solid:0, due:0, learning:0, new:0};
+  ls.forEach(p => c[lineStatus(p)]++);
+  const head = S.mode === "practice" ? (S.mistakes === 0 ? "Clean line" : "End of this line") : "End of this line";
+  const miss = S.mode === "practice" && S.mistakes ? S.mistakes + (S.mistakes === 1 ? " mistake. " : " mistakes. ") + "Those moves will come back sooner. " : "";
+  const next = S.mode === "learn" && c.solid === 0 ? "Tap Next line for another branch, or switch to Practice to play it with no hints." : "Tap Next line for another branch.";
+  push("done", head, miss + c.solid + " of " + ls.length + " lines solid. " + next);
   render(); renderList();
 }
 
@@ -349,15 +421,15 @@ function tryMove(from, to) {
   const st = S.line[S.ply];
   S.sel = null; S.legal = [];
   if (norm(m.san) === norm(st.san)) {
-    if (S.tab === "rep" && st.key && S.mode === "practice") record(st.key, S.wrongHere === 0 && !S.revealed);
-    if (S.tab === "rep" && st.key && S.mode === "learn" && !stat(st.key)) { store.rep[st.key] = {s:0, d:0, n:0, x:0}; save(); }
+    if (st.key && S.mode === "practice") record(st.key, S.wrongHere === 0 && !S.revealed);
+    if (st.key && S.mode === "learn" && !stat(st.key)) { store.rep[st.key] = {s:0, d:0, n:0, x:0}; save(); }
     S.game.move({from, to, promotion:m.promotion});
     S.ply++; S.wrongHere = 0; S.revealed = false; S.hint = null;
     push("ok", "Correct: " + m.san, st.why);
     render(); advance();
   } else {
     S.mistakes++; S.wrongHere++; S.flash = to;
-    const which = S.tab === "rep" ? "your repertoire move" : "the book move";
+    const which = "the move prepared here";
     if (S.wrongHere >= 2) reveal("Not quite again");
     else { const msg = push("bad", m.san + " isn't " + which, "It's legal, but you prepared something else here. Try again, or tap Show move."); evCompare(msg, m.san, st.san); }
     render();
@@ -369,17 +441,15 @@ function reveal(title) {
   const st = S.line[S.ply];
   S.revealed = true;
   S.hint = moveSquares(st.san);
-  push("info", (title ? title + ". " : "") + (S.tab === "rep" ? "Your move here is " : "The book move is ") + st.san, st.why + " Play it to continue.");
+  push("info", (title ? title + ". " : "") + "Your move here is " + st.san, st.why + " Play it to continue.");
 }
 
 /* ---------- drawing ---------- */
 function render() {
-  const rp = S.tab === "rep";
-  $("tagline").textContent = rp ? "Drill the openings you always play. Every common reply gets your prepared answer, and the lines you miss come back sooner." : "Play the book moves. You'll hear right away when a move is off, and why the book move is played.";
-  if ($("sideseg").hidden !== rp) { $("sideseg").hidden = rp; setTimeout(fit, 0); }
-  $("name").textContent = rp ? rep().name : op().name;
-  $("fam").textContent = (rp ? "Your repertoire as " + sideName(rep().side) : op().family + " · you play " + sideName(S.side)) + " · " + (S.mode === "learn" ? "Learn mode" : "Practice mode");
-  $("intro").textContent = rp ? rep().intro : op().intro;
+  const r = rep();
+  $("name").textContent = r.name;
+  $("fam").textContent = (r.mine ? "Your repertoire as " + sideName(r.side) : r.group + " · you play " + sideName(r.side)) + " · " + (S.mode === "learn" ? "Learn mode" : "Practice mode");
+  $("intro").textContent = r.intro;
   $("barfill").style.width = (S.play ? 100 : 100 * S.ply / S.line.length) + "%";
   const yourTurn = userTurn() && !S.busy;
   const ask = yourTurn ? (S.mode === "learn" ? "<b>Your move: play " + esc(S.line[S.ply].san) + "</b> · " : "<b>Your move</b> · ") : S.done ? "<b>Line finished</b> · " : "";
@@ -403,13 +473,12 @@ function render() {
     $("show").textContent = "Show move"; $("show").disabled = !userTurn() || S.busy;
     $("restart").textContent = "Restart"; $("restart").disabled = false;
   }
-  $("next").textContent = rp ? "Next line" : "Next opening";
+  $("next").textContent = "Next line";
   $("next").className = S.done || (S.play && S.play.over) ? "pri" : "";
-  drawCard(rp, canPlay);
-  $("sw").setAttribute("aria-pressed", S.side === "w"); $("sb").setAttribute("aria-pressed", S.side === "b");
+  drawCard(canPlay);
   $("ml").setAttribute("aria-pressed", S.mode === "learn"); $("mp").setAttribute("aria-pressed", S.mode === "practice");
-  $("op").value = rp ? "r:" + S.ri : "o:" + S.i;
-  $("about").querySelector("summary").textContent = rp ? "About this repertoire" : "About this opening";
+  $("op").value = S.cur;
+  $("about").querySelector("summary").textContent = r.mine ? "About this repertoire" : "About this opening";
 
   const G = S.view || S.game, hist = G.history();
   $("moves").innerHTML = hist.length ? esc(fmt(hist)) : "No moves yet.";
@@ -438,41 +507,64 @@ function render() {
   if (!S.view) evShow();
 }
 
-function renderList() {
-  if (S.tab === "rep") {
-    const ls = allLines(), c = {solid:0, due:0, learning:0, new:0};
-    const st = ls.map(lineStatus); st.forEach(s => c[s]++);
-    $("lh").textContent = "Your lines: " + rep().name;
-    $("lp").textContent = "Next line picks a branch for you, leaning toward common replies and moves you missed or haven't seen. Tap a line below to drill that exact one. A line is solid once you've answered every move in it right twice in a row in Practice. Progress stays in this browser.";
-    $("sum").innerHTML = '<span><b>' + c.solid + '</b> solid</span><span><b>' + c.due + '</b> due for review</span><span><b>' + c.learning + '</b> learning</span><span><b>' + c.new + '</b> new</span>';
-    const names = {solid:"Solid", due:"Due for review", learning:"Learning", new:"New"};
-    $("ops").innerHTML = ls.map((p, i) => '<button class="op" data-l="' + i + '"><span class="ln">' + esc(fmt(p)) + '</span><span class="st ' + st[i] + '">' + names[st[i]] + "</span></button>").join("");
+function renderMine() {
+  const r = rep(), sideW = r.side === "w" ? "White" : "Black", list = store.mine[r.side];
+  let h = "";
+  if (r.mine) {
+    const g = gaps(r);
+    h += '<p><b>Your ' + sideW + ' repertoire</b> is built from these openings. Remove one with its ×, or add more from the library below.</p>';
+    h += '<div class="chips">' + list.map(id => '<span>' + esc(byId(id).name) + '<button data-rm="' + id + '" aria-label="Remove ' + esc(byId(id).name) + '">×</button></span>').join("") + "</div>";
+    h += g.length ? '<p class="note">No answer yet to: ' + esc(g.join(", ")) + ". Add an opening from the library that covers " + (g.length > 1 ? "them" : "it") + ".</p>" : '<p class="note">Every common ' + (r.side === "w" ? "reply to your first move" : "first move") + " has an answer.</p>";
+  } else if (list.includes(r.id)) {
+    h += '<p>' + esc(r.name) + ' is in <b>your ' + sideW + ' repertoire</b>.</p><p><button class="act" data-go="mine:' + r.side + '">Drill my ' + sideW + ' repertoire</button> <button class="act sec" data-rm="' + r.id + '">Remove it</button></p>';
   } else {
-    $("lh").textContent = "Your openings";
-    $("lp").textContent = "Learn mode highlights your next move. Practice mode hides it: three clean practice runs mark an opening as mastered. Progress stays in this browser.";
-    $("sum").innerHTML = "";
-    $("ops").innerHTML = OPENINGS.map((o, i) => {
-      const tag = s => { const p = store.prog[o.id + "-" + s], nm = sideName(s);
-        if (!p) return "<span>" + nm + ": not started</span>";
-        if (p.clean >= 3) return '<span class="m">' + nm + ": mastered</span>";
-        return "<span>" + nm + ": " + p.clean + " of 3 clean</span>"; };
-      return '<button class="op" data-i="' + i + '" aria-current="' + (i === S.i) + '"><strong>' + esc(o.name) + "</strong><small>" + esc(o.family) + " · usually played as " + sideName(o.side) + " · " + Math.ceil(o.moves.length / 2) + ' moves</small><span class="pg">' + tag(o.side) + tag(o.side === "w" ? "b" : "w") + "</span></button>";
-    }).join("");
+    h += '<p><b>' + esc(r.name) + '</b> covers ' + esc(covers(r)) + ". Want to play it?</p><p><button class=\"act\" data-add=\"" + r.id + '">Add to my ' + sideW + " repertoire</button></p>";
   }
+  if (S.msg) h += '<p class="warn" role="alert">' + esc(S.msg) + "</p>";
+  $("mine").innerHTML = h;
+}
+
+function libLines(o) { const keep = S.cur; S.cur = "lib:" + o.id; const ls = allLines(), st = ls.map(lineStatus); S.cur = keep; return st; }
+
+function renderList() {
+  renderMine();
+  const ls = allLines(), c = {solid:0, due:0, learning:0, new:0};
+  const st = ls.map(lineStatus); st.forEach(s => c[s]++);
+  $("lh").textContent = "Lines: " + rep().name;
+  $("lp").textContent = "Next line picks a branch for you, leaning toward common replies and moves you missed or haven't seen. Tap a line below to drill that exact one. A line is solid once you've answered every move in it right twice in a row in Practice. Progress stays in this browser.";
+  $("sum").innerHTML = '<span><b>' + c.solid + '</b> solid</span><span><b>' + c.due + '</b> due for review</span><span><b>' + c.learning + '</b> learning</span><span><b>' + c.new + '</b> new</span>';
+  const names = {solid:"Solid", due:"Due for review", learning:"Learning", new:"New"};
+  $("ops").innerHTML = ls.map((p, i) => '<button class="op" data-l="' + i + '"><span class="ln">' + esc(fmt(p)) + '</span><span class="st ' + st[i] + '">' + names[st[i]] + "</span></button>").join("");
+  let lib = "", grp = "";
+  for (const o of LIBRARY) {
+    if (o.group !== grp) { if (grp) lib += "</div>"; grp = o.group; lib += '<h3 class="lg">' + esc(grp) + '</h3><div class="ops">'; }
+    const s = libLines(o), solid = s.filter(x => x === "solid").length, started = s.filter(x => x !== "new").length;
+    const tags = (store.mine[o.side].includes(o.id) ? '<span class="in">In my repertoire</span>' : "") +
+      (solid === s.length ? '<span class="m">All ' + s.length + " lines solid</span>" : "<span>" + (started ? solid + " of " + s.length + " lines solid" : s.length + " lines, not started") + "</span>");
+    lib += '<button class="op" data-go="lib:' + o.id + '" aria-current="' + (S.cur === "lib:" + o.id) + '"><strong>' + esc(o.name) + "</strong><small>" + esc(covers(o)) + '</small><span class="pg">' + tags + "</span></button>";
+  }
+  $("lib").innerHTML = lib + "</div>";
 }
 
 /* ---------- controls ---------- */
-$("op").innerHTML = '<optgroup label="My repertoire">' + REPS.map((r, i) => '<option value="r:' + i + '">' + esc(r.name) + " (" + sideName(r.side) + ")</option>").join("") + '</optgroup><optgroup label="Openings">' + OPENINGS.map((o, i) => '<option value="o:' + i + '">' + esc(o.name) + " (" + sideName(o.side) + ")</option>").join("") + "</optgroup>";
+function fillSelect() {
+  let h = "";
+  const own = ["w", "b"].filter(s => mine(s));
+  if (own.length) h += '<optgroup label="My repertoire">' + own.map(s => '<option value="mine:' + s + '">' + esc(mine(s).name) + "</option>").join("") + "</optgroup>";
+  let grp = "";
+  for (const o of LIBRARY) {
+    if (o.group !== grp) { if (grp) h += "</optgroup>"; grp = o.group; h += '<optgroup label="' + esc(grp) + '">'; }
+    h += '<option value="lib:' + o.id + '">' + esc(o.name) + "</option>";
+  }
+  $("op").innerHTML = h + "</optgroup>";
+  $("op").value = S.cur;
+}
+fillSelect();
 const top = () => window.scrollTo({top:0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"});
+const go = cur => { S.cur = cur; S.msg = ""; start(); };
 $("board").addEventListener("click", e => { const b = e.target.closest(".sq"); if (b) tap(b.dataset.sq); });
-$("op").addEventListener("change", e => {
-  const [t, n] = e.target.value.split(":");
-  if (t === "r") { S.tab = "rep"; S.ri = +n; } else { S.tab = "open"; S.i = +n; S.side = op().side; }
-  start();
-});
+$("op").addEventListener("change", e => go(e.target.value));
 try { if (matchMedia("(min-width: 861px)").matches) $("about").open = true; } catch(e) {}
-$("sw").addEventListener("click", () => { if (S.side !== "w") { S.side = "w"; start(); } });
-$("sb").addEventListener("click", () => { if (S.side !== "b") { S.side = "b"; start(); } });
 $("ml").addEventListener("click", () => { if (S.mode !== "learn") { S.mode = "learn"; start(false); } });
 $("mp").addEventListener("click", () => { if (S.mode !== "practice") { S.mode = "practice"; start(false); } });
 $("show").addEventListener("click", () => {
@@ -488,13 +580,25 @@ $("dcplay").addEventListener("click", () => startPlay());
 $("fb").addEventListener("click", e => { const b = e.target.closest("[data-rp]"); if (!b || S.busy || S.play) return; const m = S.fb[+b.dataset.rp]; if (m && m.ref) startReplay(m.ref); });
 $("dcnext").addEventListener("click", () => $("next").click());
 $("dcx").addEventListener("click", () => { S.cardHidden = true; render(); });
-$("next").addEventListener("click", () => { if (S.tab === "open") { S.i = (S.i + 1) % OPENINGS.length; S.side = op().side; } start(true); });
+$("next").addEventListener("click", () => start(true));
 $("ops").addEventListener("click", e => {
   const b = e.target.closest(".op"); if (!b) return;
-  if (S.tab === "rep") S.fixed = allLines()[+b.dataset.l];
-  else { S.i = +b.dataset.i; S.side = op().side; }
+  S.fixed = allLines()[+b.dataset.l];
   start(true); top();
 });
+$("lib").addEventListener("click", e => { const b = e.target.closest("[data-go]"); if (b) { go(b.dataset.go); top(); } });
+$("mine").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.go) return go(b.dataset.go);
+  if (b.dataset.add) { S.msg = addMine(b.dataset.add) || ""; fillSelect(); renderList(); return; }
+  if (b.dataset.rm) {
+    removeMine(b.dataset.rm); S.msg = "";
+    fillSelect();
+    if (!S.cur.startsWith("mine:")) renderList();
+    else go(rep() ? S.cur : "lib:" + b.dataset.rm); // the drilled repertoire changed, or is now empty
+  }
+});
+
 /* ---------- engine (Stockfish 10, runs in a background worker) ---------- */
 const SF_URL = "https://cdn.jsdelivr.net/npm/stockfish.js@10.0.2/stockfish.js";
 const EV = {w:null, state:"off", job:null, queue:[], cache:{}, want:null, shown:null, skill:20, boots:0, restarts:0, gen:0};
@@ -833,11 +937,11 @@ function playHint() {
   evDrop("cur"); EV.want = null;
   evAsk({kind:"hint", fen, depth:14, ms:1500, end: j => show(j.best)}, true);
 }
-function drawCard(rp, canPlay) {
+function drawCard(canPlay) {
   const card = $("donecard"), show = !S.cardHidden && ((S.done && !S.play) || (S.play && S.play.over));
   card.hidden = !show; if (!show) return;
   const h = $("dch"), p = $("dcp");
-  $("dcnext").textContent = rp ? "Next line" : "Next opening";
+  $("dcnext").textContent = "Next line";
   $("dcplay").hidden = !canPlay;
   if (S.play) {
     h.textContent = gameHead(); h.className = S.play.over === "loss" ? "lose" : S.play.over === "draw" ? "draw" : "";

@@ -1,0 +1,61 @@
+#name: Ruy Lopez
+#side: w
+#group: White, 1.e4
+#intro: You pressure the knight that defends e5. The Closed Ruy Lopez is a long fight where you slowly prepare d4 and improve every piece. Against the Berlin you win the pawn back with Re1 and avoid the early queen trade. Short answers to 2...d6 and 2...Nf6 are included.
+e4 | Takes the center and opens lines for the queen and the light-squared bishop.
+  e5 100 | Black claims an equal share of the center.
+    Nf3 | Develops toward the center and attacks e5 at once.
+      Nc6 85 | Defends e5 while developing a piece.
+        Bb5 | Attacks the knight that defends e5. It isn't a real threat yet, but the pressure lasts all game.
+          a6 75 | The Morphy Defense: Black asks the bishop right away whether it will take or retreat.
+            Ba4 | Keeps the pressure on c6 instead of trading the bishop.
+              Nf6 100 | Develops with an attack on e4.
+                O-O | You don't need to defend e4 yet: if Black takes it, Re1 wins it back. Castling first is the main line.
+                  Be7 75 | The Closed Ruy Lopez. Black gets ready to castle and leaves e4 alone.
+                    Re1 | Now e4 is protected for real, and Bxc6 followed by Nxe5 is a threat.
+                      b5 100 | Kicks the bishop and ends that threat.
+                        Bb3 | The bishop settles on the diagonal toward f7.
+                          d6 65 | Black defends e5 solidly and opens the c8 bishop.
+                            c3 | Prepares d4 and keeps a retreat on c2 for your bishop.
+                              O-O 100 | Black castles.
+                                h3 | Stops ...Bg4, which would pin the knight that supports d4. d4 comes next.
+                          O-O 35 | Black castles first. That keeps the Marshall Gambit (...d5) in the air.
+                            h3 | A calm way to sidestep the Marshall: you keep options of c3 and d4, or d3, next.
+                  Nxe4 25 | The Open Ruy Lopez: Black takes the pawn.
+                    d4 | Hits the center at once, while Black's knight on e4 is exposed.
+                      b5 100 | Black has to deal with the pin on the e-file and the bishop first.
+                        Bb3 | The bishop steps back and still eyes f7.
+                          d5 100 | Black supports the e4 knight.
+                            dxe5 | Takes back the pawn and gains space.
+                              Be6 100 | Black develops and protects d5.
+                                c3 | Gives your bishop a retreat on c2 and keeps the center under control.
+          Nf6 25 | The Berlin Defense: Black hits e4 at once.
+            O-O | Castle. If Black takes on e4, you win the pawn back.
+              Nxe4 75 | Black takes the pawn.
+                Re1 | Wins the pawn back without the early queen trade of the Berlin endgame.
+                  Nd6 100 | The knight steps away and attacks your bishop.
+                    Nxe5 | Takes the pawn back.
+                      Be7 100 | Black gets ready to castle.
+                        Bf1 | The bishop retreats safely. Your rook and knight stay active on the e-file.
+                          Nxe5 100 | Black trades the knight on e5.
+                            Rxe5 | Recapture with the rook.
+                              O-O 100 | Black castles.
+                                d4 | Takes the center. You keep a small, lasting edge in space.
+              Bc5 25 | Black develops instead of taking.
+                c3 | Prepares d4 to hit the bishop and take the center.
+      d6 8 | The Philidor Defense: solid, but a little passive.
+        d4 | Take the center while Black's setup is cramped.
+          exd4 40 | Black gives up the center.
+            Nxd4 | Recapture. You have more space and easy development.
+              Nf6 100 | Develops and hits e4.
+                Nc3 | Defends e4 and develops. Bf4 or Be3 and long or short castling follow.
+          Nf6 60 | Black hits e4 and keeps the pawn on e5.
+            Nc3 | Defends e4 and develops.
+              Nbd7 100 | Black's knight supports e5. This setup is called the Lion.
+                Bc4 | Aims at f7. Black has to watch for Bxf7+ and Ng5 tricks.
+      Nf6 7 | The Petroff Defense: Black counterattacks e4 instead of defending e5.
+        Nxe5 | Take the pawn. Black has to win it back carefully.
+          d6 100 | The right order: kick the knight first, then take on e4.
+            Nf3 | The knight goes back to f3.
+              Nxe4 100 | Black wins the pawn back.
+                d4 | Takes the center. Bd3 and castling come next.

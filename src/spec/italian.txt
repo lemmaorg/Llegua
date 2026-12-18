@@ -1,0 +1,71 @@
+#name: Italian Game
+#side: w
+#group: White, 1.e4
+#intro: You develop fast and aim the bishop at f7, the square only Black's king defends. The calm c3 and d3 setup keeps the center solid and leads to a long maneuvering game. Against 3...Nf6 you stay calm with d3 too, so one plan covers both. Short answers to 2...d6 and 2...Nf6 are included.
+e4 | Takes the center and opens lines for the queen and the light-squared bishop.
+  e5 100 | Black claims an equal share of the center.
+    Nf3 | Develops toward the center and attacks e5 at once.
+      Nc6 85 | Defends e5 while developing a piece.
+        Bc4 | The Italian bishop: it aims at f7, the square only Black's king defends.
+          Bc5 55 | The Giuoco Piano. Black mirrors the idea and aims the bishop at f2.
+            c3 | Takes d4 away from Black's knight and prepares d4 later.
+              Nf6 100 | Develops and hits e4.
+                d3 | Calm and solid: defends e4 and opens the c1 bishop. This quiet setup is the modern main line.
+                  d6 55 | Black copies the solid setup and opens the c8 bishop.
+                    O-O | Castle, so your king is safe before the center opens.
+                      O-O 70 | Black castles too.
+                        Re1 | The rook backs up e4 and supports a d4 push later.
+                          a6 100 | Makes room for ...Ba7, where your pawn pushes can't hit the bishop.
+                            Bb3 | Steps back before ...b5 or ...Na5 can chase it, still aiming at f7.
+                              Ba7 100 | The bishop tucks itself away.
+                                h3 | Stops ...Bg4 and ...Ng4, so the f3 knight stays free and f2 stays safe.
+                      a6 30 | Black keeps the king in the center a little longer and prepares ...Ba7.
+                        a4 | Takes queenside space, so ...b5 can't come with gain of time.
+                  a6 25 | Black makes room for ...Ba7 first.
+                    O-O | Castle before the center opens.
+                      d6 100 | Black supports e5 and opens the c8 bishop.
+                        a4 | Takes queenside space, so ...b5 is harder to play.
+                  d5 20 | Black strikes in the center at once.
+                    exd5 | Take, so Black doesn't get a big pawn center.
+                      Nxd5 100 | Black recaptures with the knight.
+                        Qb3 | Puts the queen behind the bishop, aimed at d5 and f7, and adds pressure on b7. Black has to spend time defending.
+          Nf6 45 | The Two Knights Defense: Black counterattacks e4.
+            d3 | Defends e4 calmly. You skip the sharp Ng5 lines and keep the same quiet plan.
+              Bc5 45 | Black goes back to a Giuoco Piano setup.
+                c3 | Prepares d4 and gives your bishop a retreat on c2 later.
+                  d6 60 | Solid support for e5.
+                    O-O | Castle.
+                      O-O 100 | Black castles too.
+                        Re1 | Backs up e4 and prepares Nbd2-f1-g3, the classic regrouping.
+                  O-O 40 | Black castles first.
+                    O-O | Castle.
+                      d6 100 | Black supports e5.
+                        Re1 | Backs up e4 and gets ready to regroup the b1 knight.
+              Be7 40 | A quieter setup.
+                O-O | Castle.
+                  O-O 70 | Black castles.
+                    Re1 | Backs up e4.
+                      d6 100 | Black supports e5.
+                        c3 | Prepares d4 and gives your bishop a retreat on c2.
+                  d6 30 | Black supports e5 first.
+                    Re1 | Backs up e4. c3 and Nbd2 come next.
+              h6 15 | Black rules out Bg5 and Ng5 before anything else.
+                O-O | Castle.
+                  d6 100 | Black supports e5.
+                    c3 | Prepares d4 and gives your bishop a retreat on c2.
+      d6 8 | The Philidor Defense: solid, but a little passive.
+        d4 | Take the center while Black's setup is cramped.
+          exd4 40 | Black gives up the center.
+            Nxd4 | Recapture. You have more space and easy development.
+              Nf6 100 | Develops and hits e4.
+                Nc3 | Defends e4 and develops. Bf4 or Be3 and long or short castling follow.
+          Nf6 60 | Black hits e4 and keeps the pawn on e5.
+            Nc3 | Defends e4 and develops.
+              Nbd7 100 | Black's knight supports e5. This setup is called the Lion.
+                Bc4 | Aims at f7. Black has to watch for Bxf7+ and Ng5 tricks.
+      Nf6 7 | The Petroff Defense: Black counterattacks e4 instead of defending e5.
+        Nxe5 | Take the pawn. Black has to win it back carefully.
+          d6 100 | The right order: kick the knight first, then take on e4.
+            Nf3 | The knight goes back to f3.
+              Nxe4 100 | Black wins the pawn back.
+                d4 | Takes the center. Bd3 and castling come next.

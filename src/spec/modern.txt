@@ -1,3 +1,7 @@
+#name: Modern Defense
+#side: b
+#group: Black vs everything
+#intro: You answer nearly everything with ...g6 and ...Bg7, let White build a center, then hit it with ...a6 and ...b5, ...c5 or ...e5. Works against 1.e4, 1.d4 and the flank openings, so it is a complete Black repertoire on its own.
 e4 50 | White takes the center with the king's pawn.
   g6 | The Modern: you let White build a center, then attack it with pieces and pawns.
     d4 75 | White builds a two-pawn center.

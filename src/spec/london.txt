@@ -1,0 +1,43 @@
+#name: London System
+#side: w
+#group: White, 1.d4
+#intro: A system more than an opening: d4, Bf4, e3, Nf3, c3 and Nbd2 against almost anything. Easy to learn, solid, and it covers both 1...d5 and 1...Nf6.
+d4 | Takes the center and opens the c1 bishop.
+  d5 55 | Black takes an equal share of the center.
+    Bf4 | The London bishop goes out before e3 can lock it in.
+      Nf6 70 | Black develops.
+        e3 | Opens your f1 bishop and supports d4.
+          e6 50 | Black opens the f8 bishop.
+            Nf3 | Develops and covers e5.
+              c5 60 | Black hits your center.
+                c3 | The London triangle: c3, d4 and e3 hold the center.
+                  Nc6 100 | Black adds pressure on d4.
+                    Nbd2 | Develops and supports a later e4.
+                      Bd6 100 | Black offers to trade your good bishop.
+                        Bg3 | Keep the bishop. If ...Bxg3, hxg3 opens the h-file for your rook.
+              Bd6 40 | Black offers to trade bishops at once.
+                Bg3 | Keep the bishop. If ...Bxg3, hxg3 opens the h-file for your rook.
+          c5 30 | Black hits your center right away.
+            c3 | The London triangle: c3, d4 and e3 hold the center.
+          Bf5 20 | Black copies you and develops the bishop outside the pawns.
+            c4 | Hits d5 from the side, now that Black's c8 bishop has left the queenside.
+      c5 30 | Black hits your center at once.
+        e3 | Supports d4, so ...cxd4 can be met by exd4.
+          Nc6 100 | Black adds pressure on d4.
+            Nf3 | Develops. c3 and Nbd2 come next.
+  Nf6 45 | Black develops and keeps options open.
+    Bf4 | The London bishop goes out early.
+      g6 40 | Black heads for a King's Indian setup.
+        e3 | Opens your f1 bishop and supports d4.
+          Bg7 100 | Black fianchettoes.
+            Nf3 | Develops and covers e5.
+              O-O 100 | Black castles.
+                Be2 | Develops and gets ready to castle.
+                  d6 100 | Black prepares ...e5 or ...c5.
+                    h3 | Gives your bishop a retreat on h2, safe from ...Nh5.
+      e6 30 | Black opens the f8 bishop.
+        e3 | Opens your f1 bishop and supports d4.
+          c5 100 | Black hits your center.
+            c3 | The London triangle: c3, d4 and e3 hold the center.
+      c5 30 | Black hits your center at once.
+        e3 | Supports d4, so ...cxd4 can be met by exd4.

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Chess openings trainer</title>
-<meta name="claude:search" content="A chess openings and repertoire trainer on a tap-to-move board. Drill your prepared answer to each common reply in a repertoire such as the London System or the Modern Defense, with missed lines coming back sooner like flashcards. A second tab teaches ten classic openings move by move, marking each move correct or not and explaining why it is played.">
+<meta name="claude:search" content="A chess openings trainer on a tap-to-move board. A library of openings for White and Black, each branching on the opponent's common replies with a reason for every move. Drill any opening, or build your own White and Black repertoire: the app merges your picks, flags openings that clash and lists replies you have no answer to. Missed lines come back sooner, like flashcards.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -114,6 +114,18 @@ button:focus-visible,select:focus-visible,.sq:focus-visible{outline:3px solid va
 .st.solid{background:var(--ok);color:var(--bg);border-color:var(--ok)}
 .st.learning{background:light-dark(#fbefc7,#3d3413);border-color:light-dark(#e8cf75,#6b5a1d)}
 .st.due{border-color:var(--bad);color:var(--bad)}
+.mine{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:0 0 20px}
+.mine:empty{display:none}
+.mine p{margin:0 0 8px}.mine p:last-child{margin:0}
+.mine .note{color:var(--muted);font-size:14px}
+.mine .warn{color:var(--bad);font-size:14px}
+.mine .chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
+.mine .chips span{display:inline-flex;align-items:center;gap:4px;font-size:14px;padding:2px 4px 2px 12px;border-radius:999px;background:var(--bg);border:1px solid var(--line)}
+.mine .chips button{border:0;background:none;cursor:pointer;min-width:32px;min-height:32px;color:var(--muted);font-size:18px}
+.act{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--band);background:var(--band);color:var(--bandink);cursor:pointer;font-weight:600}
+.act.sec{background:var(--bg);color:inherit;border-color:var(--line)}
+.lg{margin:18px 0 8px;font-size:15px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.op .pg span.in{background:var(--band);color:var(--bandink);border-color:var(--band)}
 @media(max-width:860px){
 header h1,#tagline{display:none}
 header .wrap{padding-block:8px}
@@ -139,11 +151,10 @@ select{min-height:40px;flex:1 1 150px;max-width:none;padding:0 8px}
 <body>
 <header><div class="wrap">
 <h1>Chess openings trainer</h1>
-<p id="tagline">Play the book moves. You'll hear right away when a move is off, and why the book move is played.</p>
+<p id="tagline">Pick an opening from the library and drill it move by move, or build your own repertoire. Every common reply gets a prepared answer, and the lines you miss come back sooner.</p>
 <div class="ctl">
 <label for="op" style="position:absolute;left:-9999px">Opening</label>
 <select id="op"></select>
-<div class="seg" id="sideseg" role="group" aria-label="Your side"><button id="sw" aria-pressed="true">White</button><button id="sb" aria-pressed="false">Black</button></div>
 <div class="seg" role="group" aria-label="Mode"><button id="ml" aria-pressed="true">Learn</button><button id="mp" aria-pressed="false">Practice</button></div>
 </div>
 </div></header>
@@ -166,10 +177,16 @@ select{min-height:40px;flex:1 1 150px;max-width:none;padding:0 8px}
 </div>
 </section>
 <section class="list">
-<h2 id="lh">Your openings</h2>
+<div class="mine" id="mine"></div>
+<h2 id="lh">Lines</h2>
 <p id="lp"></p>
 <div class="sum" id="sum"></div>
 <div class="ops" id="ops"></div>
+</section>
+<section class="list" id="libsec">
+<h2>Opening library</h2>
+<p>Tap an opening to drill it. Add the ones you want to play to your repertoire: one White repertoire, one Black repertoire, saved in this browser.</p>
+<div id="lib"></div>
 </section>
 </main>
 <script>/* chess.js 1.0.0, BSD-2-Clause, (c) Jeff Hlywa */
@@ -2176,263 +2193,1379 @@ exports.Chess = Chess;
 
 return module.exports;})();</script>
 <script>
-const OPENINGS = [
-{
-  id: "italian", name: "Italian Game", family: "1.e4 e5", side: "w",
-  intro: "White develops quickly and aims the bishop at f7, the square only Black's king defends. The calm d3 setup keeps the center solid and leads to a long maneuvering game.",
-  moves: [
-    ["e4", "Takes the center and opens lines for the queen and the light-squared bishop."],
-    ["e5", "Black claims an equal share of the center and frees the f8 bishop."],
-    ["Nf3", "Develops toward the center and attacks the e5 pawn right away."],
-    ["Nc6", "Defends e5 while developing a piece."],
-    ["Bc4", "The Italian bishop: it points at f7, which only the king defends."],
-    ["Bc5", "Black mirrors the idea and aims the bishop at f2."],
-    ["c3", "Takes d4 away from Black's knight and prepares d4 later to build a big center."],
-    ["Nf6", "Develops and hits the e4 pawn, so White has to decide how to protect it."],
-    ["d3", "Calm and solid: defends e4 and opens the c1 bishop. This quiet approach is the modern main line."],
-    ["d6", "Black copies the solid setup, defends e5 and opens the c8 bishop."],
-    ["O-O", "Castling makes the king safe and brings the rook toward the center."],
-    ["O-O", "Black castles too and finishes king safety."],
-    ["Re1", "The rook backs up e4 and supports a d4 push later."],
-    ["a6", "Makes room for the bishop on a7, where a pawn on b4 or d4 can't chase it."],
-    ["Bb3", "Steps back before Black can chase it with ...b5 or ...Na5, and keeps the aim at f7."],
-    ["Ba7", "Tucks the bishop away so White's pawn pushes won't come with tempo."],
-    ["h3", "Stops ...Bg4 and ...Ng4, so the f3 knight stays free and f2 stays safe."]
-  ]
-},
-{
-  id: "ruy", name: "Ruy Lopez", family: "1.e4 e5", side: "w",
-  intro: "White pressures the knight that defends e5. The Closed Ruy Lopez is a long fight where White slowly prepares d4 and improves every piece.",
-  moves: [
-    ["e4", "Takes the center and opens lines for the queen and the light-squared bishop."],
-    ["e5", "Black claims an equal share of the center and frees the f8 bishop."],
-    ["Nf3", "Develops toward the center and attacks the e5 pawn right away."],
-    ["Nc6", "Defends e5 while developing a piece."],
-    ["Bb5", "Attacks the knight that defends e5. It isn't a real threat yet, but the pressure lasts all game."],
-    ["a6", "Asks the bishop right away whether it will take or retreat."],
-    ["Ba4", "Keeps the pressure on c6 instead of trading the bishop."],
-    ["Nf6", "Develops with an attack on e4."],
-    ["O-O", "White doesn't need to defend e4 yet: if Black takes it, Re1 wins the pawn back. Castling first is the main line."],
-    ["Be7", "Solid development. Black prepares to castle and leaves e4 alone."],
-    ["Re1", "Now e4 is protected for real, and White threatens Bxc6 followed by Nxe5."],
-    ["b5", "Kicks the bishop and ends that threat."],
-    ["Bb3", "The bishop settles on the long diagonal toward f7."],
-    ["d6", "Defends e5 solidly and opens the c8 bishop."],
-    ["c3", "Prepares d4, and later gives the bishop a safe home on c2."],
-    ["O-O", "Black finishes king safety."],
-    ["h3", "Stops ...Bg4, which would pin the f3 knight and weaken White's hold on d4. Now d4 can follow."]
-  ]
-},
-{
-  id: "qgd", name: "Queen's Gambit Declined", family: "1.d4 d5", side: "w",
-  intro: "White offers the c-pawn to pull Black's d-pawn away from the center. Black declines, keeps a strong pawn on d5, and solves the problem of the light-squared bishop with ...b6 and ...Bb7.",
-  moves: [
-    ["d4", "Takes the center and opens the c1 bishop. The queen already protects d4."],
-    ["d5", "Black stakes an equal claim to the center."],
-    ["c4", "The Queen's Gambit: challenges d5 from the side. If Black takes, White can usually win the pawn back."],
-    ["e6", "Declines the gambit and keeps d5 firmly supported. The cost is that the c8 bishop is shut in for now."],
-    ["Nc3", "Develops and adds another attacker on d5."],
-    ["Nf6", "Defends d5 again and develops toward the center."],
-    ["Bg5", "Pins the knight to the queen, so it defends d5 less well."],
-    ["Be7", "Breaks the pin calmly and prepares to castle."],
-    ["e3", "Supports d4 and opens the f1 bishop."],
-    ["O-O", "King safety first."],
-    ["Nf3", "Develops the last minor piece toward the center."],
-    ["h6", "Asks the bishop to choose: take on f6 or keep the pin from further away."],
-    ["Bh4", "Keeps the pin and the pressure."],
-    ["b6", "Black plans ...Bb7, putting the problem bishop on a long diagonal where it supports d5."],
-    ["Be2", "Simple development, getting ready to castle."],
-    ["Bb7", "The bishop now has an active diagonal."],
-    ["Bxf6", "Trades off a defender of d5 to clear up the center."],
-    ["Bxf6", "Recaptures with the bishop to keep Black's kingside pawns intact."],
-    ["cxd5", "Releases the tension in the center and fixes Black's pawn on d5."],
-    ["exd5", "Recaptures with the pawn, keeping a strong point on d5."],
-    ["O-O", "White castles and will look for queenside play with b4 and b5."]
-  ]
-},
-{
-  id: "london", name: "London System", family: "1.d4 d5", side: "w",
-  intro: "A setup you can play against almost anything: d4, Bf4, e3, Nf3, c3, Nbd2, Bd3. It's solid, easy to learn, and often turns into a kingside attack with a knight on e5.",
-  moves: [
-    ["d4", "Takes the center and opens the c1 bishop. The queen already protects d4."],
-    ["d5", "Black stakes an equal claim to the center."],
-    ["Bf4", "Gets the dark-squared bishop out before e3 locks it in. That's the key London idea."],
-    ["Nf6", "Natural development that controls e4."],
-    ["e3", "Supports d4 and opens the f1 bishop."],
-    ["e6", "Black builds a solid center and opens the f8 bishop."],
-    ["Nf3", "Develops and controls e5, a square White wants for a knight."],
-    ["c5", "Black strikes at d4 to open the queenside. This is the most active answer."],
-    ["c3", "Reinforces d4 so White never has to trade it. The c3, d4 and e3 pawns form a sturdy wedge."],
-    ["Nc6", "Adds pressure on d4."],
-    ["Nbd2", "Develops behind the pawns and supports a later e4 push or a knight jump to e5."],
-    ["Bd6", "Offers to trade off White's strong f4 bishop."],
-    ["Bg3", "Keeps the bishop. If Black takes on g3, White recaptures with the h-pawn and the h-file can open for a rook."],
-    ["O-O", "Black castles."],
-    ["Bd3", "The bishop aims at h7, the target of many London attacks."],
-    ["b6", "Black prepares ...Bb7 to fight for e4."],
-    ["Ne5", "Puts the knight on its dream square, eyeing c6, d7, f7 and g4, and makes room for f4 or Qf3 later."]
-  ]
-},
-{
-  id: "scotch", name: "Scotch Game", family: "1.e4 e5", side: "w",
-  intro: "White opens the center at once with d4. In this main line White trades on c6 to double Black's pawns, then gains space with e5 and c4.",
-  moves: [
-    ["e4", "Takes the center and opens lines for the queen and the light-squared bishop."],
-    ["e5", "Black claims an equal share of the center and frees the f8 bishop."],
-    ["Nf3", "Develops toward the center and attacks the e5 pawn right away."],
-    ["Nc6", "Defends e5 while developing a piece."],
-    ["d4", "Opens the center immediately instead of slow development."],
-    ["exd4", "Black takes, because holding e5 is hard."],
-    ["Nxd4", "Recaptures with a centralized knight. White keeps a pawn on e4 and more central space."],
-    ["Nf6", "Develops with an attack on e4."],
-    ["Nxc6", "Trades knights so Black's pawns end up doubled on the c-file."],
-    ["bxc6", "Recaptures toward the center. The pawns are doubled, but the b-file opens for Black's rook."],
-    ["e5", "Gains space and chases the f6 knight away from the center."],
-    ["Qe7", "Pins the e5 pawn against White's king, so it can't take the knight, and attacks it."],
-    ["Qe2", "Breaks the pin and protects e5."],
-    ["Nd5", "The knight jumps to a strong central square."],
-    ["c4", "Chases the knight and grabs more space."],
-    ["Ba6", "Pins the c4 pawn against White's queen, which keeps the d5 knight safe for now."],
-    ["b3", "Protects c4 so the pin stops mattering, and prepares Bb2."]
-  ]
-},
-{
-  id: "najdorf", name: "Sicilian Najdorf", family: "1.e4 c5", side: "b",
-  intro: "Black answers e4 with ...c5, fighting for d4 from the side. Positions are unbalanced: Black gets an extra central pawn and queenside play, White often attacks the king.",
-  moves: [
-    ["e4", "Takes the center and opens lines for the queen and the light-squared bishop."],
-    ["c5", "Controls d4 without copying White, so the game is unbalanced from move one."],
-    ["Nf3", "Develops and prepares d4."],
-    ["d6", "Controls e5 and opens the c8 bishop."],
-    ["d4", "White opens the center."],
-    ["cxd4", "Trades a side pawn for White's center pawn, a good long-term deal for Black."],
-    ["Nxd4", "Recaptures with a strong central knight."],
-    ["Nf6", "Develops with an attack on e4."],
-    ["Nc3", "Protects e4."],
-    ["a6", "The Najdorf move: keeps White's pieces off b5 and prepares ...e5 or ...b5."],
-    ["Be3", "The English Attack setup. White plans f3, Qd2 and castling long."],
-    ["e5", "Gains central space with tempo on the d4 knight."],
-    ["Nb3", "The knight retreats to safety."],
-    ["Be6", "Develops and controls d5, the most important square in this structure."],
-    ["f3", "Stops ...Ng4, which would hit the e3 bishop, and prepares g4."],
-    ["Be7", "Prepares to castle."],
-    ["Qd2", "Connects toward long castling and supports the e3 bishop."],
-    ["O-O", "Black castles short. Races on opposite wings are typical here."],
-    ["O-O-O", "White castles long and will push the kingside pawns."],
-    ["Nbd7", "Develops and prepares ...b5 to attack White's king."]
-  ]
-},
-{
-  id: "french", name: "French Defense, Advance", family: "1.e4 e6", side: "b",
-  intro: "Black plays ...e6 and ...d5. When White pushes e5, Black attacks the base of White's pawn chain with ...c5 and piles up pieces against d4.",
-  moves: [
-    ["e4", "Takes the center and opens lines for the queen and the light-squared bishop."],
-    ["e6", "Prepares ...d5, so Black can meet exd5 by recapturing with a pawn."],
-    ["d4", "White takes the full center."],
-    ["d5", "Challenges e4 right away."],
-    ["e5", "The Advance Variation: gains space and cramps Black's kingside."],
-    ["c5", "Attacks d4, the base of White's pawn chain. This is the main French plan."],
-    ["c3", "Supports d4 with another pawn."],
-    ["Nc6", "Adds pressure on d4."],
-    ["Nf3", "Defends d4 a third time."],
-    ["Qb6", "Joins the attack on d4 and also eyes b2."],
-    ["Be2", "Prepares to castle. White accepts a trade on d4."],
-    ["cxd4", "Trades now, so White must recapture with the c-pawn and the c-file opens for Black."],
-    ["cxd4", "White keeps a pawn on d4."],
-    ["Nh6", "The e5 pawn takes f6 away from the knight, so it heads to f5 via h6 to attack d4 again."],
-    ["b3", "Prepares Bb2 to protect d4."],
-    ["Nf5", "The knight arrives and hits d4."],
-    ["Bb2", "Protects d4 one more time."],
-    ["Bb4+", "Check. Blocking with a piece would let Black trade it off and loosen White's position, so White usually moves the king."],
-    ["Kf1", "White gives up castling to keep the pieces in place."],
-    ["h5", "Gains kingside space and stops g4, which would chase the f5 knight."]
-  ]
-},
-{
-  id: "caro", name: "Caro-Kann, Classical", family: "1.e4 c6", side: "b",
-  intro: "Black prepares ...d5 with ...c6, so the light-squared bishop can come out before ...e6. It's solid, reliable and hard to beat.",
-  moves: [
-    ["e4", "Takes the center and opens lines for the queen and the light-squared bishop."],
-    ["c6", "Prepares ...d5 with pawn support."],
-    ["d4", "White takes the full center."],
-    ["d5", "Challenges e4 right away."],
-    ["Nc3", "Protects e4."],
-    ["dxe4", "Black gives up the center in return for easy development."],
-    ["Nxe4", "White recaptures with a centralized knight."],
-    ["Bf5", "The point of the Caro-Kann: the light bishop comes out before ...e6 shuts it in, and it hits the knight."],
-    ["Ng3", "Kicks the bishop."],
-    ["Bg6", "Keeps the bishop on its good diagonal."],
-    ["h4", "Threatens h5, which would trap or chase the bishop."],
-    ["h6", "Gives the bishop an escape square on h7."],
-    ["Nf3", "Develops. The knight may jump to e5 to hit g6."],
-    ["Nd7", "Stops Ne5 and prepares ...Ngf6."],
-    ["h5", "Gains space and pushes the bishop back."],
-    ["Bh7", "The bishop retreats but stays on its diagonal."],
-    ["Bd3", "Offers a trade of light-squared bishops."],
-    ["Bxd3", "Black happily trades, since White's bishop was the better attacker."],
-    ["Qxd3", "The queen recaptures and eyes the kingside."],
-    ["e6", "Now ...e6 costs nothing, because the bishop is already outside the pawn chain."],
-    ["Bd2", "Prepares castling long."],
-    ["Ngf6", "Develops and covers the kingside."],
-    ["O-O-O", "White castles long. Black usually follows with ...Be7 or ...Qc7 and a later ...c5."]
-  ]
-},
-{
-  id: "scandi", name: "Scandinavian Defense", family: "1.e4 d5", side: "b",
-  intro: "Black hits e4 at once and brings the queen out early. With ...Qa5, ...c6 and ...Bf5, Black gets a sound setup that is quick to learn.",
-  moves: [
-    ["e4", "Takes the center and opens lines for the queen and the light-squared bishop."],
-    ["d5", "Attacks e4 immediately."],
-    ["exd5", "White takes."],
-    ["Qxd5", "Recaptures with the queen. It will be chased, but Black keeps developing along the way."],
-    ["Nc3", "Develops with tempo on the queen."],
-    ["Qa5", "Steps to a safe square that also pins the c3 knight."],
-    ["d4", "Takes the center."],
-    ["Nf6", "Develops and controls e4."],
-    ["Nf3", "Develops toward the center."],
-    ["c6", "Gives the queen a retreat on c7 or d8 and keeps White's pieces off b5."],
-    ["Bc4", "An active bishop, aiming at f7."],
-    ["Bf5", "The light bishop comes out before ...e6, the same idea as the Caro-Kann."],
-    ["Bd2", "Breaks the pin, so tricks with Nd5 against the queen on a5 become possible."],
-    ["e6", "Solid: opens the f8 bishop and covers d5."]
-  ]
-},
-{
-  id: "kid", name: "King's Indian Defense", family: "1.d4 Nf6", side: "b",
-  intro: "Black lets White build a big center, then hits it with ...e5 and later ...f5. When the center locks, Black attacks on the kingside and White on the queenside.",
-  moves: [
-    ["d4", "Takes the center and opens the c1 bishop. The queen already protects d4."],
-    ["Nf6", "Controls e4 and keeps Black's options open."],
-    ["c4", "Grabs more central space."],
-    ["g6", "Prepares to put the bishop on g7."],
-    ["Nc3", "Develops and prepares e4."],
-    ["Bg7", "The bishop sits on the long diagonal, pressuring d4."],
-    ["e4", "White builds a big pawn center."],
-    ["d6", "Controls e5 and prepares ...e5."],
-    ["Nf3", "Develops toward the center."],
-    ["O-O", "Black castles before opening the center."],
-    ["Be2", "The Classical setup: simple development."],
-    ["e5", "Strikes back at the center."],
-    ["O-O", "White castles."],
-    ["Nc6", "Adds pressure on d4."],
-    ["d5", "White locks the center and gains space with tempo on the knight."],
-    ["Ne7", "The knight reroutes toward the kingside."],
-    ["Ne1", "Heads for d3 to support c5 and queenside play."],
-    ["Nd7", "Clears the way for the f-pawn."],
-    ["Nd3", "Supports the c5 push."],
-    ["f5", "The key King's Indian break: Black hits White's center and starts kingside play."]
-  ]
-}
-];
-
-</script>
-<script>
-const REPS = [
+const LIBRARY = [
+ {
+  "id": "italian",
+  "name": "Italian Game",
+  "side": "w",
+  "group": "White, 1.e4",
+  "intro": "You develop fast and aim the bishop at f7, the square only Black's king defends. The calm c3 and d3 setup keeps the center solid and leads to a long maneuvering game. Against 3...Nf6 you stay calm with d3 too, so one plan covers both. Short answers to 2...d6 and 2...Nf6 are included.",
+  "root": {
+   "m": "e4",
+   "why": "Takes the center and opens lines for the queen and the light-squared bishop.",
+   "r": [
+    {
+     "m": "e5",
+     "w": 100,
+     "why": "Black claims an equal share of the center.",
+     "n": {
+      "m": "Nf3",
+      "why": "Develops toward the center and attacks e5 at once.",
+      "r": [
+       {
+        "m": "Nc6",
+        "w": 85,
+        "why": "Defends e5 while developing a piece.",
+        "n": {
+         "m": "Bc4",
+         "why": "The Italian bishop: it aims at f7, the square only Black's king defends.",
+         "r": [
+          {
+           "m": "Bc5",
+           "w": 55,
+           "why": "The Giuoco Piano. Black mirrors the idea and aims the bishop at f2.",
+           "n": {
+            "m": "c3",
+            "why": "Takes d4 away from Black's knight and prepares d4 later.",
+            "r": [
+             {
+              "m": "Nf6",
+              "w": 100,
+              "why": "Develops and hits e4.",
+              "n": {
+               "m": "d3",
+               "why": "Calm and solid: defends e4 and opens the c1 bishop. This quiet setup is the modern main line.",
+               "r": [
+                {
+                 "m": "d6",
+                 "w": 55,
+                 "why": "Black copies the solid setup and opens the c8 bishop.",
+                 "n": {
+                  "m": "O-O",
+                  "why": "Castle, so your king is safe before the center opens.",
+                  "r": [
+                   {
+                    "m": "O-O",
+                    "w": 70,
+                    "why": "Black castles too.",
+                    "n": {
+                     "m": "Re1",
+                     "why": "The rook backs up e4 and supports a d4 push later.",
+                     "r": [
+                      {
+                       "m": "a6",
+                       "w": 100,
+                       "why": "Makes room for ...Ba7, where your pawn pushes can't hit the bishop.",
+                       "n": {
+                        "m": "Bb3",
+                        "why": "Steps back before ...b5 or ...Na5 can chase it, still aiming at f7.",
+                        "r": [
+                         {
+                          "m": "Ba7",
+                          "w": 100,
+                          "why": "The bishop tucks itself away.",
+                          "n": {
+                           "m": "h3",
+                           "why": "Stops ...Bg4 and ...Ng4, so the f3 knight stays free and f2 stays safe.",
+                           "r": []
+                          }
+                         }
+                        ]
+                       }
+                      }
+                     ]
+                    }
+                   },
+                   {
+                    "m": "a6",
+                    "w": 30,
+                    "why": "Black keeps the king in the center a little longer and prepares ...Ba7.",
+                    "n": {
+                     "m": "a4",
+                     "why": "Takes queenside space, so ...b5 can't come with gain of time.",
+                     "r": []
+                    }
+                   }
+                  ]
+                 }
+                },
+                {
+                 "m": "a6",
+                 "w": 25,
+                 "why": "Black makes room for ...Ba7 first.",
+                 "n": {
+                  "m": "O-O",
+                  "why": "Castle before the center opens.",
+                  "r": [
+                   {
+                    "m": "d6",
+                    "w": 100,
+                    "why": "Black supports e5 and opens the c8 bishop.",
+                    "n": {
+                     "m": "a4",
+                     "why": "Takes queenside space, so ...b5 is harder to play.",
+                     "r": []
+                    }
+                   }
+                  ]
+                 }
+                },
+                {
+                 "m": "d5",
+                 "w": 20,
+                 "why": "Black strikes in the center at once.",
+                 "n": {
+                  "m": "exd5",
+                  "why": "Take, so Black doesn't get a big pawn center.",
+                  "r": [
+                   {
+                    "m": "Nxd5",
+                    "w": 100,
+                    "why": "Black recaptures with the knight.",
+                    "n": {
+                     "m": "Qb3",
+                     "why": "Puts the queen behind the bishop, aimed at d5 and f7, and adds pressure on b7. Black has to spend time defending.",
+                     "r": []
+                    }
+                   }
+                  ]
+                 }
+                }
+               ]
+              }
+             }
+            ]
+           }
+          },
+          {
+           "m": "Nf6",
+           "w": 45,
+           "why": "The Two Knights Defense: Black counterattacks e4.",
+           "n": {
+            "m": "d3",
+            "why": "Defends e4 calmly. You skip the sharp Ng5 lines and keep the same quiet plan.",
+            "r": [
+             {
+              "m": "Bc5",
+              "w": 45,
+              "why": "Black goes back to a Giuoco Piano setup.",
+              "n": {
+               "m": "c3",
+               "why": "Prepares d4 and gives your bishop a retreat on c2 later.",
+               "r": [
+                {
+                 "m": "d6",
+                 "w": 60,
+                 "why": "Solid support for e5.",
+                 "n": {
+                  "m": "O-O",
+                  "why": "Castle.",
+                  "r": [
+                   {
+                    "m": "O-O",
+                    "w": 100,
+                    "why": "Black castles too.",
+                    "n": {
+                     "m": "Re1",
+                     "why": "Backs up e4 and prepares Nbd2-f1-g3, the classic regrouping.",
+                     "r": []
+                    }
+                   }
+                  ]
+                 }
+                },
+                {
+                 "m": "O-O",
+                 "w": 40,
+                 "why": "Black castles first.",
+                 "n": {
+                  "m": "O-O",
+                  "why": "Castle.",
+                  "r": [
+                   {
+                    "m": "d6",
+                    "w": 100,
+                    "why": "Black supports e5.",
+                    "n": {
+                     "m": "Re1",
+                     "why": "Backs up e4 and gets ready to regroup the b1 knight.",
+                     "r": []
+                    }
+                   }
+                  ]
+                 }
+                }
+               ]
+              }
+             },
+             {
+              "m": "Be7",
+              "w": 40,
+              "why": "A quieter setup.",
+              "n": {
+               "m": "O-O",
+               "why": "Castle.",
+               "r": [
+                {
+                 "m": "O-O",
+                 "w": 70,
+                 "why": "Black castles.",
+                 "n": {
+                  "m": "Re1",
+                  "why": "Backs up e4.",
+                  "r": [
+                   {
+                    "m": "d6",
+                    "w": 100,
+                    "why": "Black supports e5.",
+                    "n": {
+                     "m": "c3",
+                     "why": "Prepares d4 and gives your bishop a retreat on c2.",
+                     "r": []
+                    }
+                   }
+                  ]
+                 }
+                },
+                {
+                 "m": "d6",
+                 "w": 30,
+                 "why": "Black supports e5 first.",
+                 "n": {
+                  "m": "Re1",
+                  "why": "Backs up e4. c3 and Nbd2 come next.",
+                  "r": []
+                 }
+                }
+               ]
+              }
+             },
+             {
+              "m": "h6",
+              "w": 15,
+              "why": "Black rules out Bg5 and Ng5 before anything else.",
+              "n": {
+               "m": "O-O",
+               "why": "Castle.",
+               "r": [
+                {
+                 "m": "d6",
+                 "w": 100,
+                 "why": "Black supports e5.",
+                 "n": {
+                  "m": "c3",
+                  "why": "Prepares d4 and gives your bishop a retreat on c2.",
+                  "r": []
+                 }
+                }
+               ]
+              }
+             }
+            ]
+           }
+          }
+         ]
+        }
+       },
+       {
+        "m": "d6",
+        "w": 8,
+        "why": "The Philidor Defense: solid, but a little passive.",
+        "n": {
+         "m": "d4",
+         "why": "Take the center while Black's setup is cramped.",
+         "r": [
+          {
+           "m": "exd4",
+           "w": 40,
+           "why": "Black gives up the center.",
+           "n": {
+            "m": "Nxd4",
+            "why": "Recapture. You have more space and easy development.",
+            "r": [
+             {
+              "m": "Nf6",
+              "w": 100,
+              "why": "Develops and hits e4.",
+              "n": {
+               "m": "Nc3",
+               "why": "Defends e4 and develops. Bf4 or Be3 and long or short castling follow.",
+               "r": []
+              }
+             }
+            ]
+           }
+          },
+          {
+           "m": "Nf6",
+           "w": 60,
+           "why": "Black hits e4 and keeps the pawn on e5.",
+           "n": {
+            "m": "Nc3",
+            "why": "Defends e4 and develops.",
+            "r": [
+             {
+              "m": "Nbd7",
+              "w": 100,
+              "why": "Black's knight supports e5. This setup is called the Lion.",
+              "n": {
+               "m": "Bc4",
+               "why": "Aims at f7. Black has to watch for Bxf7+ and Ng5 tricks.",
+               "r": []
+              }
+             }
+            ]
+           }
+          }
+         ]
+        }
+       },
+       {
+        "m": "Nf6",
+        "w": 7,
+        "why": "The Petroff Defense: Black counterattacks e4 instead of defending e5.",
+        "n": {
+         "m": "Nxe5",
+         "why": "Take the pawn. Black has to win it back carefully.",
+         "r": [
+          {
+           "m": "d6",
+           "w": 100,
+           "why": "The right order: kick the knight first, then take on e4.",
+           "n": {
+            "m": "Nf3",
+            "why": "The knight goes back to f3.",
+            "r": [
+             {
+              "m": "Nxe4",
+              "w": 100,
+              "why": "Black wins the pawn back.",
+              "n": {
+               "m": "d4",
+               "why": "Takes the center. Bd3 and castling come next.",
+               "r": []
+              }
+             }
+            ]
+           }
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "ruy",
+  "name": "Ruy Lopez",
+  "side": "w",
+  "group": "White, 1.e4",
+  "intro": "You pressure the knight that defends e5. The Closed Ruy Lopez is a long fight where you slowly prepare d4 and improve every piece. Against the Berlin you win the pawn back with Re1 and avoid the early queen trade. Short answers to 2...d6 and 2...Nf6 are included.",
+  "root": {
+   "m": "e4",
+   "why": "Takes the center and opens lines for the queen and the light-squared bishop.",
+   "r": [
+    {
+     "m": "e5",
+     "w": 100,
+     "why": "Black claims an equal share of the center.",
+     "n": {
+      "m": "Nf3",
+      "why": "Develops toward the center and attacks e5 at once.",
+      "r": [
+       {
+        "m": "Nc6",
+        "w": 85,
+        "why": "Defends e5 while developing a piece.",
+        "n": {
+         "m": "Bb5",
+         "why": "Attacks the knight that defends e5. It isn't a real threat yet, but the pressure lasts all game.",
+         "r": [
+          {
+           "m": "a6",
+           "w": 75,
+           "why": "The Morphy Defense: Black asks the bishop right away whether it will take or retreat.",
+           "n": {
+            "m": "Ba4",
+            "why": "Keeps the pressure on c6 instead of trading the bishop.",
+            "r": [
+             {
+              "m": "Nf6",
+              "w": 100,
+              "why": "Develops with an attack on e4.",
+              "n": {
+               "m": "O-O",
+               "why": "You don't need to defend e4 yet: if Black takes it, Re1 wins it back. Castling first is the main line.",
+               "r": [
+                {
+                 "m": "Be7",
+                 "w": 75,
+                 "why": "The Closed Ruy Lopez. Black gets ready to castle and leaves e4 alone.",
+                 "n": {
+                  "m": "Re1",
+                  "why": "Now e4 is protected for real, and Bxc6 followed by Nxe5 is a threat.",
+                  "r": [
+                   {
+                    "m": "b5",
+                    "w": 100,
+                    "why": "Kicks the bishop and ends that threat.",
+                    "n": {
+                     "m": "Bb3",
+                     "why": "The bishop settles on the diagonal toward f7.",
+                     "r": [
+                      {
+                       "m": "d6",
+                       "w": 65,
+                       "why": "Black defends e5 solidly and opens the c8 bishop.",
+                       "n": {
+                        "m": "c3",
+                        "why": "Prepares d4 and keeps a retreat on c2 for your bishop.",
+                        "r": [
+                         {
+                          "m": "O-O",
+                          "w": 100,
+                          "why": "Black castles.",
+                          "n": {
+                           "m": "h3",
+                           "why": "Stops ...Bg4, which would pin the knight that supports d4. d4 comes next.",
+                           "r": []
+                          }
+                         }
+                        ]
+                       }
+                      },
+                      {
+                       "m": "O-O",
+                       "w": 35,
+                       "why": "Black castles first. That keeps the Marshall Gambit (...d5) in the air.",
+                       "n": {
+                        "m": "h3",
+                        "why": "A calm way to sidestep the Marshall: you keep options of c3 and d4, or d3, next.",
+                        "r": []
+                       }
+                      }
+                     ]
+                    }
+                   }
+                  ]
+                 }
+                },
+                {
+                 "m": "Nxe4",
+                 "w": 25,
+                 "why": "The Open Ruy Lopez: Black takes the pawn.",
+                 "n": {
+                  "m": "d4",
+                  "why": "Hits the center at once, while Black's knight on e4 is exposed.",
+                  "r": [
+                   {
+                    "m": "b5",
+                    "w": 100,
+                    "why": "Black has to deal with the pin on the e-file and the bishop first.",
+                    "n": {
+                     "m": "Bb3",
+                     "why": "The bishop steps back and still eyes f7.",
+                     "r": [
+                      {
+                       "m": "d5",
+                       "w": 100,
+                       "why": "Black supports the e4 knight.",
+                       "n": {
+                        "m": "dxe5",
+                        "why": "Takes back the pawn and gains space.",
+                        "r": [
+                         {
+                          "m": "Be6",
+                          "w": 100,
+                          "why": "Black develops and protects d5.",
+                          "n": {
+                           "m": "c3",
+                           "why": "Gives your bishop a retreat on c2 and keeps the center under control.",
+                           "r": []
+                          }
+                         }
+                        ]
+                       }
+                      }
+                     ]
+                    }
+                   }
+                  ]
+                 }
+                }
+               ]
+              }
+             }
+            ]
+           }
+          },
+          {
+           "m": "Nf6",
+           "w": 25,
+           "why": "The Berlin Defense: Black hits e4 at once.",
+           "n": {
+            "m": "O-O",
+            "why": "Castle. If Black takes on e4, you win the pawn back.",
+            "r": [
+             {
+              "m": "Nxe4",
+              "w": 75,
+              "why": "Black takes the pawn.",
+              "n": {
+               "m": "Re1",
+               "why": "Wins the pawn back without the early queen trade of the Berlin endgame.",
+               "r": [
+                {
+                 "m": "Nd6",
+                 "w": 100,
+                 "why": "The knight steps away and attacks your bishop.",
+                 "n": {
+                  "m": "Nxe5",
+                  "why": "Takes the pawn back.",
+                  "r": [
+                   {
+                    "m": "Be7",
+                    "w": 100,
+                    "why": "Black gets ready to castle.",
+                    "n": {
+                     "m": "Bf1",
+                     "why": "The bishop retreats safely. Your rook and knight stay active on the e-file.",
+                     "r": [
+                      {
+                       "m": "Nxe5",
+                       "w": 100,
+                       "why": "Black trades the knight on e5.",
+                       "n": {
+                        "m": "Rxe5",
+                        "why": "Recapture with the rook.",
+                        "r": [
+                         {
+                          "m": "O-O",
+                          "w": 100,
+                          "why": "Black castles.",
+                          "n": {
+                           "m": "d4",
+                           "why": "Takes the center. You keep a small, lasting edge in space.",
+                           "r": []
+                          }
+                         }
+                        ]
+                       }
+                      }
+                     ]
+                    }
+                   }
+                  ]
+                 }
+                }
+               ]
+              }
+             },
+             {
+              "m": "Bc5",
+              "w": 25,
+              "why": "Black develops instead of taking.",
+              "n": {
+               "m": "c3",
+               "why": "Prepares d4 to hit the bishop and take the center.",
+               "r": []
+              }
+             }
+            ]
+           }
+          }
+         ]
+        }
+       },
+       {
+        "m": "d6",
+        "w": 8,
+        "why": "The Philidor Defense: solid, but a little passive.",
+        "n": {
+         "m": "d4",
+         "why": "Take the center while Black's setup is cramped.",
+         "r": [
+          {
+           "m": "exd4",
+           "w": 40,
+           "why": "Black gives up the center.",
+           "n": {
+            "m": "Nxd4",
+            "why": "Recapture. You have more space and easy development.",
+            "r": [
+             {
+              "m": "Nf6",
+              "w": 100,
+              "why": "Develops and hits e4.",
+              "n": {
+               "m": "Nc3",
+               "why": "Defends e4 and develops. Bf4 or Be3 and long or short castling follow.",
+               "r": []
+              }
+             }
+            ]
+           }
+          },
+          {
+           "m": "Nf6",
+           "w": 60,
+           "why": "Black hits e4 and keeps the pawn on e5.",
+           "n": {
+            "m": "Nc3",
+            "why": "Defends e4 and develops.",
+            "r": [
+             {
+              "m": "Nbd7",
+              "w": 100,
+              "why": "Black's knight supports e5. This setup is called the Lion.",
+              "n": {
+               "m": "Bc4",
+               "why": "Aims at f7. Black has to watch for Bxf7+ and Ng5 tricks.",
+               "r": []
+              }
+             }
+            ]
+           }
+          }
+         ]
+        }
+       },
+       {
+        "m": "Nf6",
+        "w": 7,
+        "why": "The Petroff Defense: Black counterattacks e4 instead of defending e5.",
+        "n": {
+         "m": "Nxe5",
+         "why": "Take the pawn. Black has to win it back carefully.",
+         "r": [
+          {
+           "m": "d6",
+           "w": 100,
+           "why": "The right order: kick the knight first, then take on e4.",
+           "n": {
+            "m": "Nf3",
+            "why": "The knight goes back to f3.",
+            "r": [
+             {
+              "m": "Nxe4",
+              "w": 100,
+              "why": "Black wins the pawn back.",
+              "n": {
+               "m": "d4",
+               "why": "Takes the center. Bd3 and castling come next.",
+               "r": []
+              }
+             }
+            ]
+           }
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "scotch",
+  "name": "Scotch Game",
+  "side": "w",
+  "group": "White, 1.e4",
+  "intro": "You open the center at once with d4. The game gets open and direct, with less theory to remember than the Ruy Lopez. Short answers to 2...d6 and 2...Nf6 are included.",
+  "root": {
+   "m": "e4",
+   "why": "Takes the center and opens lines for the queen and the light-squared bishop.",
+   "r": [
+    {
+     "m": "e5",
+     "w": 100,
+     "why": "Black claims an equal share of the center.",
+     "n": {
+      "m": "Nf3",
+      "why": "Develops toward the center and attacks e5 at once.",
+      "r": [
+       {
+        "m": "Nc6",
+        "w": 85,
+        "why": "Defends e5 while developing a piece.",
+        "n": {
+         "m": "d4",
+         "why": "The Scotch: you challenge e5 right away and open the center.",
+         "r": [
+          {
+           "m": "exd4",
+           "w": 100,
+           "why": "Black takes. Holding e5 would only give you more space.",
+           "n": {
+            "m": "Nxd4",
+            "why": "Recapture. Your knight sits in the center and you have a pawn on e4 against none.",
+            "r": [
+             {
+              "m": "Bc5",
+              "w": 40,
+              "why": "Black develops and hits your d4 knight.",
+              "n": {
+               "m": "Nxc6",
+               "why": "Trade first, so the bishop's pressure on d4 hits nothing.",
+               "r": [
+                {
+                 "m": "Qf6",
+                 "w": 100,
+                 "why": "Black threatens mate with ...Qxf2.",
+                 "n": {
+                  "m": "Qd2",
+                  "why": "Covers f2 and keeps your queen ready for Nc3 and Bd3 or long castling.",
+                  "r": [
+                   {
+                    "m": "dxc6",
+                    "w": 100,
+                    "why": "Black recaptures toward the center and opens the c8 bishop.",
+                    "n": {
+                     "m": "Nc3",
+                     "why": "Develops. Bd3, castling and Na4 to hit the c5 bishop are your next ideas.",
+                     "r": []
+                    }
+                   }
+                  ]
+                 }
+                }
+               ]
+              }
+             },
+             {
+              "m": "Nf6",
+              "w": 45,
+              "why": "Black develops and hits e4.",
+              "n": {
+               "m": "Nxc6",
+               "why": "Trade first: after ...bxc6 your e5 push comes with gain of time.",
+               "r": [
+                {
+                 "m": "bxc6",
+                 "w": 100,
+                 "why": "Black recaptures toward the center.",
+                 "n": {
+                  "m": "e5",
+                  "why": "Kicks the f6 knight out of its good square.",
+                  "r": [
+                   {
+                    "m": "Qe7",
+                    "w": 100,
+                    "why": "Pins your e5 pawn to your king, so it can't be left unguarded.",
+                    "n": {
+                     "m": "Qe2",
+                     "why": "Defends e5 and breaks the pin.",
+                     "r": [
+                      {
+                       "m": "Nd5",
+                       "w": 100,
+                       "why": "The knight finds a central square.",
+                       "n": {
+                        "m": "c4",
+                        "why": "Kicks the knight again and takes space.",
+                        "r": [
+                         {
+                          "m": "Nb6",
+                          "w": 50,
+                          "why": "The knight drops back.",
+                          "n": {
+                           "m": "Nd2",
+                           "why": "Develops. Your knight can go to f3 or b3 later, and b3 and Bb2 can follow.",
+                           "r": []
+                          }
+                         },
+                         {
+                          "m": "Ba6",
+                          "w": 50,
+                          "why": "Pins your c4 pawn against your queen.",
+                          "n": {
+                           "m": "b3",
+                           "why": "Supports c4, so the pin wins nothing.",
+                           "r": []
+                          }
+                         }
+                        ]
+                       }
+                      }
+                     ]
+                    }
+                   }
+                  ]
+                 }
+                }
+               ]
+              }
+             },
+             {
+              "m": "Qh4",
+              "w": 15,
+              "why": "Black goes after e4 with the queen.",
+              "n": {
+               "m": "Nb5",
+               "why": "Threatens Nxc7+, forking king and rook, so Black has no time to grab e4.",
+               "r": []
+              }
+             }
+            ]
+           }
+          }
+         ]
+        }
+       },
+       {
+        "m": "d6",
+        "w": 8,
+        "why": "The Philidor Defense: solid, but a little passive.",
+        "n": {
+         "m": "d4",
+         "why": "Take the center while Black's setup is cramped.",
+         "r": [
+          {
+           "m": "exd4",
+           "w": 40,
+           "why": "Black gives up the center.",
+           "n": {
+            "m": "Nxd4",
+            "why": "Recapture. You have more space and easy development.",
+            "r": [
+             {
+              "m": "Nf6",
+              "w": 100,
+              "why": "Develops and hits e4.",
+              "n": {
+               "m": "Nc3",
+               "why": "Defends e4 and develops. Bf4 or Be3 and long or short castling follow.",
+               "r": []
+              }
+             }
+            ]
+           }
+          },
+          {
+           "m": "Nf6",
+           "w": 60,
+           "why": "Black hits e4 and keeps the pawn on e5.",
+           "n": {
+            "m": "Nc3",
+            "why": "Defends e4 and develops.",
+            "r": [
+             {
+              "m": "Nbd7",
+              "w": 100,
+              "why": "Black's knight supports e5. This setup is called the Lion.",
+              "n": {
+               "m": "Bc4",
+               "why": "Aims at f7. Black has to watch for Bxf7+ and Ng5 tricks.",
+               "r": []
+              }
+             }
+            ]
+           }
+          }
+         ]
+        }
+       },
+       {
+        "m": "Nf6",
+        "w": 7,
+        "why": "The Petroff Defense: Black counterattacks e4 instead of defending e5.",
+        "n": {
+         "m": "Nxe5",
+         "why": "Take the pawn. Black has to win it back carefully.",
+         "r": [
+          {
+           "m": "d6",
+           "w": 100,
+           "why": "The right order: kick the knight first, then take on e4.",
+           "n": {
+            "m": "Nf3",
+            "why": "The knight goes back to f3.",
+            "r": [
+             {
+              "m": "Nxe4",
+              "w": 100,
+              "why": "Black wins the pawn back.",
+              "n": {
+               "m": "d4",
+               "why": "Takes the center. Bd3 and castling come next.",
+               "r": []
+              }
+             }
+            ]
+           }
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "london",
+  "name": "London System",
+  "side": "w",
+  "group": "White, 1.d4",
+  "intro": "A system more than an opening: d4, Bf4, e3, Nf3, c3 and Nbd2 against almost anything. Easy to learn, solid, and it covers both 1...d5 and 1...Nf6.",
+  "root": {
+   "m": "d4",
+   "why": "Takes the center and opens the c1 bishop.",
+   "r": [
+    {
+     "m": "d5",
+     "w": 55,
+     "why": "Black takes an equal share of the center.",
+     "n": {
+      "m": "Bf4",
+      "why": "The London bishop goes out before e3 can lock it in.",
+      "r": [
+       {
+        "m": "Nf6",
+        "w": 70,
+        "why": "Black develops.",
+        "n": {
+         "m": "e3",
+         "why": "Opens your f1 bishop and supports d4.",
+         "r": [
+          {
+           "m": "e6",
+           "w": 50,
+           "why": "Black opens the f8 bishop.",
+           "n": {
+            "m": "Nf3",
+            "why": "Develops and covers e5.",
+            "r": [
+             {
+              "m": "c5",
+              "w": 60,
+              "why": "Black hits your center.",
+              "n": {
+               "m": "c3",
+               "why": "The London triangle: c3, d4 and e3 hold the center.",
+               "r": [
+                {
+                 "m": "Nc6",
+                 "w": 100,
+                 "why": "Black adds pressure on d4.",
+                 "n": {
+                  "m": "Nbd2",
+                  "why": "Develops and supports a later e4.",
+                  "r": [
+                   {
+                    "m": "Bd6",
+                    "w": 100,
+                    "why": "Black offers to trade your good bishop.",
+                    "n": {
+                     "m": "Bg3",
+                     "why": "Keep the bishop. If ...Bxg3, hxg3 opens the h-file for your rook.",
+                     "r": []
+                    }
+                   }
+                  ]
+                 }
+                }
+               ]
+              }
+             },
+             {
+              "m": "Bd6",
+              "w": 40,
+              "why": "Black offers to trade bishops at once.",
+              "n": {
+               "m": "Bg3",
+               "why": "Keep the bishop. If ...Bxg3, hxg3 opens the h-file for your rook.",
+               "r": []
+              }
+             }
+            ]
+           }
+          },
+          {
+           "m": "c5",
+           "w": 30,
+           "why": "Black hits your center right away.",
+           "n": {
+            "m": "c3",
+            "why": "The London triangle: c3, d4 and e3 hold the center.",
+            "r": []
+           }
+          },
+          {
+           "m": "Bf5",
+           "w": 20,
+           "why": "Black copies you and develops the bishop outside the pawns.",
+           "n": {
+            "m": "c4",
+            "why": "Hits d5 from the side, now that Black's c8 bishop has left the queenside.",
+            "r": []
+           }
+          }
+         ]
+        }
+       },
+       {
+        "m": "c5",
+        "w": 30,
+        "why": "Black hits your center at once.",
+        "n": {
+         "m": "e3",
+         "why": "Supports d4, so ...cxd4 can be met by exd4.",
+         "r": [
+          {
+           "m": "Nc6",
+           "w": 100,
+           "why": "Black adds pressure on d4.",
+           "n": {
+            "m": "Nf3",
+            "why": "Develops. c3 and Nbd2 come next.",
+            "r": []
+           }
+          }
+         ]
+        }
+       }
+      ]
+     }
+    },
+    {
+     "m": "Nf6",
+     "w": 45,
+     "why": "Black develops and keeps options open.",
+     "n": {
+      "m": "Bf4",
+      "why": "The London bishop goes out early.",
+      "r": [
+       {
+        "m": "g6",
+        "w": 40,
+        "why": "Black heads for a King's Indian setup.",
+        "n": {
+         "m": "e3",
+         "why": "Opens your f1 bishop and supports d4.",
+         "r": [
+          {
+           "m": "Bg7",
+           "w": 100,
+           "why": "Black fianchettoes.",
+           "n": {
+            "m": "Nf3",
+            "why": "Develops and covers e5.",
+            "r": [
+             {
+              "m": "O-O",
+              "w": 100,
+              "why": "Black castles.",
+              "n": {
+               "m": "Be2",
+               "why": "Develops and gets ready to castle.",
+               "r": [
+                {
+                 "m": "d6",
+                 "w": 100,
+                 "why": "Black prepares ...e5 or ...c5.",
+                 "n": {
+                  "m": "h3",
+                  "why": "Gives your bishop a retreat on h2, safe from ...Nh5.",
+                  "r": []
+                 }
+                }
+               ]
+              }
+             }
+            ]
+           }
+          }
+         ]
+        }
+       },
+       {
+        "m": "e6",
+        "w": 30,
+        "why": "Black opens the f8 bishop.",
+        "n": {
+         "m": "e3",
+         "why": "Opens your f1 bishop and supports d4.",
+         "r": [
+          {
+           "m": "c5",
+           "w": 100,
+           "why": "Black hits your center.",
+           "n": {
+            "m": "c3",
+            "why": "The London triangle: c3, d4 and e3 hold the center.",
+            "r": []
+           }
+          }
+         ]
+        }
+       },
+       {
+        "m": "c5",
+        "w": 30,
+        "why": "Black hits your center at once.",
+        "n": {
+         "m": "e3",
+         "why": "Supports d4, so ...cxd4 can be met by exd4.",
+         "r": []
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "qg",
+  "name": "Queen's Gambit",
+  "side": "w",
+  "group": "White, 1.d4",
+  "intro": "You offer the c-pawn to pull Black's d-pawn away from the center. It isn't a real gambit: if Black holds on to the pawn, you win it back. Covers the Queen's Gambit Declined, the Slav, the Semi-Slav and the Queen's Gambit Accepted. Against 1...Nf6 you need a separate plan.",
+  "root": {
+   "m": "d4",
+   "why": "Takes the center and opens the c1 bishop.",
+   "r": [
+    {
+     "m": "d5",
+     "w": 100,
+     "why": "Black takes an equal share of the center.",
+     "n": {
+      "m": "c4",
+      "why": "The Queen's Gambit: you hit d5 from the side to pull it away from the center.",
+      "r": [
+       {
+        "m": "e6",
+        "w": 45,
+        "why": "The Queen's Gambit Declined: Black holds d5 with a pawn.",
+        "n": {
+         "m": "Nc3",
+         "why": "Develops and adds pressure on d5.",
+         "r": [
+          {
+           "m": "Nf6",
+           "w": 100,
+           "why": "Black develops and defends d5 again.",
+           "n": {
+            "m": "Bg5",
+            "why": "Pins the knight that guards d5.",
+            "r": [
+             {
+              "m": "Be7",
+              "w": 100,
+              "why": "Black breaks the pin.",
+              "n": {
+               "m": "e3",
+               "why": "Opens the f1 bishop and keeps d4 solid.",
+               "r": [
+                {
+                 "m": "O-O",
+                 "w": 100,
+                 "why": "Black castles.",
+                 "n": {
+                  "m": "Nf3",
+                  "why": "Develops and covers e5.",
+                  "r": [
+                   {
+                    "m": "h6",
+                    "w": 60,
+                    "why": "Black asks the bishop what it wants.",
+                    "n": {
+                     "m": "Bh4",
+                     "why": "Keeps the pin.",
+                     "r": [
+                      {
+                       "m": "b6",
+                       "w": 50,
+                       "why": "The Tartakower: Black prepares ...Bb7 to fight for e4.",
+                       "n": {
+                        "m": "Be2",
+                        "why": "Develops and gets ready to castle. Rc1 and cxd5 come next.",
+                        "r": []
+                       }
+                      },
+                      {
+                       "m": "Ne4",
+                       "w": 50,
+                       "why": "The Lasker Defense: Black trades pieces to free the position.",
+                       "n": {
+                        "m": "Bxe7",
+                        "why": "Trade bishops.",
+                        "r": [
+                         {
+                          "m": "Qxe7",
+                          "w": 100,
+                          "why": "Black recaptures.",
+                          "n": {
+                           "m": "Rc1",
+                           "why": "Your rook goes to the c-file, which tends to open.",
+                           "r": []
+                          }
+                         }
+                        ]
+                       }
+                      }
+                     ]
+                    }
+                   },
+                   {
+                    "m": "Nbd7",
+                    "w": 40,
+                    "why": "Black develops and keeps ...c5 or ...c6 ready.",
+                    "n": {
+                     "m": "Rc1",
+                     "why": "Your rook goes to the c-file, which tends to open.",
+                     "r": []
+                    }
+                   }
+                  ]
+                 }
+                }
+               ]
+              }
+             }
+            ]
+           }
+          }
+         ]
+        }
+       },
+       {
+        "m": "c6",
+        "w": 35,
+        "why": "The Slav: Black holds d5 and keeps the c8 bishop free.",
+        "n": {
+         "m": "Nf3",
+         "why": "Develops and covers e5.",
+         "r": [
+          {
+           "m": "Nf6",
+           "w": 100,
+           "why": "Black develops.",
+           "n": {
+            "m": "Nc3",
+            "why": "Adds pressure on d5.",
+            "r": [
+             {
+              "m": "dxc4",
+              "w": 55,
+              "why": "Black takes the pawn and plans ...b5 to hold it.",
+              "n": {
+               "m": "a4",
+               "why": "Stops ...b5, so Black can't hold on to the extra pawn.",
+               "r": [
+                {
+                 "m": "Bf5",
+                 "w": 100,
+                 "why": "Black develops the bishop before closing it in with ...e6.",
+                 "n": {
+                  "m": "e3",
+                  "why": "Opens your f1 bishop, which takes back on c4.",
+                  "r": [
+                   {
+                    "m": "e6",
+                    "w": 100,
+                    "why": "Black opens the f8 bishop.",
+                    "n": {
+                     "m": "Bxc4",
+                     "why": "Pawn regained. You have a little more central space.",
+                     "r": []
+                    }
+                   }
+                  ]
+                 }
+                }
+               ]
+              }
+             },
+             {
+              "m": "e6",
+              "w": 45,
+              "why": "The Semi-Slav: Black holds d5 with two pawns.",
+              "n": {
+               "m": "e3",
+               "why": "Solid: protects d4 and opens the f1 bishop.",
+               "r": [
+                {
+                 "m": "Nbd7",
+                 "w": 100,
+                 "why": "Black develops and prepares ...dxc4 and ...b5.",
+                 "n": {
+                  "m": "Qc2",
+                  "why": "Supports a later e4 and keeps the queen safe from ...b5 ideas.",
+                  "r": []
+                 }
+                }
+               ]
+              }
+             }
+            ]
+           }
+          }
+         ]
+        }
+       },
+       {
+        "m": "dxc4",
+        "w": 20,
+        "why": "The Queen's Gambit Accepted: Black takes the pawn.",
+        "n": {
+         "m": "Nf3",
+         "why": "Develops and stops ...e5.",
+         "r": [
+          {
+           "m": "Nf6",
+           "w": 100,
+           "why": "Black develops.",
+           "n": {
+            "m": "e3",
+            "why": "Opens your f1 bishop to win the pawn back.",
+            "r": [
+             {
+              "m": "e6",
+              "w": 100,
+              "why": "Black opens the f8 bishop.",
+              "n": {
+               "m": "Bxc4",
+               "why": "Pawn regained.",
+               "r": [
+                {
+                 "m": "c5",
+                 "w": 100,
+                 "why": "Black hits your center.",
+                 "n": {
+                  "m": "O-O",
+                  "why": "Castle. Qe2 or a4 and a central push come next.",
+                  "r": []
+                 }
+                }
+               ]
+              }
+             }
+            ]
+           }
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ },
  {
   "id": "larsen",
-  "name": "Nimzo-Larsen (1.b3)",
+  "name": "Nimzo-Larsen Attack (1.b3)",
   "side": "w",
-  "intro": "Your White repertoire. You open 1.b3 and put the bishop on b2, where it pressures e5 and the long diagonal. Against ...e5 you pin the c6 knight with Bb5 and hit e5 with f4. Against ...d5 you develop calmly (Nf3, e3, Be2) and hit the center from the side with c4.",
+  "group": "White, other first moves",
+  "intro": "You open 1.b3 and put the bishop on b2, where it pressures e5 and the long diagonal. Against ...e5 you pin the c6 knight with Bb5 and hit e5 with f4. Against ...d5 you develop calmly (Nf3, e3, Be2) and hit the center from the side with c4. A complete White repertoire in one, and one most club players rarely face.",
   "root": {
    "m": "b3",
    "why": "The Nimzo-Larsen. Your bishop goes to b2 and aims down the long diagonal at e5 and g7, a setup most club players rarely face.",
@@ -3103,10 +4236,1745 @@ const REPS = [
   }
  },
  {
+  "id": "caro",
+  "name": "Caro-Kann Defense",
+  "side": "b",
+  "group": "Black vs 1.e4",
+  "intro": "You meet 1.e4 with ...c6 and ...d5. Unlike the French, your light-squared bishop gets out before ...e6. A very solid choice. Covers the Classical, the Advance, the Exchange and Panov, and the Two Knights.",
+  "root": {
+   "r": [
+    {
+     "m": "e4",
+     "w": 100,
+     "why": "White opens with the king's pawn.",
+     "n": {
+      "m": "c6",
+      "why": "The Caro-Kann: you prepare ...d5 with a pawn behind it.",
+      "r": [
+       {
+        "m": "d4",
+        "w": 90,
+        "why": "White takes the full center.",
+        "n": {
+         "m": "d5",
+         "why": "Hits e4.",
+         "r": [
+          {
+           "m": "Nc3",
+           "w": 35,
+           "why": "White defends e4 with the knight.",
+           "n": {
+            "m": "dxe4",
+            "why": "Take. Your bishop gets out next.",
+            "r": [
+             {
+              "m": "Nxe4",
+              "w": 100,
+              "why": "White recaptures.",
+              "n": {
+               "m": "Bf5",
+               "why": "The Classical: the bishop develops and hits the knight.",
+               "r": [
+                {
+                 "m": "Ng3",
+                 "w": 100,
+                 "why": "The knight hits your bishop.",
+                 "n": {
+                  "m": "Bg6",
+                  "why": "The bishop stays on the diagonal.",
+                  "r": [
+                   {
+                    "m": "h4",
+                    "w": 70,
+                    "why": "White threatens h5 to trap the bishop.",
+                    "n": {
+                     "m": "h6",
+                     "why": "Gives the bishop a retreat on h7.",
+                     "r": [
+                      {
+                       "m": "Nf3",
+                       "w": 100,
+                       "why": "White develops.",
+                       "n": {
+                        "m": "Nd7",
+                        "why": "Develops and controls e5.",
+                        "r": [
+                         {
+                          "m": "h5",
+                          "w": 100,
+                          "why": "White gains more space.",
+                          "n": {
+                           "m": "Bh7",
+                           "why": "The bishop is safe on h7.",
+                           "r": []
+                          }
+                         }
+                        ]
+                       }
+                      }
+                     ]
+                    }
+                   },
+                   {
+                    "m": "Nf3",
+                    "w": 30,
+                    "why": "White develops.",
+                    "n": {
+                     "m": "Nd7",
+                     "why": "Develops and controls e5.",
+                     "r": []
+                    }
+                   }
+                  ]
+                 }
+                }
+               ]
+              }
+             }
+            ]
+           }
+          },
+          {
+           "m": "Nd2",
+           "w": 15,
+           "why": "Another way to defend e4.",
+           "n": {
+            "m": "dxe4",
+            "why": "Take. Your bishop gets out next.",
+            "r": [
+             {
+              "m": "Nxe4",
+              "w": 100,
+              "why": "White recaptures.",
+              "n": {
+               "m": "Bf5",
+               "why": "The bishop develops and hits the knight.",
+               "r": [
+                {
+                 "m": "Ng3",
+                 "w": 100,
+                 "why": "The knight hits your bishop.",
+                 "n": {
+                  "m": "Bg6",
+                  "why": "Back into the Classical lines.",
+                  "r": []
+                 }
+                }
+               ]
+              }
+             }
+            ]
+           }
+          },
+          {
+           "m": "e5",
+           "w": 30,
+           "why": "The Advance: White grabs space.",
+           "n": {
+            "m": "Bf5",
+            "why": "The bishop gets out before ...e6 closes it in.",
+            "r": [
+             {
+              "m": "Nf3",
+              "w": 55,
+              "why": "White develops quietly.",
+              "n": {
+               "m": "e6",
+               "why": "Opens the f8 bishop.",
+               "r": [
+                {
+                 "m": "Be2",
+                 "w": 100,
+                 "why": "White develops.",
+                 "n": {
+                  "m": "c5",
+                  "why": "Hits the base of White's center.",
+                  "r": []
+                 }
+                }
+               ]
+              }
+             },
+             {
+              "m": "Nc3",
+              "w": 25,
+              "why": "White prepares g4 to chase your bishop.",
+              "n": {
+               "m": "e6",
+               "why": "Opens the f8 bishop.",
+               "r": [
+                {
+                 "m": "g4",
+                 "w": 100,
+                 "why": "White chases the bishop.",
+                 "n": {
+                  "m": "Bg6",
+                  "why": "The bishop stays on the diagonal.",
+                  "r": [
+                   {
+                    "m": "Nge2",
+                    "w": 100,
+                    "why": "White develops and supports f4.",
+                    "n": {
+                     "m": "c5",
+                     "why": "Hits the base of White's center.",
+                     "r": []
+                    }
+                   }
+                  ]
+                 }
+                }
+               ]
+              }
+             },
+             {
+              "m": "h4",
+              "w": 20,
+              "why": "White threatens g4 and h5 to trap the bishop.",
+              "n": {
+               "m": "h5",
+               "why": "Stops White's h-pawn from going further.",
+               "r": []
+              }
+             }
+            ]
+           }
+          },
+          {
+           "m": "exd5",
+           "w": 20,
+           "why": "The Exchange: White simplifies.",
+           "n": {
+            "m": "cxd5",
+            "why": "Recapture with a pawn and keep a central pawn.",
+            "r": [
+             {
+              "m": "Bd3",
+              "w": 70,
+              "why": "White develops.",
+              "n": {
+               "m": "Nc6",
+               "why": "Develops and hits d4.",
+               "r": [
+                {
+                 "m": "c3",
+                 "w": 100,
+                 "why": "White supports d4.",
+                 "n": {
+                  "m": "Nf6",
+                  "why": "Develops.",
+                  "r": [
+                   {
+                    "m": "Bf4",
+                    "w": 100,
+                    "why": "White develops.",
+                    "n": {
+                     "m": "Bg4",
+                     "why": "Your bishop gets out before ...e6.",
+                     "r": []
+                    }
+                   }
+                  ]
+                 }
+                }
+               ]
+              }
+             },
+             {
+              "m": "c4",
+              "w": 30,
+              "why": "The Panov Attack: White hits d5.",
+              "n": {
+               "m": "Nf6",
+               "why": "Defends d5.",
+               "r": [
+                {
+                 "m": "Nc3",
+                 "w": 100,
+                 "why": "White adds pressure on d5.",
+                 "n": {
+                  "m": "e6",
+                  "why": "Defends d5 solidly and opens the f8 bishop.",
+                  "r": []
+                 }
+                }
+               ]
+              }
+             }
+            ]
+           }
+          }
+         ]
+        }
+       },
+       {
+        "m": "Nc3",
+        "w": 10,
+        "why": "The Two Knights: White develops first.",
+        "n": {
+         "m": "d5",
+         "why": "Hits e4.",
+         "r": [
+          {
+           "m": "Nf3",
+           "w": 100,
+           "why": "White develops.",
+           "n": {
+            "m": "Bg4",
+            "why": "Pins the f3 knight.",
+            "r": []
+           }
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "french",
+  "name": "French Defense",
+  "side": "b",
+  "group": "Black vs 1.e4",
+  "intro": "You meet 1.e4 with ...e6 and ...d5, accepting a cramped game for a very solid one. White usually builds a pawn chain with e5, and you hit its base with ...c5 and ...f6. Covers the Classical, Steinitz, Advance, Exchange and Tarrasch lines.",
+  "root": {
+   "r": [
+    {
+     "m": "e4",
+     "w": 100,
+     "why": "White opens with the king's pawn.",
+     "n": {
+      "m": "e6",
+      "why": "The French: you prepare ...d5 with a pawn behind it.",
+      "r": [
+       {
+        "m": "d4",
+        "w": 95,
+        "why": "White takes the full center.",
+        "n": {
+         "m": "d5",
+         "why": "Strikes at e4 right away.",
+         "r": [
+          {
+           "m": "Nc3",
+           "w": 40,
+           "why": "White defends e4 with the knight.",
+           "n": {
+            "m": "Nf6",
+            "why": "The Classical: you hit e4 again.",
+            "r": [
+             {
+              "m": "Bg5",
+              "w": 50,
+              "why": "White pins the knight that hits e4.",
+              "n": {
+               "m": "Be7",
+               "why": "Breaks the pin.",
+               "r": [
+                {
+                 "m": "e5",
+                 "w": 100,
+                 "why": "White kicks the knight.",
+                 "n": {
+                  "m": "Nfd7",
+                  "why": "The knight drops back and gets ready for ...c5.",
+                  "r": [
+                   {
+                    "m": "Bxe7",
+                    "w": 100,
+                    "why": "White trades bishops.",
+                    "n": {
+                     "m": "Qxe7",
+                     "why": "Recapture with the queen.",
+                     "r": [
+                      {
+                       "m": "f4",
+                       "w": 100,
+                       "why": "White props up e5.",
+                       "n": {
+                        "m": "O-O",
+                        "why": "Castle first. ...c5 comes next to hit d4.",
+                        "r": [
+                         {
+                          "m": "Nf3",
+                          "w": 100,
+                          "why": "White develops.",
+                          "n": {
+                           "m": "c5",
+                           "why": "Hits the base of White's pawn chain.",
+                           "r": []
+                          }
+                         }
+                        ]
+                       }
+                      }
+                     ]
+                    }
+                   }
+                  ]
+                 }
+                }
+               ]
+              }
+             },
+             {
+              "m": "e5",
+              "w": 50,
+              "why": "The Steinitz: White kicks the knight at once.",
+              "n": {
+               "m": "Nfd7",
+               "why": "The knight drops back and gets ready for ...c5.",
+               "r": [
+                {
+                 "m": "f4",
+                 "w": 100,
+                 "why": "White props up e5.",
+                 "n": {
+                  "m": "c5",
+                  "why": "Hits the base of White's pawn chain.",
+                  "r": [
+                   {
+                    "m": "Nf3",
+                    "w": 100,
+                    "why": "White develops and covers d4.",
+                    "n": {
+                     "m": "Nc6",
+                     "why": "Adds pressure on d4.",
+                     "r": [
+                      {
+                       "m": "Be3",
+                       "w": 100,
+                       "why": "White defends d4 again.",
+                       "n": {
+                        "m": "cxd4",
+                        "why": "Open the c-file.",
+                        "r": [
+                         {
+                          "m": "Nxd4",
+                          "w": 100,
+                          "why": "White recaptures.",
+                          "n": {
+                           "m": "Bc5",
+                           "why": "Pins the knight to the e3 bishop and adds pressure on d4.",
+                           "r": []
+                          }
+                         }
+                        ]
+                       }
+                      }
+                     ]
+                    }
+                   }
+                  ]
+                 }
+                }
+               ]
+              }
+             }
+            ]
+           }
+          },
+          {
+           "m": "e5",
+           "w": 25,
+           "why": "The Advance: White grabs space at once.",
+           "n": {
+            "m": "c5",
+            "why": "Hits the base of White's chain right away.",
+            "r": [
+             {
+              "m": "c3",
+              "w": 100,
+              "why": "White supports d4.",
+              "n": {
+               "m": "Nc6",
+               "why": "Adds pressure on d4.",
+               "r": [
+                {
+                 "m": "Nf3",
+                 "w": 100,
+                 "why": "White defends d4 again.",
+                 "n": {
+                  "m": "Qb6",
+                  "why": "A third attacker on d4, and the queen eyes b2.",
+                  "r": [
+                   {
+                    "m": "a3",
+                    "w": 40,
+                    "why": "White prepares b4 to gain queenside space.",
+                    "n": {
+                     "m": "c4",
+                     "why": "Closes the queenside, so b4 can't open lines.",
+                     "r": []
+                    }
+                   },
+                   {
+                    "m": "Bd3",
+                    "w": 30,
+                    "why": "White develops toward your king.",
+                    "n": {
+                     "m": "cxd4",
+                     "why": "Take, so White's d4 pawn is short of defenders.",
+                     "r": [
+                      {
+                       "m": "cxd4",
+                       "w": 100,
+                       "why": "White recaptures.",
+                       "n": {
+                        "m": "Bd7",
+                        "why": "Develop, and keep d4 under fire. Taking it now runs into Bb5+ tricks.",
+                        "r": []
+                       }
+                      }
+                     ]
+                    }
+                   },
+                   {
+                    "m": "Be2",
+                    "w": 30,
+                    "why": "White develops quietly.",
+                    "n": {
+                     "m": "cxd4",
+                     "why": "Open the c-file.",
+                     "r": [
+                      {
+                       "m": "cxd4",
+                       "w": 100,
+                       "why": "White recaptures.",
+                       "n": {
+                        "m": "Nh6",
+                        "why": "The knight heads for f5 to hit d4 once more.",
+                        "r": []
+                       }
+                      }
+                     ]
+                    }
+                   }
+                  ]
+                 }
+                }
+               ]
+              }
+             }
+            ]
+           }
+          },
+          {
+           "m": "exd5",
+           "w": 20,
+           "why": "The Exchange: White simplifies.",
+           "n": {
+            "m": "exd5",
+            "why": "Recapture. Your c8 bishop is free now.",
+            "r": [
+             {
+              "m": "Bd3",
+              "w": 60,
+              "why": "White develops.",
+              "n": {
+               "m": "Nc6",
+               "why": "Develops and hits d4.",
+               "r": [
+                {
+                 "m": "c3",
+                 "w": 100,
+                 "why": "White supports d4.",
+                 "n": {
+                  "m": "Bd6",
+                  "why": "Develop, then castle.",
+                  "r": []
+                 }
+                }
+               ]
+              }
+             },
+             {
+              "m": "Nf3",
+              "w": 40,
+              "why": "White develops.",
+              "n": {
+               "m": "Bd6",
+               "why": "Develop, then castle.",
+               "r": [
+                {
+                 "m": "Bd3",
+                 "w": 100,
+                 "why": "White develops.",
+                 "n": {
+                  "m": "Ne7",
+                  "why": "The knight goes to e7, keeping the f-pawn free.",
+                  "r": []
+                 }
+                }
+               ]
+              }
+             }
+            ]
+           }
+          },
+          {
+           "m": "Nd2",
+           "w": 15,
+           "why": "The Tarrasch: White keeps c3 free for a pawn.",
+           "n": {
+            "m": "c5",
+            "why": "Hits d4 right away.",
+            "r": [
+             {
+              "m": "exd5",
+              "w": 70,
+              "why": "White opens the center.",
+              "n": {
+               "m": "Qxd5",
+               "why": "Recapture with the queen. You avoid an isolated pawn.",
+               "r": [
+                {
+                 "m": "Ngf3",
+                 "w": 100,
+                 "why": "White develops.",
+                 "n": {
+                  "m": "cxd4",
+                  "why": "Trade off White's center.",
+                  "r": [
+                   {
+                    "m": "Bc4",
+                    "w": 100,
+                    "why": "White hits your queen.",
+                    "n": {
+                     "m": "Qd6",
+                     "why": "The queen steps back. ...Nf6 and ...Be7 come next.",
+                     "r": []
+                    }
+                   }
+                  ]
+                 }
+                }
+               ]
+              }
+             },
+             {
+              "m": "Ngf3",
+              "w": 30,
+              "why": "White develops.",
+              "n": {
+               "m": "cxd4",
+               "why": "Trade off White's center.",
+               "r": [
+                {
+                 "m": "exd5",
+                 "w": 100,
+                 "why": "White takes on d5.",
+                 "n": {
+                  "m": "Qxd5",
+                  "why": "Recapture with the queen. ...Nc6 and ...Nf6 come next.",
+                  "r": []
+                 }
+                }
+               ]
+              }
+             }
+            ]
+           }
+          }
+         ]
+        }
+       },
+       {
+        "m": "d3",
+        "w": 5,
+        "why": "The King's Indian Attack: White plays a slow setup.",
+        "n": {
+         "m": "d5",
+         "why": "Takes the center.",
+         "r": [
+          {
+           "m": "Nd2",
+           "w": 100,
+           "why": "White supports e4.",
+           "n": {
+            "m": "Nf6",
+            "why": "Develops. ...c5, ...Nc6 and ...Be7 follow.",
+            "r": []
+           }
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "pirc",
+  "name": "Pirc Defense",
+  "side": "b",
+  "group": "Black vs 1.e4",
+  "intro": "Instead of 1...g6 you start with ...d6 and ...Nf6, so the knight hits e4 early. A good choice against players who like the Be3, Qd2 attack, because your ...c6 and ...b5 plan is ready for their long castling. Pairs well with the King's Indian against 1.d4.",
+  "root": {
+   "r": [
+    {
+     "m": "e4",
+     "w": 100,
+     "why": "White opens with the king's pawn.",
+     "n": {
+      "m": "d6",
+      "why": "The Pirc move order. You play ...d6 and ...Nf6 first, so the knight hits e4 before White can build the biggest centers.",
+      "r": [
+       {
+        "m": "d4",
+        "w": 85,
+        "why": "White takes the full center.",
+        "n": {
+         "m": "Nf6",
+         "why": "Attacks e4 right away, so White must spend a move defending it.",
+         "r": [
+          {
+           "m": "Nc3",
+           "w": 80,
+           "why": "The main move: it defends e4 and develops.",
+           "n": {
+            "m": "g6",
+            "why": "Now the fianchetto. Your bishop on g7 will aim at White's center.",
+            "r": [
+             {
+              "m": "Be3",
+              "w": 30,
+              "why": "White plans Qd2, f3 and long castling (the 150 Attack).",
+              "n": {
+               "m": "c6",
+               "why": "Prepares ...b5 to attack on the queenside, where White's king is headed.",
+               "r": [
+                {
+                 "m": "Qd2",
+                 "w": 100,
+                 "why": "White lines up queen and bishop, ready for Bh6 to trade off your g7 bishop.",
+                 "n": {
+                  "m": "b5",
+                  "why": "Gains space and threatens ...b4 to push the knight away from e4.",
+                  "r": [
+                   {
+                    "m": "f3",
+                    "w": 70,
+                    "why": "Supports e4 and prepares a kingside pawn storm.",
+                    "n": {
+                     "m": "Nbd7",
+                     "why": "Develops and keeps ...e5 or ...c5 ready. Your queenside attack goes on with ...a5 and ...b4.",
+                     "r": []
+                    }
+                   },
+                   {
+                    "m": "Bd3",
+                    "w": 30,
+                    "why": "Develops and covers e4.",
+                    "n": {
+                     "m": "Nbd7",
+                     "why": "Develops and keeps ...e5 ready to hit the center.",
+                     "r": []
+                    }
+                   }
+                  ]
+                 }
+                }
+               ]
+              }
+             },
+             {
+              "m": "f4",
+              "w": 25,
+              "why": "The Austrian Attack: White builds a wall of pawns.",
+              "n": {
+               "m": "Bg7",
+               "why": "The bishop goes to the long diagonal right away.",
+               "r": [
+                {
+                 "m": "Nf3",
+                 "w": 100,
+                 "why": "Supports a later e5 push.",
+                 "n": {
+                  "m": "O-O",
+                  "why": "Castle before the center opens.",
+                  "r": [
+                   {
+                    "m": "Bd3",
+                    "w": 60,
+                    "why": "White protects e4 and aims at your king.",
+                    "n": {
+                     "m": "Na6",
+                     "why": "Heads for b4 or c5 and supports ...c5. A main line against this setup.",
+                     "r": []
+                    }
+                   },
+                   {
+                    "m": "Be2",
+                    "w": 40,
+                    "why": "A quieter setup.",
+                    "n": {
+                     "m": "c5",
+                     "why": "Hits d4 straight away. If dxc5, ...Qa5 wins the pawn back.",
+                     "r": []
+                    }
+                   }
+                  ]
+                 }
+                }
+               ]
+              }
+             },
+             {
+              "m": "Nf3",
+              "w": 30,
+              "why": "The Classical: calm development.",
+              "n": {
+               "m": "Bg7",
+               "why": "Takes the long diagonal.",
+               "r": [
+                {
+                 "m": "Be2",
+                 "w": 100,
+                 "why": "White prepares to castle.",
+                 "n": {
+                  "m": "O-O",
+                  "why": "Castle.",
+                  "r": [
+                   {
+                    "m": "O-O",
+                    "w": 100,
+                    "why": "White castles.",
+                    "n": {
+                     "m": "Bg4",
+                     "why": "Trades off the knight that guards d4 and e5, which eases your position.",
+                     "r": []
+                    }
+                   }
+                  ]
+                 }
+                }
+               ]
+              }
+             },
+             {
+              "m": "Bg5",
+              "w": 15,
+              "why": "White eyes your f6 knight and prepares Qd2.",
+              "n": {
+               "m": "Bg7",
+               "why": "Takes the long diagonal.",
+               "r": [
+                {
+                 "m": "Qd2",
+                 "w": 100,
+                 "why": "White prepares Bh6 or long castling.",
+                 "n": {
+                  "m": "h6",
+                  "why": "Asks the bishop to decide now, before it can trade itself for yours on h6.",
+                  "r": []
+                 }
+                }
+               ]
+              }
+             }
+            ]
+           }
+          },
+          {
+           "m": "Bd3",
+           "w": 10,
+           "why": "White defends e4 with the bishop.",
+           "n": {
+            "m": "e5",
+            "why": "Strikes back in the center right away.",
+            "r": []
+           }
+          },
+          {
+           "m": "Nd2",
+           "w": 10,
+           "why": "A quiet way to defend e4.",
+           "n": {
+            "m": "g6",
+            "why": "Fianchetto as usual. The d2 knight blocks White's own bishop for now.",
+            "r": []
+           }
+          }
+         ]
+        }
+       },
+       {
+        "m": "Nc3",
+        "w": 10,
+        "why": "White develops first.",
+        "n": {
+         "m": "Nf6",
+         "why": "Hits e4.",
+         "r": [
+          {
+           "m": "d4",
+           "w": 100,
+           "why": "Back into the main lines.",
+           "n": {
+            "m": "g6",
+            "why": "The same Pirc position as 2.d4 Nf6 3.Nc3 g6.",
+            "r": []
+           }
+          }
+         ]
+        }
+       },
+       {
+        "m": "f4",
+        "w": 5,
+        "why": "An early f4.",
+        "n": {
+         "m": "Nf6",
+         "why": "Hits e4.",
+         "r": [
+          {
+           "m": "Nc3",
+           "w": 100,
+           "why": "White defends e4.",
+           "n": {
+            "m": "g6",
+            "why": "Fianchetto. Your bishop will aim at the long diagonal White has weakened.",
+            "r": []
+           }
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "scandi",
+  "name": "Scandinavian Defense",
+  "side": "b",
+  "group": "Black vs 1.e4",
+  "intro": "You hit e4 at once with ...d5. After the trade your queen comes out early, but on a5 it is safe and active. A low-theory choice with a clear setup: ...Qa5, ...Nf6, ...c6, ...Bf5 and ...e6.",
+  "root": {
+   "r": [
+    {
+     "m": "e4",
+     "w": 100,
+     "why": "White opens with the king's pawn.",
+     "n": {
+      "m": "d5",
+      "why": "The Scandinavian: you challenge e4 right away.",
+      "r": [
+       {
+        "m": "exd5",
+        "w": 90,
+        "why": "White takes.",
+        "n": {
+         "m": "Qxd5",
+         "why": "Recapture with the queen.",
+         "r": [
+          {
+           "m": "Nc3",
+           "w": 85,
+           "why": "White develops with gain of time against your queen.",
+           "n": {
+            "m": "Qa5",
+            "why": "The queen goes to a5, where it is safe and pins the knight.",
+            "r": [
+             {
+              "m": "d4",
+              "w": 80,
+              "why": "White takes the center.",
+              "n": {
+               "m": "Nf6",
+               "why": "Develops.",
+               "r": [
+                {
+                 "m": "Nf3",
+                 "w": 100,
+                 "why": "White develops.",
+                 "n": {
+                  "m": "c6",
+                  "why": "Gives your queen a retreat and keeps White's pieces off b5 and d5.",
+                  "r": [
+                   {
+                    "m": "Bc4",
+                    "w": 60,
+                    "why": "White develops actively.",
+                    "n": {
+                     "m": "Bf5",
+                     "why": "Develops outside the pawn chain before ...e6.",
+                     "r": [
+                      {
+                       "m": "Bd2",
+                       "w": 100,
+                       "why": "White unpins the knight.",
+                       "n": {
+                        "m": "e6",
+                        "why": "Opens the f8 bishop. Your setup is complete.",
+                        "r": []
+                       }
+                      }
+                     ]
+                    }
+                   },
+                   {
+                    "m": "Bd2",
+                    "w": 40,
+                    "why": "White unpins the knight first.",
+                    "n": {
+                     "m": "Bf5",
+                     "why": "Develops outside the pawn chain before ...e6.",
+                     "r": []
+                    }
+                   }
+                  ]
+                 }
+                }
+               ]
+              }
+             },
+             {
+              "m": "Nf3",
+              "w": 20,
+              "why": "White develops first.",
+              "n": {
+               "m": "Nf6",
+               "why": "Develops.",
+               "r": [
+                {
+                 "m": "d4",
+                 "w": 100,
+                 "why": "Back to the main line.",
+                 "n": {
+                  "m": "c6",
+                  "why": "Gives your queen a retreat and keeps White's pieces off b5 and d5.",
+                  "r": []
+                 }
+                }
+               ]
+              }
+             }
+            ]
+           }
+          },
+          {
+           "m": "Nf3",
+           "w": 10,
+           "why": "White develops without hitting your queen.",
+           "n": {
+            "m": "Bg4",
+            "why": "Pins the knight.",
+            "r": [
+             {
+              "m": "Be2",
+              "w": 100,
+              "why": "White unpins.",
+              "n": {
+               "m": "Nc6",
+               "why": "Develops. ...O-O-O can follow.",
+               "r": []
+              }
+             }
+            ]
+           }
+          },
+          {
+           "m": "d4",
+           "w": 5,
+           "why": "White takes the center.",
+           "n": {
+            "m": "e5",
+            "why": "Strikes at d4 right away. If White takes on e5, ...Qxd1+ trades queens and White's king loses the right to castle.",
+            "r": []
+           }
+          }
+         ]
+        }
+       },
+       {
+        "m": "e5",
+        "w": 5,
+        "why": "White pushes past.",
+        "n": {
+         "m": "Bf5",
+         "why": "Develops outside the pawn chain. ...e6 and ...c5 follow.",
+         "r": []
+        }
+       },
+       {
+        "m": "Nc3",
+        "w": 5,
+        "why": "White defends e4.",
+        "n": {
+         "m": "d4",
+         "why": "Gains space and kicks the knight.",
+         "r": []
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "najdorf",
+  "name": "Sicilian Najdorf",
+  "side": "b",
+  "group": "Black vs 1.e4",
+  "intro": "The most popular fighting answer to 1.e4. You trade your c-pawn for White's d-pawn, which gives you an extra central pawn, then ...a6 keeps White's pieces off b5 and prepares ...e5 or ...e6. Also covers the Bb5+ line, the Closed Sicilian and the Alapin (2.c3).",
+  "root": {
+   "r": [
+    {
+     "m": "e4",
+     "w": 100,
+     "why": "White opens with the king's pawn.",
+     "n": {
+      "m": "c5",
+      "why": "The Sicilian: you fight for d4 from the side and unbalance the game.",
+      "r": [
+       {
+        "m": "Nf3",
+        "w": 75,
+        "why": "White develops and prepares d4.",
+        "n": {
+         "m": "d6",
+         "why": "Covers e5 and opens the c8 bishop.",
+         "r": [
+          {
+           "m": "d4",
+           "w": 90,
+           "why": "The Open Sicilian: White opens the center.",
+           "n": {
+            "m": "cxd4",
+            "why": "Take. You trade a wing pawn for a central one.",
+            "r": [
+             {
+              "m": "Nxd4",
+              "w": 100,
+              "why": "White recaptures.",
+              "n": {
+               "m": "Nf6",
+               "why": "Develops with an attack on e4.",
+               "r": [
+                {
+                 "m": "Nc3",
+                 "w": 100,
+                 "why": "White defends e4.",
+                 "n": {
+                  "m": "a6",
+                  "why": "The Najdorf. ...a6 keeps White's pieces off b5 and prepares ...e5 or ...b5.",
+                  "r": [
+                   {
+                    "m": "Be3",
+                    "w": 40,
+                    "why": "The English Attack: White plans f3, Qd2 and long castling.",
+                    "n": {
+                     "m": "e5",
+                     "why": "Kicks the d4 knight and takes your share of the center.",
+                     "r": [
+                      {
+                       "m": "Nb3",
+                       "w": 100,
+                       "why": "The knight retreats.",
+                       "n": {
+                        "m": "Be6",
+                        "why": "Develops and covers d5, the key square.",
+                        "r": [
+                         {
+                          "m": "f3",
+                          "w": 100,
+                          "why": "White supports e4 and prepares g4.",
+                          "n": {
+                           "m": "Be7",
+                           "why": "Develop, then castle.",
+                           "r": []
+                          }
+                         }
+                        ]
+                       }
+                      }
+                     ]
+                    }
+                   },
+                   {
+                    "m": "Be2",
+                    "w": 25,
+                    "why": "A quieter, positional setup.",
+                    "n": {
+                     "m": "e5",
+                     "why": "Kicks the knight and takes central space.",
+                     "r": [
+                      {
+                       "m": "Nb3",
+                       "w": 100,
+                       "why": "The knight retreats.",
+                       "n": {
+                        "m": "Be7",
+                        "why": "Develops and gets ready to castle.",
+                        "r": [
+                         {
+                          "m": "O-O",
+                          "w": 100,
+                          "why": "White castles.",
+                          "n": {
+                           "m": "O-O",
+                           "why": "Castle. ...Be6 and ...Nbd7 come next.",
+                           "r": []
+                          }
+                         }
+                        ]
+                       }
+                      }
+                     ]
+                    }
+                   },
+                   {
+                    "m": "Bg5",
+                    "w": 20,
+                    "why": "White pins the f6 knight and plans f4.",
+                    "n": {
+                     "m": "e6",
+                     "why": "Solid: breaks the pin with ...Be7 next and covers d5.",
+                     "r": [
+                      {
+                       "m": "f4",
+                       "w": 100,
+                       "why": "White prepares e5 or f5.",
+                       "n": {
+                        "m": "Be7",
+                        "why": "Breaks the pin. ...Qc7 and ...Nbd7 come next.",
+                        "r": []
+                       }
+                      }
+                     ]
+                    }
+                   },
+                   {
+                    "m": "Bc4",
+                    "w": 15,
+                    "why": "The Sozin: the bishop aims at f7 and e6.",
+                    "n": {
+                     "m": "e6",
+                     "why": "Blunts the bishop.",
+                     "r": [
+                      {
+                       "m": "Bb3",
+                       "w": 100,
+                       "why": "The bishop steps back out of ...d5 and ...b5 ideas.",
+                       "n": {
+                        "m": "b5",
+                        "why": "Takes queenside space. ...Bb7 next hits e4.",
+                        "r": []
+                       }
+                      }
+                     ]
+                    }
+                   }
+                  ]
+                 }
+                }
+               ]
+              }
+             }
+            ]
+           }
+          },
+          {
+           "m": "Bb5+",
+           "w": 10,
+           "why": "The Moscow Variation: White avoids the main lines.",
+           "n": {
+            "m": "Bd7",
+            "why": "Block the check and offer to trade.",
+            "r": [
+             {
+              "m": "Bxd7+",
+              "w": 100,
+              "why": "White trades.",
+              "n": {
+               "m": "Qxd7",
+               "why": "Recapture. ...Nc6 and ...Nf6 develop next, with a comfortable game.",
+               "r": []
+              }
+             }
+            ]
+           }
+          }
+         ]
+        }
+       },
+       {
+        "m": "c3",
+        "w": 15,
+        "why": "The Alapin: White wants to play d4 and recapture with a pawn.",
+        "n": {
+         "m": "Nf6",
+         "why": "Hits e4 at once, before White gets d4 in.",
+         "r": [
+          {
+           "m": "e5",
+           "w": 100,
+           "why": "White kicks the knight.",
+           "n": {
+            "m": "Nd5",
+            "why": "The knight finds a central square.",
+            "r": [
+             {
+              "m": "d4",
+              "w": 100,
+              "why": "White builds the center.",
+              "n": {
+               "m": "cxd4",
+               "why": "Take, so White gets no pawn on d4 for free.",
+               "r": [
+                {
+                 "m": "cxd4",
+                 "w": 100,
+                 "why": "White recaptures.",
+                 "n": {
+                  "m": "d6",
+                  "why": "Hits e5. You develop fast against White's center.",
+                  "r": []
+                 }
+                }
+               ]
+              }
+             }
+            ]
+           }
+          }
+         ]
+        }
+       },
+       {
+        "m": "Nc3",
+        "w": 10,
+        "why": "The Closed Sicilian: White skips d4.",
+        "n": {
+         "m": "Nc6",
+         "why": "Develops and covers d4.",
+         "r": [
+          {
+           "m": "g3",
+           "w": 100,
+           "why": "White fianchettoes.",
+           "n": {
+            "m": "g6",
+            "why": "You fianchetto too.",
+            "r": [
+             {
+              "m": "Bg2",
+              "w": 100,
+              "why": "White's bishop takes the long diagonal.",
+              "n": {
+               "m": "Bg7",
+               "why": "Your bishop takes the long diagonal. ...d6 and ...e6 or ...e5 come next.",
+               "r": []
+              }
+             }
+            ]
+           }
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "kid",
+  "name": "King's Indian Defense",
+  "side": "b",
+  "group": "Black vs 1.d4",
+  "intro": "You start with 1...Nf6 so White can't take e4 for free, then set up ...g6, ...Bg7, ...d6 and strike with ...e5 (or ...c5 against the Averbakh and Four Pawns). Pairs well with the Pirc against 1.e4.",
+  "root": {
+   "r": [
+    {
+     "m": "d4",
+     "w": 100,
+     "why": "White opens with the queen's pawn.",
+     "n": {
+      "m": "Nf6",
+      "why": "The King's Indian move order. Starting with ...Nf6 keeps White from playing e4 for free.",
+      "r": [
+       {
+        "m": "c4",
+        "w": 70,
+        "why": "White takes queenside space.",
+        "n": {
+         "m": "g6",
+         "why": "Fianchetto, as in your Modern.",
+         "r": [
+          {
+           "m": "Nc3",
+           "w": 70,
+           "why": "Development.",
+           "n": {
+            "m": "Bg7",
+            "why": "Takes the long diagonal.",
+            "r": [
+             {
+              "m": "e4",
+              "w": 85,
+              "why": "The big center.",
+              "n": {
+               "m": "d6",
+               "why": "Controls e5 and prepares ...e5.",
+               "r": [
+                {
+                 "m": "Nf3",
+                 "w": 50,
+                 "why": "Classical development.",
+                 "n": {
+                  "m": "O-O",
+                  "why": "Castle first.",
+                  "r": [
+                   {
+                    "m": "Be2",
+                    "w": 100,
+                    "why": "White prepares to castle.",
+                    "n": {
+                     "m": "e5",
+                     "why": "The King's Indian break: hit d4 before White finishes developing.",
+                     "r": [
+                      {
+                       "m": "O-O",
+                       "w": 70,
+                       "why": "White castles.",
+                       "n": {
+                        "m": "Nc6",
+                        "why": "More pressure on d4.",
+                        "r": [
+                         {
+                          "m": "d5",
+                          "w": 100,
+                          "why": "White closes the center.",
+                          "n": {
+                           "m": "Ne7",
+                           "why": "The knight heads for the kingside, where your attack with ...Nd7 and ...f5 will come.",
+                           "r": []
+                          }
+                         }
+                        ]
+                       }
+                      },
+                      {
+                       "m": "d5",
+                       "w": 30,
+                       "why": "White closes the center right away.",
+                       "n": {
+                        "m": "a5",
+                        "why": "Slows White's queenside push with b4 and gives your knight c5.",
+                        "r": []
+                       }
+                      }
+                     ]
+                    }
+                   }
+                  ]
+                 }
+                },
+                {
+                 "m": "f3",
+                 "w": 25,
+                 "why": "The Sämisch: White guards e4 and plans Be3 and Qd2.",
+                 "n": {
+                  "m": "O-O",
+                  "why": "Castle.",
+                  "r": [
+                   {
+                    "m": "Be3",
+                    "w": 100,
+                    "why": "White develops and eyes Qd2.",
+                    "n": {
+                     "m": "e5",
+                     "why": "Strike the center.",
+                     "r": [
+                      {
+                       "m": "d5",
+                       "w": 50,
+                       "why": "White closes the center.",
+                       "n": {
+                        "m": "Nh5",
+                        "why": "Heads for f4 and prepares ...f5.",
+                        "r": []
+                       }
+                      },
+                      {
+                       "m": "Nge2",
+                       "w": 50,
+                       "why": "White keeps the tension.",
+                       "n": {
+                        "m": "c6",
+                        "why": "Gets ready to open lines in the center with ...exd4 and ...d5.",
+                        "r": []
+                       }
+                      }
+                     ]
+                    }
+                   }
+                  ]
+                 }
+                },
+                {
+                 "m": "Be2",
+                 "w": 15,
+                 "why": "The Averbakh setup: Be2, then Bg5.",
+                 "n": {
+                  "m": "O-O",
+                  "why": "Castle.",
+                  "r": [
+                   {
+                    "m": "Bg5",
+                    "w": 100,
+                    "why": "The bishop restrains ...e5 and eyes your knight.",
+                    "n": {
+                     "m": "c5",
+                     "why": "Hits d4. This is the main answer to the Averbakh.",
+                     "r": []
+                    }
+                   }
+                  ]
+                 }
+                },
+                {
+                 "m": "f4",
+                 "w": 10,
+                 "why": "The Four Pawns Attack: a huge center.",
+                 "n": {
+                  "m": "O-O",
+                  "why": "Castle first.",
+                  "r": [
+                   {
+                    "m": "Nf3",
+                    "w": 100,
+                    "why": "Supports e5.",
+                    "n": {
+                     "m": "c5",
+                     "why": "Hit the center at once, before it rolls forward.",
+                     "r": []
+                    }
+                   }
+                  ]
+                 }
+                }
+               ]
+              }
+             },
+             {
+              "m": "Nf3",
+              "w": 15,
+              "why": "White delays e4.",
+              "n": {
+               "m": "O-O",
+               "why": "Castle.",
+               "r": [
+                {
+                 "m": "e4",
+                 "w": 60,
+                 "why": "Now the big center.",
+                 "n": {
+                  "m": "d6",
+                  "why": "Same position as the Classical line. ...e5 comes next.",
+                  "r": []
+                 }
+                },
+                {
+                 "m": "g3",
+                 "w": 40,
+                 "why": "White fianchettoes too.",
+                 "n": {
+                  "m": "d6",
+                  "why": "Your usual setup. ...Nbd7 and ...e5 come next.",
+                  "r": []
+                 }
+                }
+               ]
+              }
+             }
+            ]
+           }
+          },
+          {
+           "m": "g3",
+           "w": 15,
+           "why": "White fianchettoes.",
+           "n": {
+            "m": "Bg7",
+            "why": "Takes the long diagonal.",
+            "r": [
+             {
+              "m": "Bg2",
+              "w": 100,
+              "why": "White's bishop faces yours.",
+              "n": {
+               "m": "O-O",
+               "why": "Castle.",
+               "r": [
+                {
+                 "m": "Nf3",
+                 "w": 100,
+                 "why": "Development.",
+                 "n": {
+                  "m": "d6",
+                  "why": "Your usual setup. ...Nbd7 and ...e5 come next.",
+                  "r": []
+                 }
+                }
+               ]
+              }
+             }
+            ]
+           }
+          },
+          {
+           "m": "Nf3",
+           "w": 15,
+           "why": "Development.",
+           "n": {
+            "m": "Bg7",
+            "why": "Takes the long diagonal.",
+            "r": [
+             {
+              "m": "Nc3",
+              "w": 50,
+              "why": "Development.",
+              "n": {
+               "m": "O-O",
+               "why": "Castle. If e4 comes, ...d6 and ...e5 follow.",
+               "r": []
+              }
+             },
+             {
+              "m": "g3",
+              "w": 50,
+              "why": "White fianchettoes.",
+              "n": {
+               "m": "O-O",
+               "why": "Castle. ...d6 and ...e5 come next.",
+               "r": []
+              }
+             }
+            ]
+           }
+          }
+         ]
+        }
+       },
+       {
+        "m": "Nf3",
+        "w": 20,
+        "why": "A flexible start.",
+        "n": {
+         "m": "g6",
+         "why": "Fianchetto.",
+         "r": [
+          {
+           "m": "c4",
+           "w": 50,
+           "why": "White takes space.",
+           "n": {
+            "m": "Bg7",
+            "why": "Takes the long diagonal. Nc3 and e4 lead back to your main lines.",
+            "r": []
+           }
+          },
+          {
+           "m": "Bf4",
+           "w": 30,
+           "why": "The London setup.",
+           "n": {
+            "m": "Bg7",
+            "why": "Takes the long diagonal.",
+            "r": [
+             {
+              "m": "e3",
+              "w": 100,
+              "why": "White builds the London.",
+              "n": {
+               "m": "O-O",
+               "why": "Castle. ...d6 and ...Nh5 can chase the f4 bishop later.",
+               "r": []
+              }
+             }
+            ]
+           }
+          },
+          {
+           "m": "g3",
+           "w": 20,
+           "why": "White fianchettoes.",
+           "n": {
+            "m": "Bg7",
+            "why": "Takes the long diagonal.",
+            "r": []
+           }
+          }
+         ]
+        }
+       },
+       {
+        "m": "Bg5",
+        "w": 5,
+        "why": "The Trompowsky: White eyes your knight.",
+        "n": {
+         "m": "Ne4",
+         "why": "Hits the bishop and avoids doubled pawns.",
+         "r": [
+          {
+           "m": "Bf4",
+           "w": 100,
+           "why": "The bishop retreats.",
+           "n": {
+            "m": "c5",
+            "why": "Hits d4 at once.",
+            "r": []
+           }
+          }
+         ]
+        }
+       },
+       {
+        "m": "Bf4",
+        "w": 5,
+        "why": "The London.",
+        "n": {
+         "m": "g6",
+         "why": "Fianchetto.",
+         "r": [
+          {
+           "m": "e3",
+           "w": 100,
+           "why": "White builds the London.",
+           "n": {
+            "m": "Bg7",
+            "why": "Takes the long diagonal. Castling and ...d6 come next.",
+            "r": []
+           }
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
   "id": "modern",
   "name": "Modern Defense",
   "side": "b",
-  "intro": "Your main Black repertoire. You answer nearly everything with ...g6 and ...Bg7, let White build a center, then hit it with ...a6 and ...b5, ...c5 or ...e5. The Pirc and King's Indian below are your backups with the same ...g6, ...Bg7, ...d6 setup.",
+  "group": "Black vs everything",
+  "intro": "You answer nearly everything with ...g6 and ...Bg7, let White build a center, then hit it with ...a6 and ...b5, ...c5 or ...e5. Works against 1.e4, 1.d4 and the flank openings, so it is a complete Black repertoire on its own.",
   "root": {
    "r": [
     {
@@ -3850,627 +6718,6 @@ const REPS = [
     }
    ]
   }
- },
- {
-  "id": "pirc",
-  "name": "Pirc Defense",
-  "side": "b",
-  "intro": "Backup against 1.e4. Instead of 1...g6 you start with ...d6 and ...Nf6, so the knight hits e4 early. It's a good choice against players who like the Be3, Qd2 attack, because your ...c6 and ...b5 plan is ready for their long castling.",
-  "root": {
-   "r": [
-    {
-     "m": "e4",
-     "w": 100,
-     "why": "White opens with the king's pawn.",
-     "n": {
-      "m": "d6",
-      "why": "The Pirc move order. You play ...d6 and ...Nf6 first, so the knight hits e4 before White can build the biggest centers.",
-      "r": [
-       {
-        "m": "d4",
-        "w": 85,
-        "why": "White takes the full center.",
-        "n": {
-         "m": "Nf6",
-         "why": "Attacks e4 right away, so White must spend a move defending it.",
-         "r": [
-          {
-           "m": "Nc3",
-           "w": 80,
-           "why": "The main move: it defends e4 and develops.",
-           "n": {
-            "m": "g6",
-            "why": "Now the fianchetto. Your bishop on g7 will aim at White's center.",
-            "r": [
-             {
-              "m": "Be3",
-              "w": 30,
-              "why": "White plans Qd2, f3 and long castling (the 150 Attack).",
-              "n": {
-               "m": "c6",
-               "why": "Prepares ...b5 to attack on the queenside, where White's king is headed.",
-               "r": [
-                {
-                 "m": "Qd2",
-                 "w": 100,
-                 "why": "White lines up queen and bishop, ready for Bh6 to trade off your g7 bishop.",
-                 "n": {
-                  "m": "b5",
-                  "why": "Gains space and threatens ...b4 to push the knight away from e4.",
-                  "r": [
-                   {
-                    "m": "f3",
-                    "w": 70,
-                    "why": "Supports e4 and prepares a kingside pawn storm.",
-                    "n": {
-                     "m": "Nbd7",
-                     "why": "Develops and keeps ...e5 or ...c5 ready. Your queenside attack goes on with ...a5 and ...b4.",
-                     "r": []
-                    }
-                   },
-                   {
-                    "m": "Bd3",
-                    "w": 30,
-                    "why": "Develops and covers e4.",
-                    "n": {
-                     "m": "Nbd7",
-                     "why": "Develops and keeps ...e5 ready to hit the center.",
-                     "r": []
-                    }
-                   }
-                  ]
-                 }
-                }
-               ]
-              }
-             },
-             {
-              "m": "f4",
-              "w": 25,
-              "why": "The Austrian Attack: White builds a wall of pawns.",
-              "n": {
-               "m": "Bg7",
-               "why": "The bishop goes to the long diagonal right away.",
-               "r": [
-                {
-                 "m": "Nf3",
-                 "w": 100,
-                 "why": "Supports a later e5 push.",
-                 "n": {
-                  "m": "O-O",
-                  "why": "Castle before the center opens.",
-                  "r": [
-                   {
-                    "m": "Bd3",
-                    "w": 60,
-                    "why": "White protects e4 and aims at your king.",
-                    "n": {
-                     "m": "Na6",
-                     "why": "Heads for b4 or c5 and supports ...c5. A main line against this setup.",
-                     "r": []
-                    }
-                   },
-                   {
-                    "m": "Be2",
-                    "w": 40,
-                    "why": "A quieter setup.",
-                    "n": {
-                     "m": "c5",
-                     "why": "Hits d4 straight away. If dxc5, ...Qa5 wins the pawn back.",
-                     "r": []
-                    }
-                   }
-                  ]
-                 }
-                }
-               ]
-              }
-             },
-             {
-              "m": "Nf3",
-              "w": 30,
-              "why": "The Classical: calm development.",
-              "n": {
-               "m": "Bg7",
-               "why": "Takes the long diagonal.",
-               "r": [
-                {
-                 "m": "Be2",
-                 "w": 100,
-                 "why": "White prepares to castle.",
-                 "n": {
-                  "m": "O-O",
-                  "why": "Castle.",
-                  "r": [
-                   {
-                    "m": "O-O",
-                    "w": 100,
-                    "why": "White castles.",
-                    "n": {
-                     "m": "Bg4",
-                     "why": "Trades off the knight that guards d4 and e5, which eases your position.",
-                     "r": []
-                    }
-                   }
-                  ]
-                 }
-                }
-               ]
-              }
-             },
-             {
-              "m": "Bg5",
-              "w": 15,
-              "why": "White eyes your f6 knight and prepares Qd2.",
-              "n": {
-               "m": "Bg7",
-               "why": "Takes the long diagonal.",
-               "r": [
-                {
-                 "m": "Qd2",
-                 "w": 100,
-                 "why": "White prepares Bh6 or long castling.",
-                 "n": {
-                  "m": "h6",
-                  "why": "Asks the bishop to decide now, before it can trade itself for yours on h6.",
-                  "r": []
-                 }
-                }
-               ]
-              }
-             }
-            ]
-           }
-          },
-          {
-           "m": "Bd3",
-           "w": 10,
-           "why": "White defends e4 with the bishop.",
-           "n": {
-            "m": "e5",
-            "why": "Strikes back in the center right away.",
-            "r": []
-           }
-          },
-          {
-           "m": "Nd2",
-           "w": 10,
-           "why": "A quiet way to defend e4.",
-           "n": {
-            "m": "g6",
-            "why": "Fianchetto as usual. The d2 knight blocks White's own bishop for now.",
-            "r": []
-           }
-          }
-         ]
-        }
-       },
-       {
-        "m": "Nc3",
-        "w": 10,
-        "why": "White develops first.",
-        "n": {
-         "m": "Nf6",
-         "why": "Hits e4.",
-         "r": [
-          {
-           "m": "d4",
-           "w": 100,
-           "why": "Back into the main lines.",
-           "n": {
-            "m": "g6",
-            "why": "The same Pirc position as 2.d4 Nf6 3.Nc3 g6.",
-            "r": []
-           }
-          }
-         ]
-        }
-       },
-       {
-        "m": "f4",
-        "w": 5,
-        "why": "An early f4.",
-        "n": {
-         "m": "Nf6",
-         "why": "Hits e4.",
-         "r": [
-          {
-           "m": "Nc3",
-           "w": 100,
-           "why": "White defends e4.",
-           "n": {
-            "m": "g6",
-            "why": "Fianchetto. Your bishop will aim at the long diagonal White has weakened.",
-            "r": []
-           }
-          }
-         ]
-        }
-       }
-      ]
-     }
-    }
-   ]
-  }
- },
- {
-  "id": "kid",
-  "name": "King's Indian Defense",
-  "side": "b",
-  "intro": "Backup against 1.d4 with c4. You start with 1...Nf6 so White can't take e4 for free, then set up ...g6, ...Bg7, ...d6 and strike with ...e5 (or ...c5 against the Averbakh and Four Pawns).",
-  "root": {
-   "r": [
-    {
-     "m": "d4",
-     "w": 100,
-     "why": "White opens with the queen's pawn.",
-     "n": {
-      "m": "Nf6",
-      "why": "The King's Indian move order. Starting with ...Nf6 keeps White from playing e4 for free.",
-      "r": [
-       {
-        "m": "c4",
-        "w": 70,
-        "why": "White takes queenside space.",
-        "n": {
-         "m": "g6",
-         "why": "Fianchetto, as in your Modern.",
-         "r": [
-          {
-           "m": "Nc3",
-           "w": 70,
-           "why": "Development.",
-           "n": {
-            "m": "Bg7",
-            "why": "Takes the long diagonal.",
-            "r": [
-             {
-              "m": "e4",
-              "w": 85,
-              "why": "The big center.",
-              "n": {
-               "m": "d6",
-               "why": "Controls e5 and prepares ...e5.",
-               "r": [
-                {
-                 "m": "Nf3",
-                 "w": 50,
-                 "why": "Classical development.",
-                 "n": {
-                  "m": "O-O",
-                  "why": "Castle first.",
-                  "r": [
-                   {
-                    "m": "Be2",
-                    "w": 100,
-                    "why": "White prepares to castle.",
-                    "n": {
-                     "m": "e5",
-                     "why": "The King's Indian break: hit d4 before White finishes developing.",
-                     "r": [
-                      {
-                       "m": "O-O",
-                       "w": 70,
-                       "why": "White castles.",
-                       "n": {
-                        "m": "Nc6",
-                        "why": "More pressure on d4.",
-                        "r": [
-                         {
-                          "m": "d5",
-                          "w": 100,
-                          "why": "White closes the center.",
-                          "n": {
-                           "m": "Ne7",
-                           "why": "The knight heads for the kingside, where your attack with ...Nd7 and ...f5 will come.",
-                           "r": []
-                          }
-                         }
-                        ]
-                       }
-                      },
-                      {
-                       "m": "d5",
-                       "w": 30,
-                       "why": "White closes the center right away.",
-                       "n": {
-                        "m": "a5",
-                        "why": "Slows White's queenside push with b4 and gives your knight c5.",
-                        "r": []
-                       }
-                      }
-                     ]
-                    }
-                   }
-                  ]
-                 }
-                },
-                {
-                 "m": "f3",
-                 "w": 25,
-                 "why": "The Sämisch: White guards e4 and plans Be3 and Qd2.",
-                 "n": {
-                  "m": "O-O",
-                  "why": "Castle.",
-                  "r": [
-                   {
-                    "m": "Be3",
-                    "w": 100,
-                    "why": "White develops and eyes Qd2.",
-                    "n": {
-                     "m": "e5",
-                     "why": "Strike the center.",
-                     "r": [
-                      {
-                       "m": "d5",
-                       "w": 50,
-                       "why": "White closes the center.",
-                       "n": {
-                        "m": "Nh5",
-                        "why": "Heads for f4 and prepares ...f5.",
-                        "r": []
-                       }
-                      },
-                      {
-                       "m": "Nge2",
-                       "w": 50,
-                       "why": "White keeps the tension.",
-                       "n": {
-                        "m": "c6",
-                        "why": "Gets ready to open lines in the center with ...exd4 and ...d5.",
-                        "r": []
-                       }
-                      }
-                     ]
-                    }
-                   }
-                  ]
-                 }
-                },
-                {
-                 "m": "Be2",
-                 "w": 15,
-                 "why": "The Averbakh setup: Be2, then Bg5.",
-                 "n": {
-                  "m": "O-O",
-                  "why": "Castle.",
-                  "r": [
-                   {
-                    "m": "Bg5",
-                    "w": 100,
-                    "why": "The bishop restrains ...e5 and eyes your knight.",
-                    "n": {
-                     "m": "c5",
-                     "why": "Hits d4. This is the main answer to the Averbakh.",
-                     "r": []
-                    }
-                   }
-                  ]
-                 }
-                },
-                {
-                 "m": "f4",
-                 "w": 10,
-                 "why": "The Four Pawns Attack: a huge center.",
-                 "n": {
-                  "m": "O-O",
-                  "why": "Castle first.",
-                  "r": [
-                   {
-                    "m": "Nf3",
-                    "w": 100,
-                    "why": "Supports e5.",
-                    "n": {
-                     "m": "c5",
-                     "why": "Hit the center at once, before it rolls forward.",
-                     "r": []
-                    }
-                   }
-                  ]
-                 }
-                }
-               ]
-              }
-             },
-             {
-              "m": "Nf3",
-              "w": 15,
-              "why": "White delays e4.",
-              "n": {
-               "m": "O-O",
-               "why": "Castle.",
-               "r": [
-                {
-                 "m": "e4",
-                 "w": 60,
-                 "why": "Now the big center.",
-                 "n": {
-                  "m": "d6",
-                  "why": "Same position as the Classical line. ...e5 comes next.",
-                  "r": []
-                 }
-                },
-                {
-                 "m": "g3",
-                 "w": 40,
-                 "why": "White fianchettoes too.",
-                 "n": {
-                  "m": "d6",
-                  "why": "Your usual setup. ...Nbd7 and ...e5 come next.",
-                  "r": []
-                 }
-                }
-               ]
-              }
-             }
-            ]
-           }
-          },
-          {
-           "m": "g3",
-           "w": 15,
-           "why": "White fianchettoes.",
-           "n": {
-            "m": "Bg7",
-            "why": "Takes the long diagonal.",
-            "r": [
-             {
-              "m": "Bg2",
-              "w": 100,
-              "why": "White's bishop faces yours.",
-              "n": {
-               "m": "O-O",
-               "why": "Castle.",
-               "r": [
-                {
-                 "m": "Nf3",
-                 "w": 100,
-                 "why": "Development.",
-                 "n": {
-                  "m": "d6",
-                  "why": "Your usual setup. ...Nbd7 and ...e5 come next.",
-                  "r": []
-                 }
-                }
-               ]
-              }
-             }
-            ]
-           }
-          },
-          {
-           "m": "Nf3",
-           "w": 15,
-           "why": "Development.",
-           "n": {
-            "m": "Bg7",
-            "why": "Takes the long diagonal.",
-            "r": [
-             {
-              "m": "Nc3",
-              "w": 50,
-              "why": "Development.",
-              "n": {
-               "m": "O-O",
-               "why": "Castle. If e4 comes, ...d6 and ...e5 follow.",
-               "r": []
-              }
-             },
-             {
-              "m": "g3",
-              "w": 50,
-              "why": "White fianchettoes.",
-              "n": {
-               "m": "O-O",
-               "why": "Castle. ...d6 and ...e5 come next.",
-               "r": []
-              }
-             }
-            ]
-           }
-          }
-         ]
-        }
-       },
-       {
-        "m": "Nf3",
-        "w": 20,
-        "why": "A flexible start.",
-        "n": {
-         "m": "g6",
-         "why": "Fianchetto.",
-         "r": [
-          {
-           "m": "c4",
-           "w": 50,
-           "why": "White takes space.",
-           "n": {
-            "m": "Bg7",
-            "why": "Takes the long diagonal. Nc3 and e4 lead back to your main lines.",
-            "r": []
-           }
-          },
-          {
-           "m": "Bf4",
-           "w": 30,
-           "why": "The London setup.",
-           "n": {
-            "m": "Bg7",
-            "why": "Takes the long diagonal.",
-            "r": [
-             {
-              "m": "e3",
-              "w": 100,
-              "why": "White builds the London.",
-              "n": {
-               "m": "O-O",
-               "why": "Castle. ...d6 and ...Nh5 can chase the f4 bishop later.",
-               "r": []
-              }
-             }
-            ]
-           }
-          },
-          {
-           "m": "g3",
-           "w": 20,
-           "why": "White fianchettoes.",
-           "n": {
-            "m": "Bg7",
-            "why": "Takes the long diagonal.",
-            "r": []
-           }
-          }
-         ]
-        }
-       },
-       {
-        "m": "Bg5",
-        "w": 5,
-        "why": "The Trompowsky: White eyes your knight.",
-        "n": {
-         "m": "Ne4",
-         "why": "Hits the bishop and avoids doubled pawns.",
-         "r": [
-          {
-           "m": "Bf4",
-           "w": 100,
-           "why": "The bishop retreats.",
-           "n": {
-            "m": "c5",
-            "why": "Hits d4 at once.",
-            "r": []
-           }
-          }
-         ]
-        }
-       },
-       {
-        "m": "Bf4",
-        "w": 5,
-        "why": "The London.",
-        "n": {
-         "m": "g6",
-         "why": "Fianchetto.",
-         "r": [
-          {
-           "m": "e3",
-           "w": 100,
-           "why": "White builds the London.",
-           "n": {
-            "m": "Bg7",
-            "why": "Takes the long diagonal. Castling and ...d6 come next.",
-            "r": []
-           }
-          }
-         ]
-        }
-       }
-      ]
-     }
-    }
-   ]
-  }
  }
 ];
 
@@ -4495,14 +6742,86 @@ store.rep = store.rep || {};
 store.games = store.games || {w:0, d:0, l:0};
 const save = () => { try { localStorage.setItem("chess-openings-v1", JSON.stringify(store)); } catch(e) {} };
 
-const S = {tab: store.tab === "open" ? "open" : "rep", i:0, ri:0, side:"w", mode: store.mode === "practice" ? "practice" : "learn",
-  game:null, line:[], fixed:null, ply:0, mistakes:0, wrongHere:0, revealed:false, sel:null, legal:[], hint:null, flash:null, busy:false, done:false, fb:[], timer:null, play:null, gid:0, cardHidden:false, view:null, replay:null};
-{ const a = OPENINGS.findIndex(o => o.id === store.op); if (a >= 0) S.i = a;
-  const b = REPS.findIndex(r => r.id === store.rp); if (b >= 0) S.ri = b; }
-S.side = S.tab === "rep" ? REPS[S.ri].side : (store.side === "b" || store.side === "w" ? store.side : OPENINGS[S.i].side);
+/* ---------- library and the player's own repertoire ---------- */
+const byId = id => LIBRARY.find(o => o.id === id);
+// Browsers that used the first version, which had one fixed repertoire, keep it as their starting point.
+if (!store.mine) store.mine = Object.keys(store.rep).length ? {w:["larsen"], b:["modern"]} : {w:[], b:[]};
+store.mine.w = store.mine.w.filter(id => byId(id) && byId(id).side === "w");
+store.mine.b = store.mine.b.filter(id => byId(id) && byId(id).side === "b");
+const clone = x => JSON.parse(JSON.stringify(x));
+function mergeU(a, b, path, clashes) { // merges learner node b into a (a is a copy); same learner move at both
+  for (const ob of b.r) {
+    const oa = a.r.find(x => x.m === ob.m);
+    if (!oa) { a.r.push(clone(ob)); continue; }
+    oa.w = Math.max(oa.w, ob.w);
+    const p = [...path, ob.m];
+    if (oa.n.m !== ob.n.m) clashes.push({path: p, a: oa.n.m, b: ob.n.m});
+    else mergeU(oa.n, ob.n, [...p, ob.n.m], clashes);
+  }
+}
+function combine(side, ids) {
+  const clashes = [];
+  let root = null;
+  for (const id of ids) {
+    const o = byId(id);
+    if (!root) { root = clone(o.root); continue; }
+    if (side === "w" && root.m !== o.root.m) { clashes.push({path: [], a: root.m, b: o.root.m}); continue; }
+    mergeU(root, o.root, side === "w" ? [root.m] : [], clashes);
+  }
+  return {root, clashes};
+}
+function clashText(c) {
+  const at = c.path.length ? "after " + fmt(c.path) : "on move 1";
+  return at + " one plays " + moveLabel(c.path, c.a) + ", the other " + moveLabel(c.path, c.b);
+}
+function moveLabel(path, m) { const k = path.length; return (k % 2 === 0 ? (k / 2 + 1) + "." : (k + 1) / 2 + "...") + m; }
+let mineCache = {};
+function mine(side) {
+  if (!mineCache[side]) {
+    const ids = store.mine[side];
+    if (!ids.length) return null;
+    const c = combine(side, ids);
+    mineCache[side] = {id: "mine-" + side, mine: true, side, name: "My " + (side === "w" ? "White" : "Black") + " repertoire",
+      intro: "Your own repertoire, built from: " + ids.map(id => byId(id).name).join(", ") + ". Change it in the box below the board.",
+      root: c.root};
+  }
+  return mineCache[side];
+}
+function addMine(id) {
+  const o = byId(id), list = store.mine[o.side];
+  if (list.includes(id)) return null;
+  for (const other of list) {
+    const c = combine(o.side, [other, id]).clashes;
+    if (c.length) return byId(other).name + " and " + o.name + " clash: " + clashText(c[0]) + ". Remove " + byId(other).name + " first if you want to switch.";
+  }
+  list.push(id); mineCache = {}; save(); return null;
+}
+function removeMine(id) {
+  const o = byId(id); store.mine[o.side] = store.mine[o.side].filter(x => x !== id); mineCache = {}; save();
+}
+// Common first moves a repertoire should have an answer to, most frequent first.
+const COMMON = {
+  b: {"": [["e4", "1.e4"], ["d4", "1.d4"], ["c4", "1.c4 (English)"], ["Nf3", "1.Nf3 (Réti)"]]},
+  w: {e4: [["e5", "1...e5"], ["c5", "1...c5 (Sicilian)"], ["e6", "1...e6 (French)"], ["c6", "1...c6 (Caro-Kann)"], ["d5", "1...d5 (Scandinavian)"], ["d6", "1...d6 (Pirc)"], ["g6", "1...g6 (Modern)"], ["Nf6", "1...Nf6 (Alekhine)"]],
+      d4: [["d5", "1...d5"], ["Nf6", "1...Nf6"], ["e6", "1...e6"], ["f5", "1...f5 (Dutch)"], ["g6", "1...g6"]]}
+};
+function gaps(r) {
+  const list = r.side === "b" ? COMMON.b[""] : COMMON.w[r.root.m] || [];
+  const have = new Set(r.root.r.map(x => x.m));
+  return list.filter(([m]) => !have.has(m)).map(x => x[1]);
+}
+function covers(o) {
+  const rs = o.root.r.map(x => x.m);
+  if (o.side === "b") return "Against " + rs.map(m => "1." + m).join(", ");
+  return rs.length === 1 ? "1." + o.root.m + " " + rs[0] : "1." + o.root.m + " against " + rs.map(m => "1..." + m).join(", ");
+}
 
-const op = () => OPENINGS[S.i];
-const rep = () => REPS[S.ri];
+const S = {cur: "", side:"w", mode: store.mode === "practice" ? "practice" : "learn",
+  game:null, line:[], fixed:null, ply:0, mistakes:0, wrongHere:0, revealed:false, sel:null, legal:[], hint:null, flash:null, busy:false, done:false, fb:[], timer:null, play:null, gid:0, cardHidden:false, view:null, replay:null, msg:""};
+const validCur = c => { const [k, v] = String(c).split(":"); return k === "mine" ? !!mine(v) : k === "lib" && !!byId(v); };
+S.cur = [store.cur, store.rp && "lib:" + store.rp, "lib:" + LIBRARY[0].id].find(validCur);
+
+const rep = () => { const [k, v] = S.cur.split(":"); return k === "mine" ? mine(v) : byId(v); };
 const userTurn = () => !S.play && !S.done && S.ply < S.line.length && (S.ply % 2 === 0 ? "w" : "b") === S.side;
 const oppName = () => S.side === "w" ? "Black" : "White";
 const push = (kind, title, text) => { const m = {kind, title, text}; S.fb.push(m); if (S.fb.length > 3) S.fb.shift(); return m; };
@@ -4574,16 +6893,10 @@ function record(key, good) {
 function start(newLine = true) {
   clearTimeout(S.timer);
   S.play = null; S.gid++; S.cardHidden = false; stopReplay(); evDrop("move"); evDrop("chk"); evDrop("hint");
-  if (S.tab === "rep") {
-    S.side = rep().side;
-    if (newLine || !S.line.length) S.line = buildLine(S.fixed);
-    S.fixed = null;
-    store.rp = rep().id;
-  } else {
-    S.line = op().moves.map(([san, why]) => ({san, why}));
-    store.op = op().id; store.side = S.side;
-  }
-  store.tab = S.tab; store.mode = S.mode; save();
+  S.side = rep().side;
+  if (newLine || !S.line.length) S.line = buildLine(S.fixed);
+  S.fixed = null;
+  store.cur = S.cur; store.mode = S.mode; save();
   S.game = new Chess(); S.ply = 0; S.mistakes = 0; S.wrongHere = 0; S.revealed = false; S.sel = null; S.legal = []; S.hint = null; S.flash = null; S.busy = false; S.done = false; S.fb = [];
   push("info", "You play " + sideName(S.side), S.side === "w" ? "Make the first move." : "White moves first, then you answer.");
   prompt(); render(); renderList(); advance();
@@ -4604,7 +6917,7 @@ function advance() {
     const st = S.line[S.ply];
     S.game.move(st.san); S.ply++; S.busy = false;
     let text = st.why;
-    if (st.tag) text += " (" + st.tag + (st.others.length ? "; you've also prepared " + st.others.join(", ") : "") + ".)";
+    if (st.tag) text += " (" + st.tag + (st.others.length ? "; also covered here: " + st.others.join(", ") : "") + ".)";
     push("opp", oppName() + " plays " + st.san, text);
     if (S.ply >= S.line.length) { render(); return finish(); }
     prompt(); render();
@@ -4614,22 +6927,12 @@ function advance() {
 
 function finish() {
   S.done = true; S.hint = null;
-  if (S.tab === "rep") {
-    const ls = allLines(), c = {solid:0, due:0, learning:0, new:0};
-    ls.forEach(p => c[lineStatus(p)]++);
-    const head = S.mode === "practice" ? (S.mistakes === 0 ? "Clean line" : "End of this line") : "End of this line";
-    const miss = S.mode === "practice" && S.mistakes ? S.mistakes + (S.mistakes === 1 ? " mistake. " : " mistakes. ") + "Those moves will come back sooner. " : "";
-    push("done", head, miss + c.solid + " of " + ls.length + " lines solid. Tap Next line for another branch.");
-  } else {
-    const k = op().id + "-" + S.side, p = store.prog[k] || {learn:0, runs:0, clean:0};
-    if (S.mode === "learn") { p.learn++; push("done", "Line complete", "Now switch to Practice and play it with no hints."); }
-    else {
-      p.runs++;
-      if (S.mistakes === 0) { p.clean++; push("done", "Clean run", p.clean >= 3 ? "No mistakes. You've mastered this line from this side." : "No mistakes. " + p.clean + " of 3 clean runs to master it."); }
-      else push("done", "Line complete", S.mistakes + (S.mistakes === 1 ? " mistake" : " mistakes") + " this time. Run it again for a clean one.");
-    }
-    store.prog[k] = p; save();
-  }
+  const ls = allLines(), c = {solid:0, due:0, learning:0, new:0};
+  ls.forEach(p => c[lineStatus(p)]++);
+  const head = S.mode === "practice" ? (S.mistakes === 0 ? "Clean line" : "End of this line") : "End of this line";
+  const miss = S.mode === "practice" && S.mistakes ? S.mistakes + (S.mistakes === 1 ? " mistake. " : " mistakes. ") + "Those moves will come back sooner. " : "";
+  const next = S.mode === "learn" && c.solid === 0 ? "Tap Next line for another branch, or switch to Practice to play it with no hints." : "Tap Next line for another branch.";
+  push("done", head, miss + c.solid + " of " + ls.length + " lines solid. " + next);
   render(); renderList();
 }
 
@@ -4649,15 +6952,15 @@ function tryMove(from, to) {
   const st = S.line[S.ply];
   S.sel = null; S.legal = [];
   if (norm(m.san) === norm(st.san)) {
-    if (S.tab === "rep" && st.key && S.mode === "practice") record(st.key, S.wrongHere === 0 && !S.revealed);
-    if (S.tab === "rep" && st.key && S.mode === "learn" && !stat(st.key)) { store.rep[st.key] = {s:0, d:0, n:0, x:0}; save(); }
+    if (st.key && S.mode === "practice") record(st.key, S.wrongHere === 0 && !S.revealed);
+    if (st.key && S.mode === "learn" && !stat(st.key)) { store.rep[st.key] = {s:0, d:0, n:0, x:0}; save(); }
     S.game.move({from, to, promotion:m.promotion});
     S.ply++; S.wrongHere = 0; S.revealed = false; S.hint = null;
     push("ok", "Correct: " + m.san, st.why);
     render(); advance();
   } else {
     S.mistakes++; S.wrongHere++; S.flash = to;
-    const which = S.tab === "rep" ? "your repertoire move" : "the book move";
+    const which = "the move prepared here";
     if (S.wrongHere >= 2) reveal("Not quite again");
     else { const msg = push("bad", m.san + " isn't " + which, "It's legal, but you prepared something else here. Try again, or tap Show move."); evCompare(msg, m.san, st.san); }
     render();
@@ -4669,17 +6972,15 @@ function reveal(title) {
   const st = S.line[S.ply];
   S.revealed = true;
   S.hint = moveSquares(st.san);
-  push("info", (title ? title + ". " : "") + (S.tab === "rep" ? "Your move here is " : "The book move is ") + st.san, st.why + " Play it to continue.");
+  push("info", (title ? title + ". " : "") + "Your move here is " + st.san, st.why + " Play it to continue.");
 }
 
 /* ---------- drawing ---------- */
 function render() {
-  const rp = S.tab === "rep";
-  $("tagline").textContent = rp ? "Drill the openings you always play. Every common reply gets your prepared answer, and the lines you miss come back sooner." : "Play the book moves. You'll hear right away when a move is off, and why the book move is played.";
-  if ($("sideseg").hidden !== rp) { $("sideseg").hidden = rp; setTimeout(fit, 0); }
-  $("name").textContent = rp ? rep().name : op().name;
-  $("fam").textContent = (rp ? "Your repertoire as " + sideName(rep().side) : op().family + " · you play " + sideName(S.side)) + " · " + (S.mode === "learn" ? "Learn mode" : "Practice mode");
-  $("intro").textContent = rp ? rep().intro : op().intro;
+  const r = rep();
+  $("name").textContent = r.name;
+  $("fam").textContent = (r.mine ? "Your repertoire as " + sideName(r.side) : r.group + " · you play " + sideName(r.side)) + " · " + (S.mode === "learn" ? "Learn mode" : "Practice mode");
+  $("intro").textContent = r.intro;
   $("barfill").style.width = (S.play ? 100 : 100 * S.ply / S.line.length) + "%";
   const yourTurn = userTurn() && !S.busy;
   const ask = yourTurn ? (S.mode === "learn" ? "<b>Your move: play " + esc(S.line[S.ply].san) + "</b> · " : "<b>Your move</b> · ") : S.done ? "<b>Line finished</b> · " : "";
@@ -4703,13 +7004,12 @@ function render() {
     $("show").textContent = "Show move"; $("show").disabled = !userTurn() || S.busy;
     $("restart").textContent = "Restart"; $("restart").disabled = false;
   }
-  $("next").textContent = rp ? "Next line" : "Next opening";
+  $("next").textContent = "Next line";
   $("next").className = S.done || (S.play && S.play.over) ? "pri" : "";
-  drawCard(rp, canPlay);
-  $("sw").setAttribute("aria-pressed", S.side === "w"); $("sb").setAttribute("aria-pressed", S.side === "b");
+  drawCard(canPlay);
   $("ml").setAttribute("aria-pressed", S.mode === "learn"); $("mp").setAttribute("aria-pressed", S.mode === "practice");
-  $("op").value = rp ? "r:" + S.ri : "o:" + S.i;
-  $("about").querySelector("summary").textContent = rp ? "About this repertoire" : "About this opening";
+  $("op").value = S.cur;
+  $("about").querySelector("summary").textContent = r.mine ? "About this repertoire" : "About this opening";
 
   const G = S.view || S.game, hist = G.history();
   $("moves").innerHTML = hist.length ? esc(fmt(hist)) : "No moves yet.";
@@ -4738,41 +7038,64 @@ function render() {
   if (!S.view) evShow();
 }
 
-function renderList() {
-  if (S.tab === "rep") {
-    const ls = allLines(), c = {solid:0, due:0, learning:0, new:0};
-    const st = ls.map(lineStatus); st.forEach(s => c[s]++);
-    $("lh").textContent = "Your lines: " + rep().name;
-    $("lp").textContent = "Next line picks a branch for you, leaning toward common replies and moves you missed or haven't seen. Tap a line below to drill that exact one. A line is solid once you've answered every move in it right twice in a row in Practice. Progress stays in this browser.";
-    $("sum").innerHTML = '<span><b>' + c.solid + '</b> solid</span><span><b>' + c.due + '</b> due for review</span><span><b>' + c.learning + '</b> learning</span><span><b>' + c.new + '</b> new</span>';
-    const names = {solid:"Solid", due:"Due for review", learning:"Learning", new:"New"};
-    $("ops").innerHTML = ls.map((p, i) => '<button class="op" data-l="' + i + '"><span class="ln">' + esc(fmt(p)) + '</span><span class="st ' + st[i] + '">' + names[st[i]] + "</span></button>").join("");
+function renderMine() {
+  const r = rep(), sideW = r.side === "w" ? "White" : "Black", list = store.mine[r.side];
+  let h = "";
+  if (r.mine) {
+    const g = gaps(r);
+    h += '<p><b>Your ' + sideW + ' repertoire</b> is built from these openings. Remove one with its ×, or add more from the library below.</p>';
+    h += '<div class="chips">' + list.map(id => '<span>' + esc(byId(id).name) + '<button data-rm="' + id + '" aria-label="Remove ' + esc(byId(id).name) + '">×</button></span>').join("") + "</div>";
+    h += g.length ? '<p class="note">No answer yet to: ' + esc(g.join(", ")) + ". Add an opening from the library that covers " + (g.length > 1 ? "them" : "it") + ".</p>" : '<p class="note">Every common ' + (r.side === "w" ? "reply to your first move" : "first move") + " has an answer.</p>";
+  } else if (list.includes(r.id)) {
+    h += '<p>' + esc(r.name) + ' is in <b>your ' + sideW + ' repertoire</b>.</p><p><button class="act" data-go="mine:' + r.side + '">Drill my ' + sideW + ' repertoire</button> <button class="act sec" data-rm="' + r.id + '">Remove it</button></p>';
   } else {
-    $("lh").textContent = "Your openings";
-    $("lp").textContent = "Learn mode highlights your next move. Practice mode hides it: three clean practice runs mark an opening as mastered. Progress stays in this browser.";
-    $("sum").innerHTML = "";
-    $("ops").innerHTML = OPENINGS.map((o, i) => {
-      const tag = s => { const p = store.prog[o.id + "-" + s], nm = sideName(s);
-        if (!p) return "<span>" + nm + ": not started</span>";
-        if (p.clean >= 3) return '<span class="m">' + nm + ": mastered</span>";
-        return "<span>" + nm + ": " + p.clean + " of 3 clean</span>"; };
-      return '<button class="op" data-i="' + i + '" aria-current="' + (i === S.i) + '"><strong>' + esc(o.name) + "</strong><small>" + esc(o.family) + " · usually played as " + sideName(o.side) + " · " + Math.ceil(o.moves.length / 2) + ' moves</small><span class="pg">' + tag(o.side) + tag(o.side === "w" ? "b" : "w") + "</span></button>";
-    }).join("");
+    h += '<p><b>' + esc(r.name) + '</b> covers ' + esc(covers(r)) + ". Want to play it?</p><p><button class=\"act\" data-add=\"" + r.id + '">Add to my ' + sideW + " repertoire</button></p>";
   }
+  if (S.msg) h += '<p class="warn" role="alert">' + esc(S.msg) + "</p>";
+  $("mine").innerHTML = h;
+}
+
+function libLines(o) { const keep = S.cur; S.cur = "lib:" + o.id; const ls = allLines(), st = ls.map(lineStatus); S.cur = keep; return st; }
+
+function renderList() {
+  renderMine();
+  const ls = allLines(), c = {solid:0, due:0, learning:0, new:0};
+  const st = ls.map(lineStatus); st.forEach(s => c[s]++);
+  $("lh").textContent = "Lines: " + rep().name;
+  $("lp").textContent = "Next line picks a branch for you, leaning toward common replies and moves you missed or haven't seen. Tap a line below to drill that exact one. A line is solid once you've answered every move in it right twice in a row in Practice. Progress stays in this browser.";
+  $("sum").innerHTML = '<span><b>' + c.solid + '</b> solid</span><span><b>' + c.due + '</b> due for review</span><span><b>' + c.learning + '</b> learning</span><span><b>' + c.new + '</b> new</span>';
+  const names = {solid:"Solid", due:"Due for review", learning:"Learning", new:"New"};
+  $("ops").innerHTML = ls.map((p, i) => '<button class="op" data-l="' + i + '"><span class="ln">' + esc(fmt(p)) + '</span><span class="st ' + st[i] + '">' + names[st[i]] + "</span></button>").join("");
+  let lib = "", grp = "";
+  for (const o of LIBRARY) {
+    if (o.group !== grp) { if (grp) lib += "</div>"; grp = o.group; lib += '<h3 class="lg">' + esc(grp) + '</h3><div class="ops">'; }
+    const s = libLines(o), solid = s.filter(x => x === "solid").length, started = s.filter(x => x !== "new").length;
+    const tags = (store.mine[o.side].includes(o.id) ? '<span class="in">In my repertoire</span>' : "") +
+      (solid === s.length ? '<span class="m">All ' + s.length + " lines solid</span>" : "<span>" + (started ? solid + " of " + s.length + " lines solid" : s.length + " lines, not started") + "</span>");
+    lib += '<button class="op" data-go="lib:' + o.id + '" aria-current="' + (S.cur === "lib:" + o.id) + '"><strong>' + esc(o.name) + "</strong><small>" + esc(covers(o)) + '</small><span class="pg">' + tags + "</span></button>";
+  }
+  $("lib").innerHTML = lib + "</div>";
 }
 
 /* ---------- controls ---------- */
-$("op").innerHTML = '<optgroup label="My repertoire">' + REPS.map((r, i) => '<option value="r:' + i + '">' + esc(r.name) + " (" + sideName(r.side) + ")</option>").join("") + '</optgroup><optgroup label="Openings">' + OPENINGS.map((o, i) => '<option value="o:' + i + '">' + esc(o.name) + " (" + sideName(o.side) + ")</option>").join("") + "</optgroup>";
+function fillSelect() {
+  let h = "";
+  const own = ["w", "b"].filter(s => mine(s));
+  if (own.length) h += '<optgroup label="My repertoire">' + own.map(s => '<option value="mine:' + s + '">' + esc(mine(s).name) + "</option>").join("") + "</optgroup>";
+  let grp = "";
+  for (const o of LIBRARY) {
+    if (o.group !== grp) { if (grp) h += "</optgroup>"; grp = o.group; h += '<optgroup label="' + esc(grp) + '">'; }
+    h += '<option value="lib:' + o.id + '">' + esc(o.name) + "</option>";
+  }
+  $("op").innerHTML = h + "</optgroup>";
+  $("op").value = S.cur;
+}
+fillSelect();
 const top = () => window.scrollTo({top:0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"});
+const go = cur => { S.cur = cur; S.msg = ""; start(); };
 $("board").addEventListener("click", e => { const b = e.target.closest(".sq"); if (b) tap(b.dataset.sq); });
-$("op").addEventListener("change", e => {
-  const [t, n] = e.target.value.split(":");
-  if (t === "r") { S.tab = "rep"; S.ri = +n; } else { S.tab = "open"; S.i = +n; S.side = op().side; }
-  start();
-});
+$("op").addEventListener("change", e => go(e.target.value));
 try { if (matchMedia("(min-width: 861px)").matches) $("about").open = true; } catch(e) {}
-$("sw").addEventListener("click", () => { if (S.side !== "w") { S.side = "w"; start(); } });
-$("sb").addEventListener("click", () => { if (S.side !== "b") { S.side = "b"; start(); } });
 $("ml").addEventListener("click", () => { if (S.mode !== "learn") { S.mode = "learn"; start(false); } });
 $("mp").addEventListener("click", () => { if (S.mode !== "practice") { S.mode = "practice"; start(false); } });
 $("show").addEventListener("click", () => {
@@ -4788,13 +7111,25 @@ $("dcplay").addEventListener("click", () => startPlay());
 $("fb").addEventListener("click", e => { const b = e.target.closest("[data-rp]"); if (!b || S.busy || S.play) return; const m = S.fb[+b.dataset.rp]; if (m && m.ref) startReplay(m.ref); });
 $("dcnext").addEventListener("click", () => $("next").click());
 $("dcx").addEventListener("click", () => { S.cardHidden = true; render(); });
-$("next").addEventListener("click", () => { if (S.tab === "open") { S.i = (S.i + 1) % OPENINGS.length; S.side = op().side; } start(true); });
+$("next").addEventListener("click", () => start(true));
 $("ops").addEventListener("click", e => {
   const b = e.target.closest(".op"); if (!b) return;
-  if (S.tab === "rep") S.fixed = allLines()[+b.dataset.l];
-  else { S.i = +b.dataset.i; S.side = op().side; }
+  S.fixed = allLines()[+b.dataset.l];
   start(true); top();
 });
+$("lib").addEventListener("click", e => { const b = e.target.closest("[data-go]"); if (b) { go(b.dataset.go); top(); } });
+$("mine").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.go) return go(b.dataset.go);
+  if (b.dataset.add) { S.msg = addMine(b.dataset.add) || ""; fillSelect(); renderList(); return; }
+  if (b.dataset.rm) {
+    removeMine(b.dataset.rm); S.msg = "";
+    fillSelect();
+    if (!S.cur.startsWith("mine:")) renderList();
+    else go(rep() ? S.cur : "lib:" + b.dataset.rm); // the drilled repertoire changed, or is now empty
+  }
+});
+
 /* ---------- engine (Stockfish 10, runs in a background worker) ---------- */
 const SF_URL = "https://cdn.jsdelivr.net/npm/stockfish.js@10.0.2/stockfish.js";
 const EV = {w:null, state:"off", job:null, queue:[], cache:{}, want:null, shown:null, skill:20, boots:0, restarts:0, gen:0};
@@ -5133,11 +7468,11 @@ function playHint() {
   evDrop("cur"); EV.want = null;
   evAsk({kind:"hint", fen, depth:14, ms:1500, end: j => show(j.best)}, true);
 }
-function drawCard(rp, canPlay) {
+function drawCard(canPlay) {
   const card = $("donecard"), show = !S.cardHidden && ((S.done && !S.play) || (S.play && S.play.over));
   card.hidden = !show; if (!show) return;
   const h = $("dch"), p = $("dcp");
-  $("dcnext").textContent = rp ? "Next line" : "Next opening";
+  $("dcnext").textContent = "Next line";
   $("dcplay").hidden = !canPlay;
   if (S.play) {
     h.textContent = gameHead(); h.className = S.play.over === "loss" ? "lose" : S.play.over === "draw" ? "draw" : "";

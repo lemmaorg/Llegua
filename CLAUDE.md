@@ -1,17 +1,19 @@
 # Chess Openings Trainer: notes for Claude Code
 
-Single-file browser app. Owner: Steven, working on his chess openings.
+Single-file browser app for any chess player: an openings library plus a pick-your-own repertoire. Not built around one person's repertoire.
 
 ## Layout
-- `src/template.html`: UI, styles and app logic. Has three placeholders that `build.js` fills: `<!--CHESSJS-->`, `<!--REPS-->`, `<!--OPENINGS-->`.
-- `src/openings.js` (`OPENINGS`) and `src/reps.js` (`REPS`): data. Both end with `if (typeof module !== "undefined") module.exports = ...;` so Node tools can require them; build.js strips that line.
-- `src/spec/*.txt`: the source of truth for the repertoires. Two spaces of indent per ply. User moves have no weight; opponent moves have a weight and exactly one child. `node tools/gen_reps2.js src/reps.js src/spec src/reps.js` re-parses all four specs into `src/reps.js`, keeping names and intros. (`gen_reps.js` is the older first version.)
-- `vendor/chess.js`: chess.js 1.0.0 CJS build, wrapped as `ChessLib` in the page.
-- Stockfish 10 runs in a Web Worker loaded from jsdelivr.
+- `src/spec/*.txt`: the source of truth. One opening per file: `#name`, `#side` (w|b), `#group`, `#intro` headers, then the tree. Two spaces of indent per ply. Learner moves have no weight; opponent moves have a weight and exactly one learner move under them. Lines end on a learner move. The format is documented in README.md.
+- `tools/gen_lib.js` turns all specs into `src/library.js` (`LIBRARY`). The allowed groups and their order are in its `GROUPS` list.
+- `src/template.html`: UI, styles and app logic. `build.js` fills `<!--CHESSJS-->` and `<!--LIBRARY-->`.
+- The player's repertoire (`store.mine = {w:[ids], b:[ids]}` in localStorage `chess-openings-v1`) is merged into one tree at runtime (`combine`/`mergeU`). Two openings clash when they give different learner moves in the same position; `addMine` refuses those. `COMMON` lists the first moves a repertoire should answer, for the gap note.
+- Progress (`store.rep`) is keyed by the move path, so the same move learned in two openings counts once.
+- `vendor/chess.js`: chess.js 1.0.0 CJS build, wrapped as `ChessLib` in the page. Stockfish 10 runs in a Web Worker loaded from jsdelivr.
 
 ## Build and check
-- `npm run build` writes `index.html`. Commit the built `index.html` too, so the app works straight from the repo or GitHub Pages.
-- `npm install` then `npm run verify` checks move legality. `tools/engcheck2.js` compares repertoire moves with Stockfish; `tools/sim*.js` drive the built page in jsdom (pass the path to `index.html`).
+- `npm run build` writes `src/library.js` and `index.html`. Commit the built `index.html` too, so the app works straight from the repo or GitHub Pages.
+- `npm install`, then `npm run verify` (legality), `node tools/smoke.js` (jsdom UI test) and `node tools/engcheck.js src/library.js <ids> 0 1` (Stockfish comparison; run it sharded in parallel for many openings).
 
 ## Conventions
-- Every move gets a short plain-English reason. Keep the move explanations accurate; check new lines with verify and engcheck before calling them done.
+- Every move gets a short plain-English reason. Keep explanations accurate; check new openings with verify and engcheck before calling them done.
+- Shared sublines (for example the 2...d6 and 2...Nf6 answers in the 1.e4 e5 openings) should be identical across files.

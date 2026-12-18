@@ -1,0 +1,52 @@
+#name: Sicilian Najdorf
+#side: b
+#group: Black vs 1.e4
+#intro: The most popular fighting answer to 1.e4. You trade your c-pawn for White's d-pawn, which gives you an extra central pawn, then ...a6 keeps White's pieces off b5 and prepares ...e5 or ...e6. Also covers the Bb5+ line, the Closed Sicilian and the Alapin (2.c3).
+e4 100 | White opens with the king's pawn.
+  c5 | The Sicilian: you fight for d4 from the side and unbalance the game.
+    Nf3 75 | White develops and prepares d4.
+      d6 | Covers e5 and opens the c8 bishop.
+        d4 90 | The Open Sicilian: White opens the center.
+          cxd4 | Take. You trade a wing pawn for a central one.
+            Nxd4 100 | White recaptures.
+              Nf6 | Develops with an attack on e4.
+                Nc3 100 | White defends e4.
+                  a6 | The Najdorf. ...a6 keeps White's pieces off b5 and prepares ...e5 or ...b5.
+                    Be3 40 | The English Attack: White plans f3, Qd2 and long castling.
+                      e5 | Kicks the d4 knight and takes your share of the center.
+                        Nb3 100 | The knight retreats.
+                          Be6 | Develops and covers d5, the key square.
+                            f3 100 | White supports e4 and prepares g4.
+                              Be7 | Develop, then castle.
+                    Be2 25 | A quieter, positional setup.
+                      e5 | Kicks the knight and takes central space.
+                        Nb3 100 | The knight retreats.
+                          Be7 | Develops and gets ready to castle.
+                            O-O 100 | White castles.
+                              O-O | Castle. ...Be6 and ...Nbd7 come next.
+                    Bg5 20 | White pins the f6 knight and plans f4.
+                      e6 | Solid: breaks the pin with ...Be7 next and covers d5.
+                        f4 100 | White prepares e5 or f5.
+                          Be7 | Breaks the pin. ...Qc7 and ...Nbd7 come next.
+                    Bc4 15 | The Sozin: the bishop aims at f7 and e6.
+                      e6 | Blunts the bishop.
+                        Bb3 100 | The bishop steps back out of ...d5 and ...b5 ideas.
+                          b5 | Takes queenside space. ...Bb7 next hits e4.
+        Bb5+ 10 | The Moscow Variation: White avoids the main lines.
+          Bd7 | Block the check and offer to trade.
+            Bxd7+ 100 | White trades.
+              Qxd7 | Recapture. ...Nc6 and ...Nf6 develop next, with a comfortable game.
+    c3 15 | The Alapin: White wants to play d4 and recapture with a pawn.
+      Nf6 | Hits e4 at once, before White gets d4 in.
+        e5 100 | White kicks the knight.
+          Nd5 | The knight finds a central square.
+            d4 100 | White builds the center.
+              cxd4 | Take, so White gets no pawn on d4 for free.
+                cxd4 100 | White recaptures.
+                  d6 | Hits e5. You develop fast against White's center.
+    Nc3 10 | The Closed Sicilian: White skips d4.
+      Nc6 | Develops and covers d4.
+        g3 100 | White fianchettoes.
+          g6 | You fianchetto too.
+            Bg2 100 | White's bishop takes the long diagonal.
+              Bg7 | Your bishop takes the long diagonal. ...d6 and ...e6 or ...e5 come next.

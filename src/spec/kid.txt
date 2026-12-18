@@ -1,3 +1,7 @@
+#name: King's Indian Defense
+#side: b
+#group: Black vs 1.d4
+#intro: You start with 1...Nf6 so White can't take e4 for free, then set up ...g6, ...Bg7, ...d6 and strike with ...e5 (or ...c5 against the Averbakh and Four Pawns). Pairs well with the Pirc against 1.e4.
 d4 100 | White opens with the queen's pawn.
   Nf6 | The King's Indian move order. Starting with ...Nf6 keeps White from playing e4 for free.
     c4 70 | White takes queenside space.

@@ -1,0 +1,47 @@
+#name: Queen's Gambit
+#side: w
+#group: White, 1.d4
+#intro: You offer the c-pawn to pull Black's d-pawn away from the center. It isn't a real gambit: if Black holds on to the pawn, you win it back. Covers the Queen's Gambit Declined, the Slav, the Semi-Slav and the Queen's Gambit Accepted. Against 1...Nf6 you need a separate plan.
+d4 | Takes the center and opens the c1 bishop.
+  d5 100 | Black takes an equal share of the center.
+    c4 | The Queen's Gambit: you hit d5 from the side to pull it away from the center.
+      e6 45 | The Queen's Gambit Declined: Black holds d5 with a pawn.
+        Nc3 | Develops and adds pressure on d5.
+          Nf6 100 | Black develops and defends d5 again.
+            Bg5 | Pins the knight that guards d5.
+              Be7 100 | Black breaks the pin.
+                e3 | Opens the f1 bishop and keeps d4 solid.
+                  O-O 100 | Black castles.
+                    Nf3 | Develops and covers e5.
+                      h6 60 | Black asks the bishop what it wants.
+                        Bh4 | Keeps the pin.
+                          b6 50 | The Tartakower: Black prepares ...Bb7 to fight for e4.
+                            Be2 | Develops and gets ready to castle. Rc1 and cxd5 come next.
+                          Ne4 50 | The Lasker Defense: Black trades pieces to free the position.
+                            Bxe7 | Trade bishops.
+                              Qxe7 100 | Black recaptures.
+                                Rc1 | Your rook goes to the c-file, which tends to open.
+                      Nbd7 40 | Black develops and keeps ...c5 or ...c6 ready.
+                        Rc1 | Your rook goes to the c-file, which tends to open.
+      c6 35 | The Slav: Black holds d5 and keeps the c8 bishop free.
+        Nf3 | Develops and covers e5.
+          Nf6 100 | Black develops.
+            Nc3 | Adds pressure on d5.
+              dxc4 55 | Black takes the pawn and plans ...b5 to hold it.
+                a4 | Stops ...b5, so Black can't hold on to the extra pawn.
+                  Bf5 100 | Black develops the bishop before closing it in with ...e6.
+                    e3 | Opens your f1 bishop, which takes back on c4.
+                      e6 100 | Black opens the f8 bishop.
+                        Bxc4 | Pawn regained. You have a little more central space.
+              e6 45 | The Semi-Slav: Black holds d5 with two pawns.
+                e3 | Solid: protects d4 and opens the f1 bishop.
+                  Nbd7 100 | Black develops and prepares ...dxc4 and ...b5.
+                    Qc2 | Supports a later e4 and keeps the queen safe from ...b5 ideas.
+      dxc4 20 | The Queen's Gambit Accepted: Black takes the pawn.
+        Nf3 | Develops and stops ...e5.
+          Nf6 100 | Black develops.
+            e3 | Opens your f1 bishop to win the pawn back.
+              e6 100 | Black opens the f8 bishop.
+                Bxc4 | Pawn regained.
+                  c5 100 | Black hits your center.
+                    O-O | Castle. Qe2 or a4 and a central push come next.
