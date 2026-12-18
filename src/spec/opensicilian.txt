@@ -1,0 +1,115 @@
+#name: Open Sicilian
+#side: w
+#group: White, 1.e4
+#intro: Against 1...c5 you play 2.Nf3 and 3.d4, opening the center for your pieces. You get a lead in development and attacking chances, often with Be3, f3, Qd2 and long castling. Covers 2...d6 (Najdorf, Dragon, Classical, Scheveningen), 2...Nc6 and 2...e6.
+e4 | Takes the center and opens lines for the queen and the light-squared bishop.
+  c5 100 | The Sicilian: Black fights for d4 from the side.
+    Nf3 | Develops and prepares d4.
+      d6 45 | Black covers e5 and opens the c8 bishop.
+        d4 | Opens the center for your pieces.
+          cxd4 100 | Black takes.
+            Nxd4 | Recapture. Your knight is strong in the center.
+              Nf6 100 | Black develops and hits e4.
+                Nc3 | Guards e4 and develops.
+                  a6 45 | The Najdorf: Black keeps your pieces off b5.
+                    Be3 | The English Attack: f3, Qd2 and long castling come next.
+                      e5 60 | Black kicks your knight.
+                        Nb3 | The knight retreats but stays useful.
+                          Be6 100 | Black covers d5.
+                            f3 | Guards e4 and prepares g4 and Qd2.
+                      e6 25 | Black keeps a compact pawn wall.
+                        f3 | Guards e4. Qd2, g4 and long castling come next.
+                      Ng4 15 | Black hits your bishop.
+                        Bg5 | The bishop steps away with tempo against Black's queen.
+                  g6 25 | The Dragon: Black fianchettoes.
+                    Be3 | The Yugoslav Attack starts here.
+                      Bg7 100 | Black develops.
+                        f3 | Guards e4 and stops ...Ng4.
+                          O-O 60 | Black castles.
+                            Qd2 | Prepares Bh6 to trade Black's best bishop.
+                              Nc6 100 | Black develops.
+                                Bc4 | The bishop aims at f7 and stops ...d5.
+                          Nc6 40 | Black develops first.
+                            Qd2 | Prepares Bh6 and long castling.
+                              O-O 100 | Black castles.
+                                Bc4 | The bishop aims at f7 and stops ...d5.
+                  Nc6 15 | The Classical: Black develops.
+                    Bg5 | The Richter-Rauzer: you pin the f6 knight.
+                      e6 100 | Black guards d5.
+                        Qd2 | Prepares long castling.
+                  e6 15 | The Scheveningen: Black keeps a small center.
+                    g4 | The Keres Attack: kick the f6 knight before Black castles.
+                      h6 100 | Black stops g5.
+                        h4 | Prepares g5 anyway.
+      Nc6 30 | Black develops and covers d4.
+        d4 | Opens the center.
+          cxd4 100 | Black takes.
+            Nxd4 | Recapture.
+              Nf6 45 | Black develops and hits e4.
+                Nc3 | Guards e4.
+                  e5 60 | The Sveshnikov: Black kicks your knight.
+                    Ndb5 | Heads for d6 and puts pressure on d6.
+                      d6 100 | Black covers d6.
+                        Bg5 | Pins the knight and fights for d5.
+                          a6 100 | Black kicks your b5 knight.
+                            Na3 | The knight retreats, heading for c4 or c2.
+                              b5 100 | Black keeps your knight out of c4.
+                                Nd5 | Takes the hole on d5.
+                  d6 40 | Black develops with the Classical.
+                    Bg5 | The Richter-Rauzer pin.
+              g6 20 | The Accelerated Dragon.
+                c4 | The Maroczy Bind: c4 and e4 clamp d5.
+                  Bg7 100 | Black develops.
+                    Be3 | Develops and protects d4.
+                      Nf6 100 | Black develops.
+                        Nc3 | Guards e4 and d5.
+              e6 25 | The Taimanov: Black keeps it flexible.
+                Nc3 | Develops.
+                  Qc7 100 | Black's queen eyes e5 and h2.
+                    Be3 | Develops.
+                      a6 100 | Black keeps your pieces off b5.
+                        Qd2 | Prepares long castling.
+                          Nf6 100 | Black develops.
+                            O-O-O | Castle long. Your king is safe and your rooks face the center.
+              e5 10 | The Kalashnikov: Black kicks the knight at once.
+                Nb5 | Heads for d6.
+                  d6 100 | Black covers d6.
+                    N1c3 | Develops. Nd5 and a later a4 or c4 keep the bind.
+      e6 25 | Black opens the f8 bishop.
+        d4 | Opens the center.
+          cxd4 100 | Black takes.
+            Nxd4 | Recapture.
+              a6 40 | The Kan: Black keeps your pieces off b5.
+                Bd3 | Guards e4 and prepares c4 or castling.
+                  Nf6 60 | Black develops and hits e4.
+                    O-O | Castle.
+                      Qc7 100 | Black eyes h2 and e5.
+                        Qe2 | Guards e4 and prepares c4.
+                  Bc5 40 | Black hits your d4 knight.
+                    Nb3 | The knight retreats and hits the bishop.
+              Nc6 35 | The Taimanov.
+                Nc3 | Develops.
+                  Qc7 100 | Black's queen eyes e5 and h2.
+                    Be3 | Develops.
+                      a6 100 | Black keeps your pieces off b5.
+                        Qd2 | Prepares long castling.
+                          Nf6 100 | Black develops.
+                            O-O-O | Castle long. Your king is safe and your rooks face the center.
+              Nf6 25 | Black develops and hits e4.
+                Nc3 | Guards e4.
+                  d6 50 | Black reaches a Scheveningen.
+                    g4 | The Keres Attack: kick the f6 knight before Black castles.
+                  Bb4 30 | Black pins your knight.
+                    e5 | Kicks the f6 knight.
+                      Nd5 100 | The knight finds a central square.
+                        Bd2 | Unpins. Black must deal with the pin's end and the e5 cramp.
+                  Nc6 20 | Black develops.
+                    Nxc6 | Trade knights.
+                      bxc6 100 | Black recaptures toward the center.
+                        e5 | Kicks the f6 knight.
+                          Nd5 100 | The knight finds a central square.
+                            Ne4 | Your knight heads for d6 and f6.
+      g6 5 | The Hyperaccelerated Dragon.
+        d4 | Opens the center.
+          cxd4 100 | Black takes.
+            Qxd4 | Recapture with the queen: it hits the h8 rook.

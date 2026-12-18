@@ -1,0 +1,172 @@
+#name: Semi-Slav Defense
+#side: b
+#group: Black vs 1.d4
+#intro: You hold d5 with both ...c6 and ...e6, a very solid triangle of pawns. Later you can take on c4 and expand with ...b5 (the Meran), or meet Bg5 with ...h6. Covers e3 and Bg5 main lines, the Exchange, the Marshall Gambit and non-c4 starts.
+d4 100 | White opens with the queen's pawn.
+  d5 | You take an equal share of the center.
+    c4 75 | The Queen's Gambit.
+      c6 | Hold d5 with the c-pawn first.
+        Nf3 50 | White develops.
+          Nf6 | Develops.
+            Nc3 60 | White adds pressure on d5.
+              e6 | The Semi-Slav: d5 is rock solid.
+                e3 50 | The main line.
+                  Nbd7 | Develops and prepares ...dxc4 and ...b5.
+                    Bd3 70 | White develops.
+                      dxc4 | The Meran: take now that White's bishop has moved.
+                        Bxc4 100 | White recaptures.
+                          b5 | Gain space with tempo.
+                            Bd3 100 | The bishop retreats.
+                              Bb7 | Develops on the long diagonal. ...a6 and ...c5 come next.
+                                O-O 100 | White castles.
+                                  a6 | Prepares ...c5.
+                    Qc2 30 | White prepares e4.
+                      Bd6 | Develops and eyes e5.
+                        Bd3 60 | White develops.
+                          O-O | Castle.
+                            O-O 100 | White castles.
+                              dxc4 | Take now that White's bishop has moved.
+                                Bxc4 100 | White recaptures.
+                                  b5 | Gain space with tempo.
+                        Be2 40 | White develops.
+                          O-O | Castle.
+                            O-O 100 | White castles.
+                              dxc4 | Take, then ...b5 and ...Bb7.
+                Bg5 35 | White pins the f6 knight.
+                  h6 | Ask the bishop at once.
+                    Bxf6 60 | White trades.
+                      Qxf6 | Recapture. You have the bishop pair.
+                        e3 100 | White develops.
+                          Nd7 | Develops.
+                            Bd3 100 | White develops.
+                              dxc4 | Take.
+                                Bxc4 100 | White recaptures.
+                                  g6 | Prepares ...Bg7 and castling.
+                    Bh4 40 | White keeps the pin.
+                      dxc4 | Take the pawn.
+                        e4 100 | White builds the center.
+                          g5 | Break the pin.
+                            Bg3 100 | The bishop retreats.
+                              b5 | Holds the extra pawn.
+                                Be2 100 | White develops.
+                                  Bb7 | Develops.
+                cxd5 10 | White trades pawns.
+                  exd5 | Recapture. Your c8 bishop is free.
+                    Bg5 100 | White pins the f6 knight.
+                      Be7 | Breaks the pin.
+                        e3 100 | White develops.
+                          Bf5 | Develops outside the pawn chain.
+                            Bd3 100 | White offers a bishop trade.
+                              Bxd3 | Trade. Your position is free and equal.
+            e3 25 | A quiet setup.
+              e6 | Solid: d5 is well protected.
+                Nc3 60 | White develops.
+                  Nbd7 | Develops.
+                    Bd3 100 | White develops.
+                      dxc4 | Take now that White's bishop has moved.
+                        Bxc4 100 | White recaptures.
+                          b5 | Gain space with tempo.
+                Bd3 25 | White develops.
+                  dxc4 | Take.
+                    Bxc4 100 | White recaptures.
+                      c5 | Hit d4.
+                Nbd2 15 | White develops.
+                  Nbd7 | Develops.
+                    Bd3 100 | White develops.
+                      c5 | Hit d4.
+            cxd5 10 | The Exchange Slav.
+              cxd5 | Recapture.
+                Nc3 60 | White develops.
+                  Nc6 | Develops.
+                    Bf4 100 | White develops.
+                      Bf5 | Develops.
+                        e3 100 | White opens the f1 bishop.
+                          e6 | Opens the f8 bishop. The position is equal.
+                Bf4 40 | White develops.
+                  Nc6 | Develops.
+                    e3 100 | White opens the f1 bishop.
+                      Bf5 | Develops.
+            Qc2 5 | White protects c4.
+              dxc4 | Take anyway.
+                Qxc4 100 | White recaptures.
+                  Bf5 | Develops with tempo on the queen's diagonal.
+        Nc3 30 | White develops.
+          e6 | Hold d5 with both pawns.
+            e3 50 | White plays solidly.
+              Nf6 | Develops.
+                Nf3 100 | White develops.
+                  Nbd7 | Back to the main line.
+            Nf3 35 | White develops.
+              Nf6 | Develops. Back to the main lines.
+            e4 15 | The Marshall Gambit.
+              dxe4 | Take.
+                Nxe4 100 | White recaptures.
+                  Bb4+ | Check, to grab d4 next.
+                    Bd2 100 | White offers a pawn.
+                      Qxd4 | Take the pawn.
+                        Bxb4 100 | White takes the bishop.
+                          Qxe4+ | Take back with check.
+                            Be2 100 | White blocks.
+                              Na6 | Develops and hits b4.
+        cxd5 10 | The Exchange Slav.
+          cxd5 | Recapture.
+            Nc3 60 | White develops.
+              Nf6 | Develops.
+                Bf4 60 | White develops.
+                  Nc6 | Develops.
+                    e3 100 | White opens the f1 bishop.
+                      Bf5 | Develops.
+                Nf3 40 | White develops.
+                  Nc6 | Develops.
+            Bf4 40 | White develops.
+              Nc6 | Develops.
+                e3 100 | White opens the f1 bishop.
+                  Nf6 | Develops.
+        e3 10 | A quiet setup.
+          Nf6 | Develops.
+            Nc3 60 | White develops.
+              e6 | Hold d5 with both pawns.
+                Nf3 100 | White develops.
+                  Nbd7 | Back to the main line.
+            Nf3 40 | White develops.
+              e6 | Hold d5 with both pawns.
+    Nf3 15 | White develops first.
+      Nf6 | Develops.
+        c4 40 | White plays the Queen's Gambit after all.
+          c6 | Hold d5 with the c-pawn first.
+            Nc3 60 | White develops.
+              e6 | The Semi-Slav.
+            e3 40 | A quiet setup.
+              e6 | Solid: d5 is well protected.
+        Bf4 30 | The London System.
+          c5 | Hit d4 from the side.
+            e3 100 | White builds the London.
+              Nc6 | Develops with more pressure on d4.
+        g3 20 | White fianchettoes.
+          c6 | Keeps the long diagonal closed.
+            Bg2 100 | White's bishop takes the long diagonal.
+              Bf5 | Develops.
+        e3 10 | A quiet setup.
+          Bf5 | Develops before ...e6.
+            c4 100 | White plays c4.
+              c6 | The Slav setup.
+    Bf4 10 | The London System.
+      Nf6 | Develops.
+        e3 60 | White builds the London.
+          c5 | Hit d4 from the side.
+            c3 60 | White holds d4.
+              Nc6 | Develops with more pressure on d4.
+            Nf3 40 | White develops.
+              Nc6 | Develops with more pressure on d4.
+        Nf3 40 | White develops.
+          c5 | Hit d4 from the side.
+            e3 100 | White builds the London.
+              Nc6 | Develops with more pressure on d4.
+    Bg5 3 | White pins nothing yet but eyes e7.
+      h6 | Ask the bishop at once.
+        Bh4 100 | The bishop keeps its diagonal.
+          c6 | Gives your queen b6 and keeps d5 solid.
+    e3 2 | A quiet start.
+      Nf6 | Develops.
+        Nf3 100 | White develops.
+          Bf5 | Develops outside the pawn chain before ...e6.

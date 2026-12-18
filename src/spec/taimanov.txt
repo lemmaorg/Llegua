@@ -1,0 +1,68 @@
+#name: Sicilian Taimanov
+#side: b
+#group: Black vs 1.e4
+#intro: You play ...e6 and ...Nc6 and keep your setup flexible: ...Qc7, ...a6 and ...Nf6 come next, and your king's bishop waits to see where it is best. Solid but full of counterplay. Also covers the Closed Sicilian and the Alapin (2.c3).
+e4 100 | White opens with the king's pawn.
+  c5 | The Sicilian: you fight for d4 from the side and unbalance the game.
+    Nf3 75 | White develops and prepares d4.
+      e6 | Opens the f8 bishop and covers d5.
+        d4 100 | The Open Sicilian.
+          cxd4 | Take. You trade a wing pawn for a central one.
+            Nxd4 100 | White recaptures.
+              Nc6 | The Taimanov: develops and hits d4.
+                Nc3 70 | White develops.
+                  Qc7 | The queen eyes e5 and h2 and keeps your options open.
+                    Be3 45 | White heads for the English Attack.
+                      a6 | Keeps White's pieces off b5.
+                        Qd2 60 | White prepares long castling.
+                          Nf6 | Develops.
+                            O-O-O 100 | White castles long.
+                              Bb4 | Pins the c3 knight and hits e4.
+                                f3 100 | White guards e4.
+                                  Ne5 | The knight eyes c4 and f3.
+                        Bd3 40 | White develops.
+                          Nf6 | Develops.
+                            O-O 100 | White castles.
+                              Ne5 | Heads for g4 and c4, and hits the d3 bishop.
+                                h3 100 | White keeps the knight out of g4.
+                                  Bc5 | Develops with pressure on d4.
+                    Be2 25 | A quieter setup.
+                      a6 | Keeps White's pieces off b5.
+                        O-O 100 | White castles.
+                          Nf6 | Develops.
+                            Be3 100 | White develops.
+                              Bb4 | Pins the knight and hits e4.
+                    g3 20 | White fianchettoes.
+                      a6 | Keeps White's pieces off b5.
+                        Bg2 100 | White's bishop takes the long diagonal.
+                          Nf6 | Develops.
+                            O-O 100 | White castles.
+                              Nxd4 | Trade, so ...Bc5 comes with tempo.
+                    f4 10 | White grabs space.
+                      a6 | Keeps White's pieces off b5.
+                Nb5 20 | White's knight heads for d6.
+                  d6 | Covers d6.
+                    c4 100 | White builds a bind.
+                      Nf6 | Develops.
+                        N1c3 100 | White develops.
+                          a6 | Kicks the b5 knight.
+                            Na3 100 | The knight retreats.
+                              Be7 | Develops. ...O-O and ...b6 come next.
+                Nxc6 10 | White trades.
+                  bxc6 | Recapture toward the center.
+                    Bd3 100 | White develops.
+                      d5 | Takes the center.
+    c3 15 | The Alapin: White wants to play d4 and recapture with a pawn.
+      Nf6 | Hits e4 at once, before White gets d4 in.
+        e5 100 | White kicks the knight.
+          Nd5 | The knight finds a central square.
+            d4 100 | White builds the center.
+              cxd4 | Take, so White gets no pawn on d4 for free.
+                cxd4 100 | White recaptures.
+                  d6 | Hits e5. You develop fast against White's center.
+    Nc3 10 | The Closed Sicilian: White skips d4.
+      Nc6 | Develops and covers d4.
+        g3 100 | White fianchettoes.
+          g6 | You fianchetto too.
+            Bg2 100 | White's bishop takes the long diagonal.
+              Bg7 | Your bishop takes the long diagonal. ...d6 and ...e6 or ...e5 come next.

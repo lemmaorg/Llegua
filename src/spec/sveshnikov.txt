@@ -1,0 +1,70 @@
+#name: Sicilian Sveshnikov
+#side: b
+#group: Black vs 1.e4
+#intro: You play an early ...e5, kicking White's knight and grabbing central space. It leaves a hole on d5 and a backward d-pawn, but your pieces get very active. A favorite at top level. Also covers the Rossolimo (3.Bb5), the Closed Sicilian and the Alapin (2.c3).
+e4 100 | White opens with the king's pawn.
+  c5 | The Sicilian: you fight for d4 from the side and unbalance the game.
+    Nf3 75 | White develops and prepares d4.
+      Nc6 | Develops and covers d4.
+        d4 80 | The Open Sicilian.
+          cxd4 | Take. You trade a wing pawn for a central one.
+            Nxd4 100 | White recaptures.
+              Nf6 | Develops with an attack on e4.
+                Nc3 95 | White defends e4.
+                  e5 | The Sveshnikov: you kick the knight and take central space.
+                    Ndb5 75 | The main line: the knight eyes d6.
+                      d6 | Covers d6.
+                        Bg5 80 | White pins the knight that guards d5.
+                          a6 | Kicks the b5 knight.
+                            Na3 100 | The knight retreats to the rim.
+                              b5 | Keeps the a3 knight out of c4.
+                                Bxf6 50 | White gives up the bishop to win control of d5.
+                                  gxf6 | Recapture. You get the bishop pair and the f-pawn can push to f5.
+                                    Nd5 100 | White takes d5.
+                                      f5 | Hits e4 and opens your g-file.
+                                Nd5 50 | White takes d5 first.
+                                  Be7 | Develops and breaks the pin.
+                                    Bxf6 100 | White trades on f6.
+                                      Bxf6 | Recapture with the bishop.
+                                        c3 100 | White prepares Nc2 to bring the a3 knight back.
+                                          O-O | Castle.
+                        Nd5 20 | White takes d5 at once.
+                          Nxd5 | Trade knights.
+                            exd5 100 | White recaptures.
+                              Ne7 | The knight heads for g6 or f5.
+                    Nf5 10 | White's knight jumps forward.
+                      d5 | Strike in the center: the f5 knight is loose.
+                    Nb3 10 | The knight retreats.
+                      Bb4 | Pins the c3 knight and hits e4.
+                    Nxc6 5 | White trades.
+                      bxc6 | Recapture toward the center.
+                Nxc6 5 | White trades at once.
+                  bxc6 | Recapture toward the center.
+                    e5 100 | White kicks your knight.
+                      Qa5+ | Check, and then your queen takes the e5 pawn.
+        Bb5 20 | The Rossolimo: White pins your knight.
+          g6 | Fianchetto. If White takes on c6 you get the bishop pair.
+            O-O 50 | White castles.
+              Bg7 | Develops.
+                Re1 70 | The rook backs e4.
+                  e5 | Takes the center.
+                c3 30 | White prepares d4.
+                  Nf6 | Develops and hits e4.
+            Bxc6 50 | White gives up the bishop at once.
+              dxc6 | Recapture toward the center. Your pieces get open lines.
+                d3 100 | White guards e4.
+                  Bg7 | Develops. You have the two bishops.
+    c3 15 | The Alapin: White wants to play d4 and recapture with a pawn.
+      Nf6 | Hits e4 at once, before White gets d4 in.
+        e5 100 | White kicks the knight.
+          Nd5 | The knight finds a central square.
+            d4 100 | White builds the center.
+              cxd4 | Take, so White gets no pawn on d4 for free.
+                cxd4 100 | White recaptures.
+                  d6 | Hits e5. You develop fast against White's center.
+    Nc3 10 | The Closed Sicilian: White skips d4.
+      Nc6 | Develops and covers d4.
+        g3 100 | White fianchettoes.
+          g6 | You fianchetto too.
+            Bg2 100 | White's bishop takes the long diagonal.
+              Bg7 | Your bishop takes the long diagonal. ...d6 and ...e6 or ...e5 come next.

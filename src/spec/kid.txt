@@ -5,7 +5,7 @@
 d4 100 | White opens with the queen's pawn.
   Nf6 | The King's Indian move order. Starting with ...Nf6 keeps White from playing e4 for free.
     c4 70 | White takes queenside space.
-      g6 | Fianchetto, as in your Modern.
+      g6 | Fianchetto, as in the Modern.
         Nc3 70 | Development.
           Bg7 | Takes the long diagonal.
             e4 85 | The big center.

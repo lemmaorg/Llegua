@@ -1,0 +1,146 @@
+#name: Nimzo-Indian Defense
+#side: b
+#group: Black vs 1.d4
+#intro: After 1.d4 Nf6 2.c4 e6 3.Nc3 you pin the knight with ...Bb4, so White can't build a big center with e4. Often you give up the bishop to saddle White with doubled pawns. One of the most respected defenses. Pairs with the Queen's Indian, which covers 3.Nf3. Also covers 3.g3 and White's non-c4 starts.
+d4 100 | White opens with the queen's pawn.
+  Nf6 | Develops and keeps White from playing e4 for free.
+    c4 75 | White takes queenside space.
+      e6 | Opens the f8 bishop. ...Bb4 or ...b6 comes next, depending on White's knight.
+        Nc3 55 | White develops and prepares e4.
+          Bb4 | The Nimzo-Indian: you pin the knight so White can't play e4 easily.
+            e3 35 | The Rubinstein: White develops calmly.
+              O-O | Castle.
+                Bd3 60 | White develops.
+                  d5 | Take the center.
+                    Nf3 100 | White develops.
+                      c5 | Hit d4.
+                        O-O 100 | White castles.
+                          Nc6 | Develops with more pressure on d4.
+                            a3 100 | White asks the bishop.
+                              Bxc3 | Take, giving White doubled pawns.
+                                bxc3 100 | White recaptures.
+                                  dxc4 | Take.
+                                    Bxc4 100 | White recaptures.
+                                      Qc7 | Prepares ...e5.
+                Ne2 25 | White keeps the c3 knight protected.
+                  d5 | Take the center.
+                    a3 100 | White asks the bishop.
+                      Be7 | Keep the bishop. White's e2 knight is a bit clumsy.
+                        cxd5 100 | White trades pawns.
+                          exd5 | Recapture. Your c8 bishop is free.
+                Nf3 15 | White develops.
+                  d5 | Take the center.
+                    Bd3 100 | White develops.
+                      c5 | Hit d4.
+            Qc2 35 | The Classical: White avoids doubled pawns.
+              O-O | Castle.
+                a3 70 | White asks the bishop.
+                  Bxc3+ | Take.
+                    Qxc3 100 | White recaptures with the queen.
+                      b6 | Prepares ...Bb7 to fight for e4.
+                        Bg5 50 | White pins the knight.
+                          Bb7 | Develops on the long diagonal.
+                            f3 100 | White guards e4.
+                              h6 | Asks the bishop.
+                        Nf3 30 | White develops.
+                          Bb7 | Develops on the long diagonal.
+                            e3 100 | White develops.
+                              d6 | Controls e5.
+                        f3 20 | White guards e4 at once.
+                          d5 | Take the center.
+                Nf3 20 | White develops.
+                  d5 | Take the center.
+                    a3 100 | White asks the bishop.
+                      Bxc3+ | Take.
+                e4 10 | White takes the center.
+                  d5 | Strike back at once.
+            f3 10 | White prepares e4.
+              d5 | Take the center first.
+                a3 100 | White asks the bishop.
+                  Bxc3+ | Take, giving White doubled pawns.
+                    bxc3 100 | White recaptures.
+                      c5 | Hit the center.
+                        cxd5 100 | White trades pawns.
+                          Nxd5 | Recapture with the knight.
+                            dxc5 100 | White takes.
+                              f5 | Keeps White from playing e4.
+            a3 5 | The Sämisch: White asks the bishop at once.
+              Bxc3+ | Take, giving White doubled pawns.
+                bxc3 100 | White recaptures.
+                  c5 | Hit the center.
+                    e3 60 | White develops.
+                      Nc6 | Develops with pressure on d4.
+                    f3 40 | White prepares e4.
+                      d5 | Take the center first.
+            Bg5 5 | The Leningrad: White pins the knight.
+              h6 | Ask the bishop.
+                Bh4 100 | White keeps the pin.
+                  c5 | Hit d4.
+                    d5 100 | White gains space.
+                      d6 | Controls e5.
+            Nf3 10 | White develops.
+              O-O | Castle.
+                Bg5 50 | White pins the knight.
+                  c5 | Hit d4.
+                e3 30 | White develops.
+                  d5 | Take the center.
+                Qc2 20 | White avoids doubled pawns.
+                  d5 | Take the center.
+            g3 5 | White fianchettoes.
+              O-O | Castle.
+                Bg2 100 | White's bishop takes the long diagonal.
+                  d5 | Take the center.
+                    Nf3 100 | White develops.
+                      dxc4 | Take the pawn.
+        Nf3 35 | White develops but skips Nc3.
+          b6 | The Queen's Indian: your bishop goes to b7 or a6. Add the Queen's Indian for the full lines.
+        g3 10 | White heads for a Catalan.
+          d5 | Take the center.
+            Bg2 100 | White's bishop takes the long diagonal.
+              Be7 | Develops.
+                Nf3 100 | White develops.
+                  O-O | Castle.
+                    O-O 100 | White castles.
+                      dxc4 | Take the pawn. ...a6 and ...b5 can try to hold it.
+    Nf3 15 | White develops first.
+      e6 | Opens the f8 bishop.
+        c4 50 | White plays c4.
+          b6 | The Queen's Indian setup.
+        Bg5 20 | The Torre Attack.
+          h6 | Ask the bishop.
+            Bh4 50 | White keeps the pin.
+              c5 | Hit d4.
+            Bxf6 50 | White trades.
+              Qxf6 | Recapture. You have the bishop pair.
+        g3 15 | White fianchettoes.
+          b6 | Your bishop goes to b7 to face White's.
+            Bg2 100 | White's bishop takes the long diagonal.
+              Bb7 | Develops.
+                O-O 100 | White castles.
+                  Be7 | Develops and gets ready to castle.
+        Bf4 15 | The London setup.
+          c5 | Hit d4 from the side.
+            e3 100 | White builds the London.
+              Nc6 | Develops with more pressure on d4.
+    Bf4 5 | The London System.
+      e6 | Opens the f8 bishop.
+        e3 60 | White builds the London.
+          c5 | Hit d4 from the side.
+            c3 100 | White holds d4.
+              Nc6 | Develops with more pressure on d4.
+        Nf3 40 | White develops.
+          c5 | Hit d4 from the side.
+            e3 100 | White builds the London.
+              Nc6 | Develops with more pressure on d4.
+    Bg5 5 | The Trompowsky.
+      e6 | Opens the f8 bishop. If White takes on f6, your queen recaptures.
+        e4 70 | White takes the center.
+          h6 | Ask the bishop.
+            Bxf6 100 | White trades.
+              Qxf6 | Recapture. You have the bishop pair.
+        Nf3 30 | White develops.
+          h6 | Ask the bishop.
+            Bh4 50 | White keeps the pin.
+              c5 | Hit d4.
+            Bxf6 50 | White trades.
+              Qxf6 | Recapture. You have the bishop pair.

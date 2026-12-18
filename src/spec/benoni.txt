@@ -1,0 +1,106 @@
+#name: Modern Benoni
+#side: b
+#group: Black vs 1.d4
+#intro: You hit d4 with ...c5, let White push to d5, then trade on d5 to get a queenside pawn majority and a fianchettoed bishop. Sharp and unbalanced: White has more center, you have open lines and quick counterplay with ...Re8, ...a6 and ...b5. Also covers 3.Nf3, the Trompowsky, the London and 2.Nf3.
+d4 100 | White opens with the queen's pawn.
+  Nf6 | Develops and keeps White from playing e4 for free.
+    c4 70 | White takes queenside space.
+      c5 | Hit d4 from the side.
+        d5 75 | White pushes past.
+          e6 | Challenge the d5 pawn.
+            Nc3 75 | White develops and supports d5.
+              exd5 | Take. This opens the e-file for your rook.
+                cxd5 100 | White recaptures.
+                  d6 | Controls e5 and opens the c8 bishop.
+                    e4 60 | White builds a big center.
+                      g6 | Fianchetto: your bishop will press the long diagonal.
+                        Nf3 50 | White develops.
+                          Bg7 | Develops.
+                            Be2 100 | White develops.
+                              O-O | Castle.
+                                O-O 100 | White castles.
+                                  Re8 | The rook hits e4 down the open file.
+                                    Nd2 100 | White guards e4.
+                                      Na6 | The knight heads for c7 to support ...b5.
+                        f4 30 | The Taimanov Attack: White wants e5.
+                          Bg7 | Develops.
+                            Bb5+ 100 | White checks.
+                              Nfd7 | Block with the knight. ...a6 and ...O-O come next.
+                                a4 100 | White stops ...a6 and ...b5 ideas.
+                                  O-O | Castle.
+                        h3 20 | White keeps your pieces off g4.
+                          Bg7 | Develops.
+                            Nf3 100 | White develops.
+                              O-O | Castle.
+                                Bd3 100 | White develops.
+                                  b5 | Take queenside space at once.
+                    Nf3 40 | White develops first.
+                      g6 | Fianchetto.
+                        g3 40 | White fianchettoes too.
+                          Bg7 | Develops.
+                            Bg2 100 | White develops.
+                              O-O | Castle.
+                                O-O 100 | White castles.
+                                  Re8 | The rook takes the open e-file.
+                        Bf4 30 | White hits d6.
+                          Bg7 | Develops and defends d6 indirectly.
+                            Qa4+ 100 | White checks.
+                              Bd7 | Block and offer to trade.
+                        e4 30 | White builds a big center.
+                          Bg7 | Develops.
+            Nf3 20 | White develops first.
+              exd5 | Take.
+                cxd5 100 | White recaptures.
+                  d6 | Controls e5.
+                    Nc3 100 | White develops.
+                      g6 | Fianchetto. Back to the main lines.
+            g3 5 | White fianchettoes.
+              exd5 | Take.
+                cxd5 100 | White recaptures.
+                  d6 | Controls e5.
+        Nf3 15 | White develops.
+          cxd4 | Take.
+            Nxd4 100 | White recaptures.
+              e6 | Opens the f8 bishop.
+                Nc3 50 | White develops.
+                  Bb4 | Pins the knight and hits e4.
+                g3 50 | White fianchettoes.
+                  d5 | Take the center while White's bishop is still at home.
+        e3 5 | White guards d4.
+          g6 | Fianchetto.
+        dxc5 5 | White takes.
+          e6 | Opens the f8 bishop to take back on c5.
+    Nf3 20 | A flexible start.
+      c5 | Hit d4 from the side.
+        d5 40 | White pushes past.
+          e6 | Challenge d5.
+            c4 60 | White supports d5.
+              exd5 | Take.
+                cxd5 100 | White recaptures.
+                  d6 | Controls e5. Back to the Benoni.
+            Nc3 40 | White develops.
+              exd5 | Take.
+                Nxd5 100 | White recaptures with the knight.
+                  Nxd5 | Trade.
+                    Qxd5 100 | White recaptures.
+                      Nc6 | Develops.
+        e3 30 | White guards d4.
+          e6 | Opens the f8 bishop. A fianchetto here would let White grab c5 with dxc5.
+        c3 20 | White guards d4.
+          e6 | Opens the f8 bishop. A fianchetto here would let White grab c5 with dxc5.
+        c4 10 | White plays c4.
+          cxd4 | Take.
+            Nxd4 100 | White recaptures.
+              e6 | Opens the f8 bishop.
+    Bg5 5 | The Trompowsky: White eyes your knight.
+      Ne4 | Hits the bishop and avoids doubled pawns.
+        Bf4 100 | The bishop retreats.
+          c5 | Hits d4 at once.
+    Bf4 5 | The London.
+      c5 | Hit d4 from the side.
+        e3 60 | White builds the London.
+          Qb6 | Hits b2.
+            Nc3 100 | White develops and guards b2 indirectly.
+              e6 | Opens the f8 bishop.
+        d5 40 | White pushes past.
+          Qb6 | Hits b2.

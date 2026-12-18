@@ -1,0 +1,123 @@
+#name: Catalan Opening
+#side: w
+#group: White, 1.d4
+#intro: You combine the Queen's Gambit with a kingside fianchetto: c4, g3 and Bg2. The bishop on g2 presses the long diagonal for the whole game, and even if Black grabs the c4 pawn you usually win it back. Covers 1...Nf6 (with ...e6, ...g6 or ...c5) and 1...d5, using the Queen's Gambit lines against the Slav and the Accepted.
+d4 | Takes the center and opens the c1 bishop.
+  Nf6 55 | Black develops and stops e4.
+    c4 | Takes space and fights for d5.
+      e6 50 | Black opens the f8 bishop and prepares ...d5.
+        g3 | The Catalan: your bishop will go to g2.
+          d5 50 | Black takes the center.
+            Bg2 | The Catalan bishop eyes d5 and b7.
+              Be7 50 | The Closed Catalan: Black develops quietly.
+                Nf3 | Develops and gets ready to castle.
+                  O-O 100 | Black castles.
+                    O-O | Castle.
+                      dxc4 50 | Black takes the pawn.
+                        Qc2 | Wins the pawn back with Qxc4.
+                          a6 100 | Black prepares ...b5 to hold on.
+                            Qxc4 | Take it back now.
+                              b5 100 | Black gains space with tempo.
+                                Qc2 | The queen steps back.
+                                  Bb7 100 | Black's bishop fights your g2 bishop.
+                                    Bd2 | Develops and covers b4 and a5. Rc1 comes next.
+                      c6 30 | Black keeps d5 solid.
+                        Qc2 | Prepares Nbd2 and e4.
+                          Nbd7 100 | Black develops.
+                            Nbd2 | Supports e4.
+                      Nbd7 20 | Black develops.
+                        Qc2 | Prepares Nbd2 and e4.
+                          c6 100 | Black keeps d5 solid.
+                            Nbd2 | Supports e4.
+              dxc4 30 | The Open Catalan: Black takes at once.
+                Nf3 | Develops. You win the pawn back soon.
+                  a6 40 | Black prepares ...b5.
+                    O-O | Castle. Ne5 or a4 win the pawn back.
+                  c5 30 | Black hits d4.
+                    O-O | Castle. Qa4+ or Ne5 win the pawn back.
+                  Nc6 30 | Black develops and presses d4.
+                    Qa4 | Pins the knight and hits c4.
+              Bb4+ 20 | Black checks.
+                Bd2 | Blocks and offers a trade.
+                  Be7 100 | Black retreats.
+                    Nf3 | Develops.
+          Bb4+ 30 | The Bogo-Indian idea: Black checks first.
+            Bd2 | Blocks and offers a trade.
+              Be7 50 | Black retreats.
+                Bg2 | The fianchetto.
+                  d5 100 | Black takes the center.
+                    Nf3 | Develops. Castling comes next.
+              Qe7 50 | Black guards the bishop.
+                Bg2 | The fianchetto.
+          c5 20 | Black hits d4.
+            d5 | Gains space.
+              exd5 100 | Black takes.
+                cxd5 | Recapture.
+                  d6 100 | Black controls e5.
+                    Nc3 | Develops.
+                      g6 100 | Black fianchettoes.
+                        Bg2 | Your bishop backs the d5 pawn.
+      g6 30 | Black fianchettoes.
+        g3 | You fianchetto too.
+          Bg7 70 | Black develops.
+            Bg2 | Your bishop takes the long diagonal.
+              O-O 50 | Black castles.
+                Nc3 | Develops.
+                  d6 100 | Black sets up a King's Indian.
+                    Nf3 | Develops. Castle next.
+              d5 50 | Black strikes in the center.
+                cxd5 | Take.
+                  Nxd5 100 | Black recaptures.
+                    Nf3 | Develops. Castle next.
+          d5 30 | The Grünfeld: Black strikes in the center.
+            cxd5 | Take.
+              Nxd5 100 | Black recaptures.
+                Bg2 | Your bishop hits d5.
+                  Bg7 100 | Black develops.
+                    Nf3 | Develops. Castle next.
+      c5 10 | Black hits d4.
+        d5 | Gains space.
+          e6 50 | Black hits d5.
+            Nc3 | Develops and guards d5.
+          b5 30 | The Benko Gambit.
+            Nf3 | Declines calmly. Keep developing.
+          d6 20 | Black controls e5.
+            Nc3 | Develops.
+  d5 45 | Black takes an equal share of the center.
+    c4 | The Queen's Gambit move: you hit d5 from the side.
+      e6 45 | Black holds d5.
+        Nf3 | Develops.
+          Nf6 100 | Black develops.
+            g3 | The Catalan: your bishop will go to g2.
+              Be7 50 | Black develops quietly.
+                Bg2 | The fianchetto.
+                  O-O 100 | Black castles.
+                    O-O | Castle.
+              dxc4 30 | Black takes.
+                Bg2 | The fianchetto. You win the pawn back soon.
+              Bb4+ 20 | Black checks.
+                Bd2 | Blocks and offers a trade.
+                  Be7 100 | Black retreats.
+                    Bg2 | The fianchetto.
+      c6 35 | The Slav: Black holds d5 and keeps the c8 bishop free.
+        Nf3 | Develops and covers e5.
+          Nf6 100 | Black develops.
+            Nc3 | Adds pressure on d5.
+              dxc4 55 | Black takes the pawn and plans ...b5 to hold it.
+                a4 | Stops ...b5, so Black can't hold on to the extra pawn.
+                  Bf5 100 | Black develops the bishop before closing it in with ...e6.
+                    e3 | Opens your f1 bishop, which takes back on c4.
+                      e6 100 | Black opens the f8 bishop.
+                        Bxc4 | Pawn regained. You have a little more central space.
+              e6 45 | The Semi-Slav: Black holds d5 with two pawns.
+                e3 | Solid: protects d4 and opens the f1 bishop.
+                  Nbd7 100 | Black develops and prepares ...dxc4 and ...b5.
+                    Qc2 | Supports a later e4 and keeps the queen safe from ...b5 ideas.
+      dxc4 20 | The Queen's Gambit Accepted: Black takes the pawn.
+        Nf3 | Develops and stops ...e5.
+          Nf6 100 | Black develops.
+            e3 | Opens your f1 bishop to win the pawn back.
+              e6 100 | Black opens the f8 bishop.
+                Bxc4 | Pawn regained.
+                  c5 100 | Black hits your center.
+                    O-O | Castle. Qe2 or a4 and a central push come next.

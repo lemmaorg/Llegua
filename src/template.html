@@ -225,7 +225,10 @@ function mergeU(a, b, path, clashes) { // merges learner node b into a (a is a c
     oa.w = Math.max(oa.w, ob.w);
     const p = [...path, ob.m];
     if (oa.n.m !== ob.n.m) clashes.push({path: p, a: oa.n.m, b: ob.n.m});
-    else mergeU(oa.n, ob.n, [...p, ob.n.m], clashes);
+    else {
+      if (!oa.n.r.length && ob.n.r.length) oa.n.why = ob.n.why; // a short stub line takes the fuller file's explanation
+      mergeU(oa.n, ob.n, [...p, ob.n.m], clashes);
+    }
   }
 }
 function combine(side, ids) {
@@ -272,7 +275,9 @@ function removeMine(id) {
 const COMMON = {
   b: {"": [["e4", "1.e4"], ["d4", "1.d4"], ["c4", "1.c4 (English)"], ["Nf3", "1.Nf3 (Réti)"]]},
   w: {e4: [["e5", "1...e5"], ["c5", "1...c5 (Sicilian)"], ["e6", "1...e6 (French)"], ["c6", "1...c6 (Caro-Kann)"], ["d5", "1...d5 (Scandinavian)"], ["d6", "1...d6 (Pirc)"], ["g6", "1...g6 (Modern)"], ["Nf6", "1...Nf6 (Alekhine)"]],
-      d4: [["d5", "1...d5"], ["Nf6", "1...Nf6"], ["e6", "1...e6"], ["f5", "1...f5 (Dutch)"], ["g6", "1...g6"]]}
+      d4: [["d5", "1...d5"], ["Nf6", "1...Nf6"], ["e6", "1...e6"], ["f5", "1...f5 (Dutch)"], ["g6", "1...g6"]],
+      c4: [["e5", "1...e5"], ["Nf6", "1...Nf6"], ["c5", "1...c5"], ["e6", "1...e6"], ["g6", "1...g6"]],
+      Nf3: [["d5", "1...d5"], ["Nf6", "1...Nf6"], ["c5", "1...c5"], ["g6", "1...g6"]]}
 };
 function gaps(r) {
   const list = r.side === "b" ? COMMON.b[""] : COMMON.w[r.root.m] || [];

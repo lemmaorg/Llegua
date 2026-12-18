@@ -1,0 +1,182 @@
+#name: Ruy Lopez, Berlin Defense
+#side: b
+#group: Black vs 1.e4
+#intro: You meet 1.e4 e5 2.Nf3 with 2...Nc6, and against the Ruy Lopez you play the rock-solid Berlin (3...Nf6). The famous endgame after the early queen trade is very hard for White to crack. Also covers the Italian (with ...Bc5), the Scotch, the Four Knights and the Ponziani, plus White's other second moves.
+e4 100 | White opens with the king's pawn.
+  e5 | You take an equal share of the center.
+    Nf3 80 | White develops and attacks e5.
+      Nc6 | Defends e5 while developing.
+        Bb5 45 | The Ruy Lopez: White pressures the knight that guards e5.
+          Nf6 | The Berlin: you counterattack e4.
+            O-O 75 | White castles and lets you take e4.
+              Nxe4 | Take the pawn. White will win it back, but the position gets simpler.
+                d4 70 | White opens the center.
+                  Nd6 | The knight hits the b5 bishop.
+                    Bxc6 100 | White trades.
+                      dxc6 | Recapture toward the center. Your bishops get open lines.
+                        dxe5 100 | White hits your knight.
+                          Nf5 | The knight retreats.
+                            Qxd8+ 100 | White trades queens.
+                              Kxd8 | Take back. Your king is safe without queens, and you have the bishop pair.
+                                Nc3 60 | White develops.
+                                  Ke8 | The king steps back toward safety. ...h6 and ...Be6 or ...Bd7 come next.
+                                h3 40 | White keeps your pieces off g4.
+                                  Ke8 | The king steps back toward safety.
+                Re1 30 | White attacks your knight at once.
+                  Nd6 | The knight retreats.
+                    Nxe5 100 | White wins back the pawn.
+                      Be7 | Develops and gets ready to castle.
+                        Bf1 100 | The bishop steps back.
+                          Nxe5 | Trade knights.
+                            Rxe5 100 | White recaptures with the rook.
+                              O-O | Castle.
+                                d4 100 | White takes the center.
+                                  Bf6 | Hits the rook.
+                                    Re1 100 | The rook retreats.
+                                      Re8 | Trade off the active rook.
+            d3 20 | White guards e4: the Anti-Berlin.
+              Bc5 | Develops and eyes f2.
+                c3 60 | White prepares d4.
+                  O-O | Castle.
+                    O-O 100 | White castles.
+                      d6 | Supports e5 and opens the c8 bishop.
+                O-O 40 | White castles.
+                  d6 | Supports e5 and opens the c8 bishop.
+            Nc3 5 | White develops.
+              Nd4 | Hits the b5 bishop.
+        Bc4 30 | The Italian Game.
+          Bc5 | The Giuoco Piano: your bishop aims at f2.
+            c3 60 | White prepares d4.
+              Nf6 | Develops and hits e4.
+                d3 100 | White guards e4.
+                  d6 | Supports e5.
+                    O-O 100 | White castles.
+                      O-O | Castle.
+                        Re1 60 | White backs e4.
+                          a6 | Makes room for ...Ba7.
+                        Bb3 40 | The bishop steps back.
+                          a6 | Makes room for ...Ba7.
+            O-O 20 | White castles.
+              Nf6 | Develops and hits e4.
+                d3 100 | White guards e4.
+                  d6 | Supports e5.
+            b4 10 | The Evans Gambit.
+              Bxb4 | Take the pawn.
+                c3 100 | White kicks the bishop.
+                  Ba5 | The bishop keeps an eye on c3.
+                    d4 100 | White opens the center.
+                      d6 | The Lasker Defense: hold e5 and keep a solid center.
+            Nc3 10 | White develops.
+              Nf6 | Develops.
+                d3 100 | White guards e4.
+                  d6 | Supports e5.
+        d4 15 | The Scotch.
+          exd4 | Take.
+            Nxd4 80 | White recaptures.
+              Nf6 | Develops and hits e4.
+                Nxc6 70 | White trades.
+                  bxc6 | Recapture toward the center.
+                    e5 100 | White kicks your knight.
+                      Qe7 | Pins the e5 pawn.
+                        Qe2 100 | White breaks the pin.
+                          Nd5 | The knight finds a central square.
+                            c4 100 | White kicks the knight.
+                              Ba6 | Pins the c4 pawn.
+                Nc3 30 | White guards e4.
+                  Bb4 | Pins the knight.
+                    Nxc6 100 | White trades.
+                      bxc6 | Recapture.
+                        Bd3 100 | White develops.
+                          d5 | Take the center.
+            c3 10 | The Göring Gambit.
+              d5 | Return the pawn and free your game.
+                exd5 100 | White takes.
+                  Qxd5 | Recapture.
+                    cxd4 100 | White recaptures.
+                      Bg4 | Pins the f3 knight, which guards d4.
+            Bc4 10 | White develops.
+              Nf6 | Develops and hits e4.
+                e5 100 | White kicks the knight.
+                  d5 | Counterattack the bishop.
+                    Bb5 100 | The bishop steps aside.
+                      Ne4 | The knight finds a strong square.
+                        Nxd4 100 | White wins back the pawn.
+                          Bd7 | Develops and breaks the pin.
+        Nc3 7 | The Four Knights.
+          Nf6 | Develops.
+            Bb5 50 | The Spanish Four Knights.
+              Nd4 | Hits the b5 bishop.
+                Nxd4 50 | White trades.
+                  exd4 | Recapture. Your pawn hits c3.
+                    e5 100 | White kicks your knight.
+                      dxc3 | Take the knight.
+                        exf6 100 | White takes yours.
+                          Qxf6 | Recapture.
+                Ba4 50 | The bishop retreats.
+                  Bc5 | Develops and eyes f2.
+            d4 35 | The Scotch Four Knights.
+              exd4 | Take.
+                Nxd4 100 | White recaptures.
+                  Bb4 | Pins the c3 knight.
+                    Nxc6 100 | White trades.
+                      bxc6 | Recapture toward the center.
+                        Bd3 100 | White develops.
+                          d5 | Take the center.
+            Bc4 15 | White develops.
+              Nxe4 | Take with a fork trick: if Nxe4, ...d5 wins the piece back.
+                Nxe4 100 | White takes.
+                  d5 | Forks bishop and knight.
+        c3 3 | The Ponziani.
+          Nf6 | Hits e4.
+            d4 100 | White builds the center.
+              Nxe4 | Take the pawn.
+                d5 100 | White kicks the c6 knight.
+                  Ne7 | The knight retreats.
+                    Nxe5 100 | White wins back the pawn.
+                      Ng6 | Challenge the e5 knight.
+    Nc3 8 | The Vienna.
+      Nf6 | Develops and hits e4.
+        f4 40 | The Vienna Gambit.
+          d5 | Strike in the center.
+            fxe5 100 | White takes.
+              Nxe4 | Your knight takes the center.
+                Nf3 100 | White develops.
+                  Be7 | Develops and gets ready to castle.
+        Bc4 40 | White aims at f7.
+          Nc6 | Develops.
+            d3 100 | White guards e4.
+              Bb4 | Pins the c3 knight.
+        Nf3 20 | The Four Knights.
+          Nc6 | Develops.
+            Bb5 50 | The Spanish Four Knights.
+              Nd4 | Hits the b5 bishop.
+            d4 50 | White opens the center.
+              exd4 | Take.
+    Bc4 4 | The Bishop's Opening.
+      Nf6 | Develops and hits e4.
+        d3 60 | White guards e4.
+          c6 | Prepares ...d5.
+            Nf3 100 | White develops.
+              d5 | Takes the center.
+        d4 40 | White opens the center.
+          exd4 | Take.
+            Nf3 100 | White develops.
+              Nxe4 | Take the pawn.
+    d4 4 | The Center Game.
+      exd4 | Take.
+        Qxd4 50 | White recaptures with the queen.
+          Nc6 | Develops with tempo on the queen.
+            Qe3 100 | The queen steps back.
+              Nf6 | Develops.
+        c3 50 | The Danish Gambit.
+          d5 | Return the pawn and free your game.
+            exd5 100 | White takes.
+              Qxd5 | Recapture.
+                cxd4 100 | White recaptures.
+                  Nc6 | Develops with pressure on d4.
+    f4 4 | The King's Gambit.
+      d5 | The Falkbeer: counterattack in the center.
+        exd5 100 | White takes.
+          exf4 | Take on f4.
+            Nf3 100 | White develops.
+              Nf6 | Develops and hits d5.

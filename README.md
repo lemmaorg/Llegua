@@ -10,14 +10,15 @@ Build your own repertoire from the library: one for White, one for Black. The ap
 
 | Group | Openings |
 |---|---|
-| White, 1.e4 | Italian Game, Ruy Lopez, Scotch Game |
-| White, 1.d4 | London System, Queen's Gambit |
-| White, other | Nimzo-Larsen Attack (1.b3) |
-| Black vs 1.e4 | Caro-Kann, French, Pirc, Scandinavian, Sicilian Najdorf |
-| Black vs 1.d4 | King's Indian Defense |
+| White, 1.e4 | Italian Game, Ruy Lopez, Scotch Game, Vienna Game, King's Gambit, Open Sicilian, Alapin Sicilian (2.c3) |
+| White, 1.d4 | London System, Queen's Gambit, Catalan Opening |
+| White, other | English Opening, Réti Opening, King's Indian Attack, Nimzo-Larsen Attack (1.b3) |
+| Black vs 1.e4 | Caro-Kann, French, Pirc, Scandinavian, Alekhine, Petroff, Ruy Lopez Berlin, Sicilian Najdorf, Dragon, Sveshnikov and Taimanov |
+| Black vs 1.d4 | King's Indian, Grünfeld, Nimzo-Indian, Queen's Indian, Slav, Semi-Slav, Modern Benoni, Dutch (Leningrad) |
+| Black vs 1.c4 | Reversed Sicilian (1.c4 e5) |
 | Black vs everything | Modern Defense |
 
-More are on the way.
+Some openings cover only part of the board and are meant to be paired: the Open Sicilian or the Alapin answer 1...c5 only and sit next to a 1...e5 opening, and the Nimzo-Indian (3.Nc3) and Queen's Indian (3.Nf3) together make one complete answer to 1.d4 Nf6 2.c4 e6.
 
 ## What's in this folder
 

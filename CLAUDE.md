@@ -16,4 +16,5 @@ Single-file browser app for any chess player: an openings library plus a pick-yo
 
 ## Conventions
 - Every move gets a short plain-English reason. Keep explanations accurate; check new openings with verify and engcheck before calling them done.
-- Shared sublines (for example the 2...d6 and 2...Nf6 answers in the 1.e4 e5 openings) should be identical across files.
+- Shared sublines should be identical across files, so openings that are meant to combine don't clash. Examples: the 2...d6 and 2...Nf6 answers in the 1.e4 e5 White openings; the anti-Sicilian lines (Bb5+, 2.c3, 2.Nc3) in the Black Sicilians; the non-2.Nf3 lines in Petroff and Berlin; the non-c4 lines shared by Nimzo/QID, Slav/Semi-Slav and KID/Grünfeld.
+- Pairs (Nimzo + QID) each carry a one-move stub of the other's line (3.Nf3 b6 / 3.Nc3 Bb4). When combined, `mergeU` takes the fuller file's explanation for a stub.

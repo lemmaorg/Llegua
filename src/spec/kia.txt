@@ -1,0 +1,101 @@
+#name: King's Indian Attack
+#side: w
+#group: White, other first moves
+#intro: A system you can play against almost anything: Nf3, g3, Bg2, castle, d3, Nbd2 and e4. The plans stay the same from game to game, so you learn ideas rather than move orders. Later e5 and a kingside attack are typical. Covers 1...d5, 1...Nf6, 1...c5 and 1...g6.
+Nf3 | Develops and controls e5 and d4 without committing your pawns.
+  d5 40 | Black takes the center.
+    g3 | Your bishop will go to g2.
+      Nf6 50 | Black develops.
+        Bg2 | The fianchetto.
+          e6 35 | Black opens the f8 bishop.
+            O-O | Castle.
+              Be7 100 | Black develops.
+                d3 | Prepares e4.
+                  O-O 100 | Black castles.
+                    Nbd2 | Supports e4.
+                      c5 100 | Black takes queenside space.
+                        e4 | The KIA break: you hit d5 and prepare e5.
+          c6 35 | Black prepares ...Bg4 or ...Bf5.
+            O-O | Castle.
+              Bg4 100 | Black pins the f3 knight.
+                d3 | Prepares e4.
+                  Nbd7 100 | Black develops.
+                    Nbd2 | Supports e4.
+                      e5 100 | Black takes the center.
+                        e4 | Hits d5. Your bishop on g2 comes alive.
+          g6 30 | Black fianchettoes too.
+            O-O | Castle.
+              Bg7 100 | Black develops.
+                d3 | Prepares e4.
+                  O-O 100 | Black castles.
+                    Nbd2 | Supports e4.
+                      c5 100 | Black takes queenside space.
+                        e4 | The KIA break.
+      c5 30 | Black takes queenside space.
+        Bg2 | The fianchetto.
+          Nc6 100 | Black develops.
+            O-O | Castle.
+              e6 100 | Black opens the f8 bishop.
+                d3 | Prepares e4.
+                  Nf6 100 | Black develops.
+                    Nbd2 | Supports e4.
+                      Be7 100 | Black develops.
+                        e4 | The KIA break.
+      Bg4 20 | Black pins your knight early.
+        Bg2 | The fianchetto.
+          Nd7 100 | Black develops.
+            O-O | Castle.
+              Ngf6 100 | Black develops.
+                d3 | Prepares e4.
+                  e6 100 | Black opens the f8 bishop.
+                    Nbd2 | Supports e4.
+  Nf6 35 | Black develops too.
+    g3 | Your bishop will go to g2.
+      g6 50 | Black fianchettoes.
+        Bg2 | The fianchetto.
+          Bg7 100 | Black develops.
+            O-O | Castle.
+              O-O 100 | Black castles.
+                d3 | Prepares e4.
+                  d6 100 | Black develops.
+                    e4 | Takes the center.
+      d5 30 | Black takes the center.
+        Bg2 | The fianchetto.
+          e6 50 | Black opens the f8 bishop.
+            O-O | Castle.
+              Be7 100 | Black develops.
+                d3 | Prepares e4.
+                  O-O 100 | Black castles.
+                    Nbd2 | Supports e4.
+                      c5 100 | Black takes queenside space.
+                        e4 | The KIA break: you hit d5 and prepare e5.
+          c6 50 | Black prepares ...Bg4 or ...Bf5.
+            O-O | Castle.
+              Bg4 100 | Black pins the f3 knight.
+                d3 | Prepares e4.
+                  Nbd7 100 | Black develops.
+                    Nbd2 | Supports e4.
+                      e5 100 | Black takes the center.
+                        e4 | Hits d5. Your bishop on g2 comes alive.
+      c5 20 | Black takes queenside space.
+        Bg2 | The fianchetto.
+          Nc6 100 | Black develops.
+            O-O | Castle.
+              g6 100 | Black fianchettoes.
+                d3 | Prepares e4.
+                  Bg7 100 | Black develops.
+                    e4 | Takes the center.
+  c5 15 | Black takes d4 from the side.
+    g3 | Your bishop will go to g2.
+      Nc6 100 | Black develops.
+        Bg2 | The fianchetto.
+          g6 100 | Black fianchettoes.
+            O-O | Castle.
+              Bg7 100 | Black develops.
+                d3 | Prepares e4.
+                  Nf6 100 | Black develops.
+                    e4 | Takes the center.
+  g6 10 | Black fianchettoes.
+    g3 | Your bishop will go to g2.
+      Bg7 100 | Black develops.
+        Bg2 | The fianchetto. Castle, d3 and e4 come next.

@@ -1,0 +1,96 @@
+#name: Alekhine Defense
+#side: b
+#group: Black vs 1.e4
+#intro: You attack e4 with your knight at once and invite White's pawns forward. The big center can become a target, and most opponents know little theory here. Covers the Modern (4.Nf3), the Four Pawns, the Exchange, and White's early sidesteps.
+e4 100 | White opens with the king's pawn.
+  Nf6 | The Alekhine: you attack e4 with your knight right away.
+    e5 80 | White chases the knight.
+      Nd5 | The knight finds a central square.
+        d4 80 | White takes more center.
+          d6 | Hit the e5 pawn at once.
+            Nf3 50 | The Modern Variation: White develops calmly.
+              Bg4 | Pins the knight that guards e5 and d4.
+                Be2 60 | White unpins.
+                  e6 | Opens the f8 bishop and supports the d5 knight.
+                    O-O 100 | White castles.
+                      Be7 | Develops and gets ready to castle.
+                        h3 60 | White asks the bishop.
+                          Bh5 | Keep the pin.
+                            c4 100 | White kicks the d5 knight.
+                              Nb6 | The knight retreats, eyeing c4 and d5.
+                        c4 40 | White kicks the knight first.
+                          Nb6 | The knight retreats.
+                            Nc3 100 | White develops.
+                              O-O | Castle.
+                h3 25 | White asks the bishop at once.
+                  Bxf3 | Give up the bishop to weaken White's grip on e5.
+                    Qxf3 100 | White recaptures.
+                      dxe5 | Take on e5.
+                        dxe5 100 | White recaptures.
+                          e6 | Opens the f8 bishop and covers d5.
+                c4 15 | White kicks the knight.
+                  Nb6 | The knight retreats.
+                    Be2 100 | White unpins.
+                      e6 | Opens the f8 bishop.
+            c4 40 | White kicks the knight.
+              Nb6 | The knight retreats.
+                exd6 60 | The Exchange Variation.
+                  cxd6 | Recapture toward the center.
+                    Nc3 100 | White develops.
+                      g6 | Fianchetto. Your bishop will hit d4.
+                        Be3 60 | White guards d4.
+                          Bg7 | Develops.
+                            Rc1 100 | The rook eyes the c-file.
+                              O-O | Castle.
+                        h3 40 | White keeps your pieces off g4.
+                          Bg7 | Develops.
+                            Nf3 100 | White develops.
+                              O-O | Castle.
+                f4 40 | The Four Pawns Attack: a huge center.
+                  dxe5 | Take, so you can hit the center at once.
+                    fxe5 100 | White recaptures.
+                      Nc6 | Develops and hits e5.
+                        Be3 100 | White guards d4.
+                          Bf5 | Develops outside the pawn chain.
+                            Nc3 100 | White develops.
+                              e6 | Opens the f8 bishop.
+                                Nf3 100 | White develops.
+                                  Be7 | Develops and gets ready to castle.
+            Bc4 10 | White develops and hits d5.
+              Nb6 | Hits the bishop.
+                Bb3 100 | The bishop retreats.
+                  dxe5 | Take on e5.
+                    Qh5 100 | White threatens f7.
+                      e6 | Covers f7.
+        c4 10 | White kicks the knight at once.
+          Nb6 | The knight retreats.
+            c5 60 | White chases it again.
+              Nd5 | The knight goes back to d5.
+                Nc3 100 | White offers a trade.
+                  e6 | Opens the f8 bishop and supports d5.
+            d4 40 | White takes the center.
+              d6 | Hit e5. Back to the Exchange and Four Pawns lines.
+        Nc3 10 | White offers a trade.
+          Nxc3 | Trade.
+            dxc3 60 | White recaptures and opens lines.
+              d6 | Hit e5.
+            bxc3 40 | White recaptures toward the center.
+              d6 | Hit e5.
+    Nc3 15 | White guards e4.
+      d5 | Strike in the center.
+        e5 50 | White kicks the knight.
+          Nfd7 | The knight retreats. ...e6 and ...c5 come next, as in a French.
+            d4 100 | White takes the center.
+              e6 | Supports d5.
+        exd5 50 | White takes.
+          Nxd5 | Recapture.
+            Bc4 50 | White hits the knight.
+              Nb6 | The knight retreats with tempo.
+                Bb3 100 | The bishop retreats.
+                  Nc6 | Develops.
+            Nxd5 50 | White trades.
+              Qxd5 | Recapture.
+                d4 100 | White takes the center.
+                  Nc6 | Develops with pressure on d4.
+    d3 5 | White guards e4.
+      e5 | Take the center.

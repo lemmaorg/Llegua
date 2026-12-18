@@ -1,0 +1,70 @@
+#name: Sicilian Dragon
+#side: b
+#group: Black vs 1.e4
+#intro: You fianchetto the dark-squared bishop on g7, where it rakes the long diagonal toward White's queenside. Games are sharp: White often castles long and attacks your king while you counterattack down the c-file. Also covers the Bb5+ line, the Closed Sicilian and the Alapin (2.c3), the same way as the Najdorf.
+e4 100 | White opens with the king's pawn.
+  c5 | The Sicilian: you fight for d4 from the side and unbalance the game.
+    Nf3 75 | White develops and prepares d4.
+      d6 | Covers e5 and opens the c8 bishop.
+        d4 90 | The Open Sicilian: White opens the center.
+          cxd4 | Take. You trade a wing pawn for a central one.
+            Nxd4 100 | White recaptures.
+              Nf6 | Develops with an attack on e4.
+                Nc3 100 | White defends e4.
+                  g6 | The Dragon: your bishop goes to g7.
+                    Be3 55 | White heads for the Yugoslav Attack.
+                      Bg7 | The Dragon bishop takes the long diagonal.
+                        f3 80 | White guards e4 and stops ...Ng4.
+                          O-O | Castle before the storm.
+                            Qd2 100 | White prepares Bh6 and long castling.
+                              Nc6 | Develops and hits d4.
+                                Bc4 50 | The bishop aims at f7 and stops ...d5.
+                                  Bd7 | Develops and connects your rooks.
+                                    O-O-O 60 | White castles long.
+                                      Rc8 | Your rook takes the half-open c-file.
+                                        Bb3 100 | The bishop steps out of ...Rxc4 ideas.
+                                          Ne5 | The knight heads for c4.
+                                    h4 40 | White starts the attack at once.
+                                      h5 | Stops h5 and keeps your king safe.
+                                O-O-O 50 | White castles long.
+                                  d5 | Strike in the center at once. This frees your game.
+                        Be2 20 | A quieter setup.
+                          O-O | Castle.
+                    Be2 25 | The Classical Dragon.
+                      Bg7 | Develops.
+                        O-O 60 | White castles.
+                          O-O | Castle.
+                            Be3 100 | White develops.
+                              Nc6 | Develops and hits d4.
+                                Nb3 100 | White's knight steps back.
+                                  Be6 | Develops and eyes c4 and b3.
+                        Be3 40 | White develops.
+                          Nc6 | Develops and hits d4.
+                            O-O 100 | White castles.
+                              O-O | Castle.
+                    f3 10 | White guards e4 first.
+                      Bg7 | Develops.
+                        Be3 100 | White develops.
+                          O-O | Castle. Qd2 brings back the Yugoslav.
+                    g3 10 | White fianchettoes.
+                      Bg7 | Develops.
+                        Bg2 100 | White's bishop faces yours.
+                          O-O | Castle.
+        Bb5+ 10 | The Moscow Variation: White avoids the main lines.
+          Bd7 | Block the check and offer to trade.
+            Bxd7+ 100 | White trades.
+              Qxd7 | Recapture. ...Nc6 and ...Nf6 develop next, with a comfortable game.
+    c3 15 | The Alapin: White wants to play d4 and recapture with a pawn.
+      Nf6 | Hits e4 at once, before White gets d4 in.
+        e5 100 | White kicks the knight.
+          Nd5 | The knight finds a central square.
+            d4 100 | White builds the center.
+              cxd4 | Take, so White gets no pawn on d4 for free.
+                cxd4 100 | White recaptures.
+                  d6 | Hits e5. You develop fast against White's center.
+    Nc3 10 | The Closed Sicilian: White skips d4.
+      Nc6 | Develops and covers d4.
+        g3 100 | White fianchettoes.
+          g6 | You fianchetto too.
+            Bg2 100 | White's bishop takes the long diagonal.
+              Bg7 | Your bishop takes the long diagonal. ...d6 and ...e6 or ...e5 come next.

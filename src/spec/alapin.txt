@@ -1,0 +1,73 @@
+#name: Alapin Sicilian (2.c3)
+#side: w
+#group: White, 1.e4
+#intro: Against 1...c5 you play 2.c3 to build a full pawn center with d4. Much less theory than the Open Sicilian and a clear plan: if Black takes on d4 you take back with a pawn. Covers 2...d5, 2...Nf6, 2...e6, 2...d6 and 2...Nc6.
+e4 | Takes the center and opens lines for the queen and the light-squared bishop.
+  c5 100 | The Sicilian: Black fights for d4 from the side.
+    c3 | The Alapin: you prepare d4 and recapture with a pawn.
+      d5 35 | Black hits e4 at once.
+        exd5 | Take.
+          Qxd5 100 | Black recaptures with the queen. Your c3 pawn keeps your knight off c3 for now.
+            d4 | Takes the center.
+              Nf6 45 | Black develops.
+                Nf3 | Develops.
+                  Bg4 40 | Black pins your knight.
+                    Be2 | Unpins.
+                      e6 100 | Black opens the f8 bishop.
+                        O-O | Castle. c4 or h3 come next.
+                  e6 60 | Black opens the f8 bishop.
+                    Be2 | Develops and gets ready to castle.
+                      Nc6 100 | Black develops and presses d4.
+                        O-O | Castle.
+              Nc6 35 | Black develops and presses d4.
+                Nf3 | Develops and guards d4.
+                  Bg4 100 | Black pins your knight.
+                    Be2 | Unpins.
+                      cxd4 100 | Black takes.
+                        cxd4 | Recapture with the pawn.
+                          e6 100 | Black opens the f8 bishop.
+                            Nc3 | Develops with tempo on the queen.
+              cxd4 20 | Black takes first.
+                cxd4 | Recapture with the pawn.
+                  Nc6 100 | Black develops and presses d4.
+                    Nf3 | Develops and guards d4.
+      Nf6 35 | Black hits e4.
+        e5 | Kicks the knight.
+          Nd5 100 | The knight finds d5.
+            d4 | Takes the center.
+              cxd4 70 | Black takes.
+                Nf3 | Develops. You can take back on d4 with the pawn next.
+                  Nc6 50 | Black develops.
+                    Bc4 | Hits the d5 knight.
+                      Nb6 100 | The knight retreats.
+                        Bb3 | Keeps the bishop on the a2-g8 diagonal.
+                  e6 35 | Black opens the f8 bishop.
+                    cxd4 | Recapture with the pawn. You have a big center.
+                  d6 15 | Black hits e5.
+                    Bc4 | Hits the d5 knight.
+              d6 30 | Black hits e5 first.
+                Nf3 | Develops and guards e5.
+      e6 15 | Black prepares ...d5.
+        d4 | Takes the center.
+          d5 100 | Black hits e4.
+            e5 | Gains space, as in the French Advance.
+              Nc6 100 | Black presses d4.
+                Nf3 | Guards d4.
+                  Qb6 100 | Black piles up on d4.
+                    a3 | Prepares b4, gaining queenside space.
+      d6 10 | Black keeps it quiet.
+        d4 | Takes the center.
+          Nf6 100 | Black hits e4.
+            Bd3 | Guards e4 and develops.
+      Nc6 5 | Black develops.
+        d4 | Takes the center.
+          d5 60 | Black hits e4.
+            exd5 | Take.
+              Qxd5 100 | Black recaptures.
+                Nf3 | Develops and guards d4.
+          cxd4 40 | Black takes.
+            cxd4 | Recapture with the pawn.
+              d5 100 | Black hits e4.
+                exd5 | Take.
+                  Qxd5 100 | Black recaptures.
+                    Nf3 | Develops and guards d4.

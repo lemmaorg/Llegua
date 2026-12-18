@@ -1,0 +1,65 @@
+#name: King's Gambit
+#side: w
+#group: White, 1.e4
+#intro: Against 1...e5 you offer the f-pawn at once to open the f-file and build a big center with d4. The most romantic opening in chess: sharp, tactical, and unfamiliar to most opponents. Covers the accepted lines, the Falkbeer (2...d5) and 2...Bc5.
+e4 | Takes the center and opens lines for the queen and the light-squared bishop.
+  e5 100 | Black claims an equal share of the center.
+    f4 | The King's Gambit: you offer a pawn to pull Black's e-pawn away from the center.
+      exf4 55 | Black accepts the pawn.
+        Nf3 | Develops and stops ...Qh4+.
+          g5 35 | Black defends the extra pawn with the g-pawn.
+            h4 | Hits the g5 pawn at once, before Black can support it with ...Bg7 and ...h6.
+              g4 100 | Black pushes past.
+                Ne5 | The Kieseritzky: the knight jumps to a strong central square.
+                  Nf6 50 | Black develops and hits e4.
+                    d4 | Takes the center.
+                      d6 100 | Black kicks the knight.
+                        Nd3 | The knight retreats but hits f4.
+                          Nxe4 100 | Black takes a central pawn.
+                            Bxf4 | You win your pawn back with active pieces and open lines.
+                  d6 30 | Black kicks the knight at once.
+                    Nxg4 | Take the pawn. You have your material back and a strong center.
+                  Bg7 20 | Black develops and eyes the e5 knight.
+                    d4 | Supports the knight and takes the center.
+          d6 25 | Black guards e5 and keeps the extra pawn for now.
+            d4 | Takes the center. Bxf4 comes soon.
+              g5 50 | Black holds the f4 pawn.
+                h4 | Hits the chain at once.
+                  g4 100 | Black pushes past.
+                    Ng1 | The knight steps back. Nxf3 is coming and Black's kingside is loose.
+              Nf6 50 | Black develops and hits e4.
+                Nc3 | Guards e4 and develops.
+          Nf6 25 | Black develops and hits e4.
+            e5 | Kicks the knight.
+              Nh5 100 | The knight guards the f4 pawn from the edge.
+                d4 | Takes the center. Your pieces develop fast while the h5 knight is offside.
+          d5 15 | Black gives back a pawn to free the game.
+            exd5 | Take.
+              Nf6 100 | Black develops and hits d5.
+                Nc3 | Guards d5 and develops.
+                  Nxd5 100 | Black takes back.
+                    Nxd5 | Trade knights.
+                      Qxd5 100 | Black recaptures with the queen.
+                        d4 | Takes the center. Bxf4 wins the pawn back.
+      Bc5 20 | Black declines and aims the bishop at g1, so you can't castle easily.
+        Nf3 | Develops and stops ...Qh4+.
+          d6 100 | Black supports e5.
+            c3 | Prepares d4 to kick the c5 bishop.
+              Nf6 60 | Black develops and hits e4.
+                fxe5 | Opens the f-file.
+                  dxe5 100 | Black recaptures.
+                    Nxe5 | Takes the pawn. If ...Qe7, d4 keeps it.
+              Bg4 40 | Black pins the f3 knight.
+                fxe5 | Opens the f-file.
+                  dxe5 100 | Black recaptures.
+                    Qa4+ | Checks, then picks up the g4 bishop or the e5 pawn.
+      d5 20 | The Falkbeer: Black counterattacks in the center.
+        exd5 | Take.
+          exf4 50 | Black takes on f4 too.
+            Nf3 | Develops and stops ...Qh4+. You can win the f4 pawn back later.
+          e4 30 | Black pushes past, cramping you.
+            d3 | Breaks up the e4 pawn at once.
+          c6 20 | Black offers a pawn to open lines.
+            Nc3 | Develops and keeps the extra pawn for now.
+      d6 5 | Black declines with a solid move.
+        Nf3 | Develops. You keep the f-file pressure.

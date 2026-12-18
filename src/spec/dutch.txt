@@ -1,0 +1,90 @@
+#name: Dutch Defense (Leningrad)
+#side: b
+#group: Black vs 1.d4
+#intro: You answer 1.d4 with 1...f5, taking e4 from the side, then fianchetto with ...g6 and ...Bg7. It's an aggressive setup with kingside attacking chances: ...d6, ...Qe8 and ...e5 are typical. Covers c4 and g3 setups, 2.Nf3, 2.Bg5, the Staunton Gambit (2.e4) and 2.Nc3.
+d4 100 | White opens with the queen's pawn.
+  f5 | The Dutch: you control e4 from the side.
+    c4 40 | White takes queenside space.
+      Nf6 | Develops and adds control of e4.
+        Nc3 40 | White develops.
+          g6 | The Leningrad: fianchetto.
+            Nf3 100 | White develops.
+              Bg7 | Develops.
+                g3 70 | White fianchettoes too.
+                  O-O | Castle.
+                    Bg2 100 | White develops.
+                      d6 | Prepares ...e5.
+                        O-O 100 | White castles.
+                          Qe8 | Prepares ...e5 and can swing to h5.
+                Bf4 30 | White develops.
+                  O-O | Castle.
+                    e3 100 | White develops.
+                      d6 | Prepares ...e5.
+        g3 60 | White fianchettoes.
+          g6 | You fianchetto too.
+            Bg2 100 | White develops.
+              Bg7 | Develops.
+                Nf3 60 | White develops.
+                  O-O | Castle.
+                    O-O 100 | White castles.
+                      d6 | Prepares ...e5.
+                        Nc3 100 | White develops.
+                          Qe8 | Prepares ...e5 and can swing to h5.
+                            d5 100 | White gains space and stops ...e5 for now.
+                              a5 | Takes queenside space and gives your knight c5.
+                Nc3 40 | White develops.
+                  O-O | Castle.
+                    Nf3 100 | White develops.
+                      d6 | Prepares ...e5.
+    g3 20 | White fianchettoes.
+      Nf6 | Develops.
+        Bg2 100 | White develops.
+          g6 | Fianchetto.
+            Nf3 60 | White develops.
+              Bg7 | Develops.
+                O-O 100 | White castles.
+                  O-O | Castle.
+                    c4 100 | White takes space.
+                      d6 | Prepares ...e5.
+                        Nc3 100 | White develops.
+                          Qe8 | Prepares ...e5 and can swing to h5.
+            c4 40 | White takes space.
+              Bg7 | Develops.
+                Nf3 100 | White develops.
+                  O-O | Castle.
+    Nf3 15 | White develops.
+      Nf6 | Develops.
+        g3 60 | White fianchettoes.
+          g6 | Fianchetto.
+            Bg2 100 | White develops.
+              Bg7 | Develops.
+                O-O 100 | White castles.
+                  O-O | Castle.
+                    c4 100 | White takes space.
+                      d6 | Prepares ...e5.
+        Bg5 20 | White hits f6.
+          e6 | Opens the f8 bishop. ...Be7 breaks the pin.
+        c4 20 | White takes space.
+          g6 | Fianchetto.
+            Nc3 100 | White develops.
+              Bg7 | Develops.
+    Bg5 10 | White goes after your knight's square.
+      Nf6 | Develops.
+        Bxf6 60 | White trades.
+          exf6 | Recapture toward the center.
+            e3 100 | White develops.
+              d5 | Takes the center.
+        Nd2 40 | White develops.
+          g6 | Fianchetto.
+    e4 10 | The Staunton Gambit.
+      fxe4 | Take the pawn.
+        Nc3 100 | White develops and attacks e4.
+          Nf6 | Defends e4.
+            Bg5 60 | White pins the knight.
+              Nc6 | Develops and hits d4.
+            f3 40 | White offers another pawn.
+              d5 | Hold e4 and take the center.
+    Nc3 5 | White develops.
+      d5 | Takes the center and keeps the knight out of e4.
+        Bf4 100 | White develops.
+          Nf6 | Develops.

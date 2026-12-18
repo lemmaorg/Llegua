@@ -1,0 +1,64 @@
+#name: Reversed Sicilian (1.c4 e5)
+#side: b
+#group: Black vs 1.c4
+#intro: Against the English you take the center with 1...e5, so you get a Sicilian with colors reversed. Your plan is simple: ...Nf6, ...Nc6, ...d5 and quick development. Covers 2.Nc3 and 2.g3 setups.
+c4 100 | The English Opening.
+  e5 | Take the center. White's c4 is like a Sicilian ...c5 with colors reversed.
+    Nc3 60 | White develops and controls d5.
+      Nf6 | Develops.
+        Nf3 45 | The Four Knights.
+          Nc6 | Develops and guards e5.
+            g3 50 | White fianchettoes.
+              d5 | Take the center while White's bishop is still at home.
+                cxd5 100 | White takes.
+                  Nxd5 | Recapture.
+                    Bg2 100 | White hits your d5 knight.
+                      Nb6 | The knight steps back but keeps an eye on c4 and d5.
+                        O-O 100 | White castles.
+                          Be7 | Develops and gets ready to castle.
+                            d3 100 | White opens the c1 bishop.
+                              O-O | Castle.
+            e3 25 | White keeps it compact.
+              Bb4 | Pins the c3 knight.
+                Qc2 100 | White guards the knight.
+                  O-O | Castle.
+            d4 15 | White opens the center.
+              exd4 | Take.
+                Nxd4 100 | White recaptures.
+                  Bb4 | Pins the knight and hits e4.
+            a3 10 | White stops ...Bb4.
+              g6 | Fianchetto.
+        g3 40 | White fianchettoes.
+          d5 | Take the center.
+            cxd5 100 | White takes.
+              Nxd5 | Recapture.
+                Bg2 100 | White hits your knight.
+                  Nb6 | The knight steps back.
+                    Nf3 60 | White develops.
+                      Nc6 | Develops and guards e5.
+                        O-O 100 | White castles.
+                          Be7 | Develops and gets ready to castle.
+                    d3 40 | White opens the c1 bishop.
+                      Be7 | Develops.
+        e4 15 | White grabs e4 too.
+          Bc5 | Develops and eyes f2.
+    g3 30 | White fianchettoes first.
+      Nf6 | Develops.
+        Bg2 100 | White develops.
+          d5 | Take the center.
+            cxd5 100 | White takes.
+              Nxd5 | Recapture.
+                Nc3 60 | White hits your knight.
+                  Nb6 | The knight steps back.
+                    Nf3 100 | White develops.
+                      Nc6 | Develops and guards e5.
+                Nf3 40 | White hits e5.
+                  Nc6 | Guards e5.
+                    O-O 100 | White castles.
+                      Nb6 | The knight steps away from the g2 bishop's line.
+    Nf3 5 | White hits e5 at once.
+      e4 | Kick the knight.
+        Nd4 100 | The knight finds a central square.
+          Nc6 | Challenge it.
+    e3 5 | White keeps it quiet.
+      Nf6 | Develops.

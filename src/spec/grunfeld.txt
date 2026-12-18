@@ -1,0 +1,124 @@
+#name: Grünfeld Defense
+#side: b
+#group: Black vs 1.d4
+#intro: You let White build a big pawn center, then attack it with ...d5, ...Bg7 and ...c5. Dynamic and very theoretical at the top, but the ideas are clear: pressure d4 with every piece. Covers the Exchange, 4.Nf3 lines, the Bf4 and Bg5 systems, the fianchetto, and White's non-c4 starts (shared with the King's Indian).
+d4 100 | White opens with the queen's pawn.
+  Nf6 | Develops and keeps White from playing e4 for free.
+    c4 70 | White takes queenside space.
+      g6 | Fianchetto.
+        Nc3 55 | White develops and prepares e4.
+          d5 | The Grünfeld: you strike at the center at once.
+            cxd5 50 | The Exchange Variation.
+              Nxd5 | Recapture.
+                e4 100 | White kicks the knight and builds a big center.
+                  Nxc3 | Trade, so White's center is a target.
+                    bxc3 100 | White recaptures toward the center.
+                      Bg7 | Your bishop aims at d4 and c3.
+                        Nf3 55 | White develops.
+                          c5 | Hit d4.
+                            Rb1 50 | White's rook eyes b7.
+                              O-O | Castle.
+                                Be2 100 | White develops.
+                                  cxd4 | Take.
+                            Be3 50 | White guards d4.
+                              Qa5 | Pins c3 and adds pressure.
+                                Qd2 100 | White guards c3.
+                                  Nc6 | Develops with pressure on d4.
+                        Bc4 30 | White aims at f7.
+                          c5 | Hit d4.
+                            Ne2 100 | White keeps f3 free for the f-pawn.
+                              Nc6 | Develops with pressure on d4.
+                                Be3 100 | White guards d4.
+                                  O-O | Castle.
+                        Be3 15 | White guards d4.
+                          c5 | Hit d4.
+                            Qd2 100 | White guards c3 and d4.
+                              Qa5 | Pins c3 and adds pressure.
+            Nf3 25 | White develops.
+              Bg7 | Develops.
+                Qb3 40 | White hits d5.
+                  dxc4 | Take.
+                    Qxc4 100 | White recaptures.
+                      O-O | Castle.
+                        e4 100 | White builds the center.
+                          a6 | The Hungarian: prepares ...b5.
+                Bf4 30 | White develops.
+                  O-O | Castle.
+                    e3 70 | White guards d4.
+                      c5 | Hit d4.
+                    Rc1 30 | White eyes the c-file.
+                      dxc4 | Take.
+                cxd5 20 | White trades.
+                  Nxd5 | Recapture.
+                    e4 100 | White kicks the knight.
+                      Nxc3 | Trade.
+                        bxc3 100 | White recaptures.
+                          c5 | Hit d4.
+                Bg5 10 | White hits f6.
+                  Ne4 | Hits the bishop and the c3 knight.
+            Bf4 10 | White develops.
+              Bg7 | Develops.
+                e3 100 | White guards d4.
+                  c5 | Hit d4.
+                    dxc5 60 | White takes.
+                      Qa5 | Pins c3 and wins the pawn back.
+                    Nf3 40 | White develops.
+                      O-O | Castle.
+            Bg5 10 | White hits f6.
+              Ne4 | Hits the bishop.
+                Bh4 50 | The bishop retreats.
+                  Nxc3 | Trade.
+                    bxc3 100 | White recaptures.
+                      dxc4 | Take.
+                Bf4 50 | The bishop retreats.
+                  Nxc3 | Trade.
+                    bxc3 100 | White recaptures.
+                      c5 | Hit d4.
+            e3 5 | White plays quietly.
+              Bg7 | Develops.
+                Nf3 100 | White develops.
+                  O-O | Castle.
+        g3 15 | White fianchettoes.
+          Bg7 | Develops.
+            Bg2 100 | White's bishop takes the long diagonal.
+              d5 | Strike in the center.
+                cxd5 60 | White trades.
+                  Nxd5 | Recapture.
+                    e4 100 | White kicks the knight.
+                      Nb6 | The knight retreats.
+                Nf3 40 | White develops.
+                  O-O | Castle.
+        Nf3 25 | White develops.
+          Bg7 | Develops.
+            Nc3 50 | White develops.
+              d5 | The Grünfeld.
+            g3 50 | White fianchettoes.
+              O-O | Castle.
+                Bg2 100 | White's bishop takes the long diagonal.
+                  d5 | Strike in the center.
+        f3 5 | White prepares e4.
+          d5 | Strike in the center.
+            cxd5 100 | White trades.
+              Nxd5 | Recapture.
+                e4 100 | White kicks the knight.
+                  Nb6 | The knight retreats.
+                    Nc3 100 | White develops.
+                      Bg7 | Develops with pressure on d4.
+    Nf3 20 | A flexible start.
+      g6 | Fianchetto.
+        c4 50 | White takes space.
+          Bg7 | Takes the long diagonal. Nc3 and e4 lead back to your main lines.
+        Bf4 30 | The London setup.
+          Bg7 | Takes the long diagonal.
+            e3 100 | White builds the London.
+              O-O | Castle. ...d6 and ...Nh5 can chase the f4 bishop later.
+        g3 20 | White fianchettoes.
+          Bg7 | Takes the long diagonal.
+    Bg5 5 | The Trompowsky: White eyes your knight.
+      Ne4 | Hits the bishop and avoids doubled pawns.
+        Bf4 100 | The bishop retreats.
+          c5 | Hits d4 at once.
+    Bf4 5 | The London.
+      g6 | Fianchetto.
+        e3 100 | White builds the London.
+          Bg7 | Takes the long diagonal. Castling and ...d6 come next.

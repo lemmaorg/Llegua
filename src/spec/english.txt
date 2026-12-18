@@ -1,0 +1,103 @@
+#name: English Opening
+#side: w
+#group: White, other first moves
+#intro: You start with 1.c4 and control d5 from the side, usually with Nc3, g3 and Bg2. The game stays flexible and positional, and many lines feel like a Sicilian with an extra move for you. Covers 1...e5, 1...Nf6, 1...c5, 1...e6 and 1...g6.
+c4 | The English: controls d5 from the side.
+  e5 35 | The Reversed Sicilian: Black takes the center.
+    Nc3 | Develops and controls d5.
+      Nf6 60 | Black develops.
+        Nf3 | Develops and hits e5.
+          Nc6 70 | The Four Knights.
+            g3 | Your bishop will go to g2.
+              d5 50 | Black strikes in the center.
+                cxd5 | Take.
+                  Nxd5 100 | Black recaptures.
+                    Bg2 | Your bishop hits d5 and c6.
+                      Nb6 100 | The knight steps away.
+                        O-O | Castle.
+                          Be7 100 | Black develops.
+                            d3 | Opens the c1 bishop. a3 and b4 come next.
+              Bb4 50 | Black pins your knight.
+                Bg2 | The fianchetto.
+                  O-O 100 | Black castles.
+                    O-O | Castle.
+          e4 30 | Black kicks your knight.
+            Ng5 | Hits the e4 pawn. Black has to spend time defending it, and d3 can break it up.
+      Nc6 25 | Black develops.
+        g3 | Your bishop will go to g2.
+          g6 60 | Black fianchettoes too.
+            Bg2 | Your bishop takes the long diagonal.
+              Bg7 100 | Black's bishop does the same.
+                d3 | Opens the c1 bishop. Rb1 and b4 come next.
+          Nf6 40 | Black develops.
+            Bg2 | Your bishop takes the long diagonal.
+      Bb4 15 | Black pins your knight.
+        Nd5 | Hits the bishop.
+          Be7 100 | The bishop retreats.
+            d4 | Takes the center.
+  Nf6 30 | Black develops.
+    Nc3 | Develops and controls d5 and e4.
+      e6 35 | Black prepares ...d5.
+        e4 | The Mikenas Attack: you take the center.
+          d5 60 | Black strikes back.
+            e5 | Kicks the knight.
+              d4 50 | Black counterattacks your knight.
+                exf6 | Take the knight.
+                  dxc3 100 | Black takes yours.
+                    bxc3 | Recapture.
+                      Qxf6 100 | Black wins back the pawn.
+                        d4 | Takes the center.
+              Ne4 30 | The knight jumps forward.
+                Nf3 | Develops.
+              Nfd7 20 | The knight retreats.
+                d4 | Takes the center.
+          c5 40 | Black hits the center from the side.
+            e5 | Kicks the knight.
+              Ng8 100 | The knight goes home.
+                Nf3 | Develops. d4 comes next.
+      g6 35 | Black fianchettoes.
+        g3 | You fianchetto too.
+          Bg7 70 | Black develops.
+            Bg2 | Your bishop takes the long diagonal.
+              O-O 100 | Black castles.
+                d4 | Takes the center. You reach a fianchetto King's Indian with your pieces on good squares.
+                  d6 100 | Black develops.
+                    Nf3 | Develops. Castle next.
+          d5 30 | Black strikes in the center.
+            cxd5 | Take.
+              Nxd5 100 | Black recaptures.
+                Bg2 | Your bishop hits d5.
+                  Nb6 50 | The knight retreats.
+                    Nf3 | Develops.
+                  Nxc3 50 | Black trades.
+                    bxc3 | Recapture. Your b-file opens.
+                      Bg7 100 | Black develops.
+                        Rb1 | The rook takes the open b-file.
+      e5 20 | Black takes the center.
+        Nf3 | Develops and hits e5.
+          Nc6 100 | The Four Knights.
+            g3 | Your bishop will go to g2.
+      c5 10 | Black copies you.
+        g3 | Your bishop will go to g2.
+  c5 20 | The Symmetrical English.
+    Nc3 | Develops.
+      Nc6 60 | Black develops.
+        g3 | Your bishop will go to g2.
+          g6 100 | Black fianchettoes.
+            Bg2 | Your bishop takes the long diagonal.
+              Bg7 100 | Black does the same.
+                Nf3 | Develops. Castle next.
+      Nf6 40 | Black develops.
+        g3 | Your bishop will go to g2.
+          d5 100 | Black strikes in the center.
+            cxd5 | Take.
+              Nxd5 100 | Black recaptures.
+                Bg2 | Your bishop hits d5.
+  e6 10 | Black prepares ...d5.
+    Nc3 | Develops.
+      d5 100 | Black takes the center.
+        d4 | Reaches a Queen's Gambit Declined.
+  g6 5 | Black fianchettoes.
+    Nc3 | Develops.
+      Bg7 100 | Black develops.
+        g3 | Your bishop will go to g2.

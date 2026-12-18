@@ -1,0 +1,77 @@
+#name: Réti Opening
+#side: w
+#group: White, other first moves
+#intro: You start with 1.Nf3 and follow with c4, attacking Black's center from the side instead of occupying it. Flexible and hypermodern, it often leads to quiet positions where your fianchettoed bishop does the work. Covers 1...d5, 1...Nf6, 1...c5 and 1...g6.
+Nf3 | Develops and controls e5 and d4 without committing your pawns.
+  d5 40 | Black takes the center.
+    c4 | The Réti: you hit d5 from the side.
+      d4 25 | Black pushes past and gains space.
+        e3 | Hits d4 at once.
+          Nc6 50 | Black defends d4.
+            exd4 | Take.
+              Nxd4 100 | Black recaptures with the knight.
+                Nxd4 | Trade knights.
+                  Qxd4 100 | Black recaptures with the queen.
+                    Nc3 | Develops with tempo on the queen.
+          c5 50 | Black supports d4.
+            exd4 | Take.
+              cxd4 100 | Black recaptures.
+                d3 | Holds e4 and opens the c1 bishop. g3 and Bg2 come next.
+      e6 25 | Black holds d5.
+        g3 | Your bishop will go to g2.
+          Nf6 100 | Black develops.
+            Bg2 | The fianchetto.
+              Be7 100 | Black develops.
+                O-O | Castle.
+                  O-O 100 | Black castles.
+                    b3 | A double fianchetto: Bb2 comes next.
+      c6 25 | Black holds d5 with the c-pawn.
+        b3 | Prepares Bb2.
+          Nf6 100 | Black develops.
+            g3 | Your other bishop goes to g2.
+              Bf5 100 | Black develops outside the pawn chain.
+                Bg2 | The fianchetto.
+                  e6 100 | Black opens the f8 bishop.
+                    O-O | Castle.
+      dxc4 25 | Black takes the pawn.
+        e3 | Opens your f1 bishop to win the pawn back.
+          Nf6 100 | Black develops.
+            Bxc4 | Pawn regained.
+              e6 100 | Black opens the f8 bishop.
+                O-O | Castle.
+  Nf6 35 | Black develops too.
+    c4 | Takes space.
+      g6 40 | Black fianchettoes.
+        g3 | You fianchetto too.
+          Bg7 100 | Black develops.
+            Bg2 | Your bishop takes the long diagonal.
+              O-O 100 | Black castles.
+                O-O | Castle.
+                  d6 100 | Black develops.
+                    Nc3 | Develops. d4 or d3 come next.
+      e6 35 | Black opens the f8 bishop.
+        g3 | Your bishop will go to g2.
+          d5 100 | Black takes the center.
+            Bg2 | The fianchetto.
+              Be7 100 | Black develops.
+                O-O | Castle.
+                  O-O 100 | Black castles.
+                    b3 | A double fianchetto: Bb2 comes next.
+      c5 25 | Black copies you.
+        Nc3 | Develops.
+          Nc6 100 | Black develops.
+            g3 | Your bishop will go to g2.
+  c5 15 | Black takes d4 from the side.
+    c4 | A symmetrical English.
+      Nc6 60 | Black develops.
+        Nc3 | Develops.
+          g6 100 | Black fianchettoes.
+            g3 | You fianchetto too.
+              Bg7 100 | Black develops.
+                Bg2 | Your bishop takes the long diagonal.
+      Nf6 40 | Black develops.
+        Nc3 | Develops.
+  g6 10 | Black fianchettoes.
+    c4 | Takes space.
+      Bg7 100 | Black develops.
+        Nc3 | Develops. e4 or d4 can follow.

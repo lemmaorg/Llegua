@@ -1,0 +1,49 @@
+#name: Vienna Game
+#side: w
+#group: White, 1.e4
+#intro: Against 1...e5 you play 2.Nc3 and often follow with f4, opening the f-file for an attack. Less theory than 2.Nf3 lines and full of tactical chances. Covers 2...Nf6, 2...Nc6 and 2...Bc5.
+e4 | Takes the center and opens lines for the queen and the light-squared bishop.
+  e5 100 | Black claims an equal share of the center.
+    Nc3 | The Vienna: develops, guards e4, and keeps the f-pawn free to push to f4.
+      Nf6 60 | Black develops and hits e4.
+        f4 | The Vienna Gambit: you strike at e5 and open the f-file.
+          d5 60 | The best answer: Black counterattacks in the center.
+            fxe5 | Take. Your pawn on e5 gains space and kicks the knight later.
+              Nxe4 100 | Black's knight jumps into the center.
+                Nf3 | Develops and guards e5. d4 and Bd3 come next.
+                  Be7 50 | Black develops and gets ready to castle.
+                    d4 | Takes the center. Your pawns on d4 and e5 cramp Black.
+                      O-O 100 | Black castles.
+                        Bd3 | Develops and hits the e4 knight. Your pieces point at Black's king.
+                  Nc6 25 | Black develops and adds pressure on e5.
+                    Qe2 | Hits the e4 knight and guards e5.
+                  Bg4 25 | Black pins the f3 knight.
+                    Qe2 | Hits the e4 knight and unpins.
+          exf4 25 | Black takes the pawn.
+            e5 | Kicks the knight back home.
+              Ng8 100 | The knight has nowhere better.
+                Nf3 | Develops. d4 and Bxf4 win the pawn back with a big lead in development.
+                  d6 100 | Black hits your e5 pawn.
+                    d4 | Supports e5 and opens the c1 bishop to take back on f4.
+          d6 15 | Black keeps e5 solid.
+            Nf3 | Develops. You keep a strong center and the f-file.
+      Nc6 25 | Black develops and guards e5.
+        Bc4 | The bishop aims at f7.
+          Nf6 60 | Black develops and hits e4.
+            d3 | Guards e4 and opens the c1 bishop. f4 can follow.
+              Bc5 50 | Black aims the bishop at f2.
+                Nf3 | Develops. Pushing f4 now would allow ...Ng4, hitting f2. Castle, then think about f4 later.
+              Bb4 30 | Black pins the c3 knight.
+                Nf3 | Develops and gets ready to castle.
+              Na5 20 | Black goes after your bishop.
+                Nge2 | Keeps the knight flexible. If ...Nxc4, dxc4 opens your d-file.
+          Bc5 40 | Black aims the bishop at f2.
+            Qg4 | Hits g7 and the c5 bishop at the same time.
+              g6 60 | Black guards g7.
+                Qf3 | Eyes f7. Nge2 and d3 come next.
+              Qf6 40 | Black guards g7 with the queen.
+                Nd5 | Hits the queen and c7. ...Qxf2+ Kd1 leaves Black's queen in trouble.
+      Bc5 15 | Black develops the bishop first.
+        Nf3 | Develops and hits e5.
+          d6 100 | Black guards e5.
+            d4 | Takes the center and opens lines while Black's bishop is exposed.

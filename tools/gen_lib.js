@@ -9,7 +9,7 @@
 const fs = require("fs"), path = require("path");
 const dir = process.argv[2] || path.join(__dirname, "..", "src", "spec");
 const out = process.argv[3] || path.join(__dirname, "..", "src", "library.js");
-const GROUPS = ["White, 1.e4", "White, 1.d4", "White, other first moves", "Black vs 1.e4", "Black vs 1.d4", "Black vs everything"];
+const GROUPS = ["White, 1.e4", "White, 1.d4", "White, other first moves", "Black vs 1.e4", "Black vs 1.d4", "Black vs 1.c4", "Black vs everything"];
 
 function parse(file) {
   const meta = {}, items = [];

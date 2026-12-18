@@ -1,0 +1,156 @@
+#name: Slav Defense
+#side: b
+#group: Black vs 1.d4
+#intro: You hold d5 with ...c6, which keeps your light-squared bishop free to come out to f5 before you play ...e6. Very solid and logical. Covers the main line with ...dxc4 and ...Bf5, the Exchange, the quiet e3 lines, and the London and other non-c4 starts.
+d4 100 | White opens with the queen's pawn.
+  d5 | You take an equal share of the center.
+    c4 75 | The Queen's Gambit.
+      c6 | The Slav: you hold d5 and keep the c8 bishop free.
+        Nf3 50 | White develops.
+          Nf6 | Develops.
+            Nc3 60 | White adds pressure on d5.
+              dxc4 | Take the pawn, so your bishop can come to f5 with tempo later.
+                a4 70 | White stops ...b5.
+                  Bf5 | Develops before closing the bishop in with ...e6.
+                    e3 60 | White prepares Bxc4.
+                      e6 | Opens the f8 bishop.
+                        Bxc4 100 | White wins back the pawn.
+                          Bb4 | Pins the knight and stops e4.
+                            O-O 100 | White castles.
+                              O-O | Castle.
+                                Qe2 100 | White prepares e4.
+                                  Nbd7 | Develops. ...Bg6 and ...e5 can come later.
+                    Ne5 40 | White goes after c4 with the knight.
+                      Nbd7 | Challenge the e5 knight.
+                        Nxc4 100 | White wins back the pawn.
+                          Qc7 | Prepares ...e5.
+                            g3 100 | White fianchettoes.
+                              e5 | Take the center.
+                e3 20 | White plays calmly.
+                  b5 | Holds on to the extra pawn.
+                    a4 100 | White hits your chain.
+                      b4 | Push past.
+                        Na2 100 | The knight hits b4.
+                          e6 | Opens the f8 bishop.
+                e4 10 | The Geller Gambit.
+                  b5 | Holds the pawn.
+                    e5 100 | White kicks your knight.
+                      Nd5 | The knight finds a central square.
+                        a4 100 | White hits your chain.
+                          e6 | Supports the knight and opens the f8 bishop.
+            e3 25 | A quiet setup.
+              Bf5 | Develops before ...e6.
+                Nc3 60 | White develops.
+                  e6 | Opens the f8 bishop.
+                    Nh4 60 | White goes after your bishop.
+                      Bg4 | The bishop steps away with tempo on the queen.
+                        Qb3 100 | White hits b7.
+                          Qb6 | Guards b7 and offers a trade.
+                    Bd3 40 | White offers a bishop trade.
+                      Bxd3 | Trade.
+                        Qxd3 100 | White recaptures.
+                          Nbd7 | Develops.
+                cxd5 20 | White trades pawns.
+                  cxd5 | Recapture.
+                    Nc3 60 | White develops.
+                      e6 | Opens the f8 bishop.
+                    Qb3 40 | White hits b7.
+                      Qb6 | Guards b7 and offers a trade.
+                Qb3 20 | White hits b7.
+                  Qb6 | Guards b7 and offers a trade.
+                    Nc3 100 | White develops.
+                      e6 | Opens the f8 bishop.
+            cxd5 10 | The Exchange Slav.
+              cxd5 | Recapture.
+                Nc3 60 | White develops.
+                  Nc6 | Develops.
+                    Bf4 100 | White develops.
+                      Bf5 | Develops.
+                        e3 100 | White opens the f1 bishop.
+                          e6 | Opens the f8 bishop. The position is equal.
+                Bf4 40 | White develops.
+                  Nc6 | Develops.
+                    e3 100 | White opens the f1 bishop.
+                      Bf5 | Develops.
+            Qc2 5 | White protects c4.
+              dxc4 | Take anyway.
+                Qxc4 100 | White recaptures.
+                  Bf5 | Develops with tempo on the queen's diagonal.
+        Nc3 30 | White develops.
+          Nf6 | Develops.
+            e3 50 | White plays solidly.
+              a6 | The Chebanenko: prepares ...b5.
+                Nf3 50 | White develops.
+                  b5 | Takes queenside space.
+                Qc2 50 | White guards c4.
+                  e6 | Opens the f8 bishop.
+            Nf3 35 | White develops.
+              dxc4 | Take the pawn.
+                a4 100 | White stops ...b5.
+                  Bf5 | Develops before ...e6.
+            cxd5 15 | White trades pawns.
+              cxd5 | Recapture.
+                Bf4 100 | White develops.
+                  Nc6 | Develops.
+        cxd5 10 | The Exchange Slav.
+          cxd5 | Recapture.
+            Nc3 60 | White develops.
+              Nf6 | Develops.
+                Bf4 60 | White develops.
+                  Nc6 | Develops.
+                    e3 100 | White opens the f1 bishop.
+                      Bf5 | Develops.
+                Nf3 40 | White develops.
+                  Nc6 | Develops.
+            Bf4 40 | White develops.
+              Nc6 | Develops.
+                e3 100 | White opens the f1 bishop.
+                  Nf6 | Develops.
+        e3 10 | A quiet setup.
+          Bf5 | Develops before ...e6.
+            Nc3 60 | White develops.
+              e6 | Opens the f8 bishop.
+            cxd5 40 | White trades pawns.
+              cxd5 | Recapture.
+                Nc3 100 | White develops.
+                  e6 | Opens the f8 bishop.
+    Nf3 15 | White develops first.
+      Nf6 | Develops.
+        c4 40 | White plays the Queen's Gambit after all.
+          c6 | The Slav setup.
+            Nc3 60 | White develops.
+              dxc4 | Take the pawn.
+            e3 40 | A quiet setup.
+              Bf5 | Develops before ...e6.
+        Bf4 30 | The London System.
+          c5 | Hit d4 from the side.
+            e3 100 | White builds the London.
+              Nc6 | Develops with more pressure on d4.
+        g3 20 | White fianchettoes.
+          c6 | Keeps the long diagonal closed.
+            Bg2 100 | White's bishop takes the long diagonal.
+              Bf5 | Develops.
+        e3 10 | A quiet setup.
+          Bf5 | Develops before ...e6.
+            c4 100 | White plays c4.
+              c6 | The Slav setup.
+    Bf4 10 | The London System.
+      Nf6 | Develops.
+        e3 60 | White builds the London.
+          c5 | Hit d4 from the side.
+            c3 60 | White holds d4.
+              Nc6 | Develops with more pressure on d4.
+            Nf3 40 | White develops.
+              Nc6 | Develops with more pressure on d4.
+        Nf3 40 | White develops.
+          c5 | Hit d4 from the side.
+            e3 100 | White builds the London.
+              Nc6 | Develops with more pressure on d4.
+    Bg5 3 | White pins nothing yet but eyes e7.
+      h6 | Ask the bishop at once.
+        Bh4 100 | The bishop keeps its diagonal.
+          c6 | Gives your queen b6 and keeps d5 solid.
+    e3 2 | A quiet start.
+      Nf6 | Develops.
+        Nf3 100 | White develops.
+          Bf5 | Develops outside the pawn chain before ...e6.
